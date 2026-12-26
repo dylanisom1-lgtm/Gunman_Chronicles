@@ -128,6 +128,52 @@ assert.deepEqual(Array.from(scope.banditMotion(trap),m=>[m.id,m.cue,m.head.toFix
 const outpost=updates.find(u=>u.id==='outpost-sightlines');
 assert.equal('guide/'+outpost.chapter+'/'+outpost.section,new Script('ambushRoute').runInNewContext(scope));
 console.log('Three viewpoints, 843 view angles, four climb projections and the Outpost One link checked.');
+assert(read('index.html').includes('pursuit.js'));
+new Script(read('pursuit.js')).runInNewContext(scope);
+const runs=JSON.parse(read('pursuit.json'));
+const trials=updates.find(u=>u.id==='outpost-trials');
+const studyPath='guide/'+trials.chapter+'/'+trials.section;
+assert.equal(studyPath,new Script('trialRoute').runInNewContext(scope));
+assert.equal(scope.isTrialLink('#'+studyPath+'bad'),false);
+assert.deepEqual(runs.map(r=>r.condition+r.run),['walk1','walk2','wait1','wait2','fire1','fire2','deep1','deep2']);
+const seconds=runs[0].frames.map(f=>f[0]);
+assert(seconds.every((t,i)=>!i||seconds[i-1]<t));
+assert.equal(seconds[0],2.6);
+assert.equal(seconds.at(-1),20);
+for(const t of [3.1,6.6,8.4,12,13.8,18.4])assert(seconds.includes(t));
+const fallback=scope.trialSelection(runs,'#'+studyPath+'/bogus/4/180/0');
+assert.deepEqual([fallback.record.condition,fallback.record.run,seconds[fallback.index],fallback.focus],['deep',1,12,2]);
+let samples=0;
+for(const r of runs){
+  assert.deepEqual(r.frames.map(f=>f[0]),seconds);
+  for(const events of [r.firstShot,r.porch,r.bend]){
+    assert.equal(events.length,4);
+    assert(events.every(t=>t===null||seconds.includes(t)));
+  }
+  assert.equal(r.firstShot[0],3.1);
+  assert.equal(r.firstShot[3],null);
+  assert.equal(r.porch[1],6.6);
+  assert.deepEqual(r.bend,r.condition==='deep'?[18.4,8.4,13.8,null]:[null,null,null,null]);
+  assert(r.frames.at(-1)[1]<r.frames[seconds.indexOf(6.6)][1]);
+  assert.equal(scope.trialRows(r).match(/data-trace=/g).length,4);
+  for(const [i,[t,hp,...points]] of r.frames.entries()){
+    assert(hp>0&&hp<=100&&points.length===5);
+    assert(points.every(([x,y])=>x>=0&&x<=836&&y>=-64&&y<=626));
+    for(let actor=1;actor<=4;actor++){
+      const state=scope.trialSelection(runs,['#'+studyPath,r.condition,r.run,t,actor].join('/'));
+      assert(state.record===r&&state.index===i&&state.focus===actor);
+      const plot=scope.pursuitPlan(r.frames,i,actor);
+      assert(!/NaN|undefined/.test(plot));
+      const labels=scope.badgeSites(points,actor);
+      for(const {id,x,y,a,b} of labels){
+        assert.deepEqual([x,y],points[id]);
+        assert(labels.every(p=>p.id===id||Math.hypot(a-p.a,b-p.b)>=52));
+      }
+      samples++;
+    }
+  }
+}
+console.log(runs.length+' pursuit trials and '+samples+' shareable views checked.');
 for(const [,,,extra] of art){
   assert(extra.alt && extra.detail && (!extra.study || (extra.link && sceneIDs.has(extra.study))));
   for(const suffix of ['original.jpg','concept.webp','thumb.webp']){

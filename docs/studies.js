@@ -278,11 +278,12 @@ function scriptNotes(plan,i){
   const art=getChapter('concepts').sections.find(s=>s[3].id===plan.art);
   return `<div class="line"><span class="minor">${esc(plan.id)} / ${letter(i).toUpperCase()}</span>${tag('Evidence')}</div>
     <h2>${esc(e.title)}</h2><p>${esc(e.summary)}</p>
-    ${isTrap?`<a class="back-chapter" href="#${ambushRoute}">Explore the sightlines and retreat ↓</a>
+    ${isTrap?`<div class="actions"><a class="back-chapter" href="#${ambushRoute}">Try the sightlines ↓</a>
+    <a class="back-chapter" href="#${trialRoute}">Compare eight runs ↓</a></div>
     <div class="timesteps" role="group" aria-label="Jump to a scheduled cue">
       <button data-time="-1"><span>Before</span>Approach the strip</button>
       ${beats.map(([time,what,t])=>`<button data-time="${t}"><span>${time}</span>${esc(what)}</button>`).join('')}
-    </div><p class="study-small">Each arrow joins a pit to the bandit’s next scripted position. The clock shows when the script sends each cue. His arrival time is unknown.</p>`:
+    </div><p class="study-small">Each arrow joins a pit to the bandit’s next scripted position. The clock shows when the script sends each cue. The pursuit study below follows the squad after the climb.</p>`:
     `<ol class="sequence">${beats.map(([time,what])=>`<li><strong>${esc(time)}</strong><p>${esc(what)}</p></li>`).join('')}</ol>`}
     <div class="test-box"><strong>Check in play</strong><p>${esc(e.test)}</p></div>
     ${art?`<a class="study-art" href="#guide/concepts/${art[3].id}"><img loading="lazy" width="72" height="54" alt="" src="${thumbPath(art[3].id)}">

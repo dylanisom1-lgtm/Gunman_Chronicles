@@ -28,7 +28,7 @@ const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${pat
 const esc = x=>String(x).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
 const date = d => new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
 const tag = x => `<span class="tag ${esc(x.toLowerCase().replaceAll(' ','-'))}">${esc(x)}</span>`;
-let manual, chapters, tasks, updates, active, results, timer, phases, currentPhase, atlas;
+let manual, chapters, tasks, updates, active, results, timer, phases, currentPhase, atlas, pursuitRuns;
 const getTask = id=>tasks.find(t=>t.id===id);
 const getChapter = id=>chapters.find(c=>c.id===id);
 const closed = m=>m.tasks.filter(t=>t[1]).length;
@@ -133,7 +133,8 @@ function timingStudy({timing,note,compare}){
       <span>${time(end)}</span></div>`).join('')}
     <figcaption>${esc(note)}</figcaption>
     </figure><div class="actions"><a class="study-link" href="#guide/choreography/west4a/e">${icon('clock')}Step through the ambush</a>
-      <a class="study-link" href="#${ambushRoute}">${icon('target')}Try the sightlines</a></div><p>${esc(compare)}</p>`;
+      <a class="study-link" href="#${ambushRoute}">${icon('target')}Try the sightlines</a>
+      <a class="study-link" href="#${trialRoute}">${icon('map')}Compare the retreats</a></div><p>${esc(compare)}</p>`;
 }
 function surveyRoute(route,chapter){
   const groups=['Fighters','Fauna','Sentries'];
@@ -170,7 +171,8 @@ function fieldNotes(extra,chapter){
     ${extra.palette.map(([label,name,rgb])=>`<div title="${esc(name)}"><i style="background:${esc(rgb)}"></i>${esc(label)}<code>${esc(rgb)}</code></div>`).join('')}
     </div><figcaption>${esc(extra.caption)}</figcaption></figure>`:'';
   const notes=extra.points?`<dl class="field-notes">${extra.points.map(([label,text])=>`<div><dt>${esc(label)}</dt><dd>${esc(text)}</dd></div>`).join('')}</dl>`:'';
-  return samples+notes;
+  const trials=extra.id==='playtest'||extra.id==='pursuit'?`<a class="study-link" href="#${trialRoute}">${icon('map')}Compare the eight Outpost One runs</a>`:'';
+  return trials+samples+notes;
 }
 function guide(id,section,marker){
   const c=getChapter(id)||chapters[0], m=getTask(c.milestone);
@@ -241,10 +243,11 @@ function render(){
   window.scrollTo(0,0);
   const dest = view==='updates' && key ? document.getElementById('u-'+updates.findIndex(x=>x.id===key)) :
     view==='milestones' && key ? document.getElementById('m-'+key) :
+    isTrialLink(location.hash) ? $('#trials') :
     location.hash==='#'+ambushRoute ? $('#sightlines') :
     view==='guide' && section ? $$('.passage,.place,.methodology details').find(x=>x.id===section) : null;
   if(dest?.matches('.place'))dest.open=true;
-  if(dest?.id==='sightlines')dest.focus({preventScroll:true});
+  if(dest?.matches('#sightlines,#trials'))dest.focus({preventScroll:true});
   if(dest)dest.scrollIntoView({block:'start'});
 }
 function filterList(button){
@@ -266,7 +269,9 @@ function buildSearch(){
     });
   });
   results.push({title:'Outpost One sightlines',kind:'Icnus · Encounter study',
-    text:'Trapdoor ambush, camouflaged pits, bandit timing, flank, retreat, canyon, three playtests',url:ambushRoute});
+    text:'Trapdoor ambush, camouflaged pits, bandit timing, flank, retreat, canyon',url:ambushRoute});
+  results.push({title:'Outpost One pursuit trials',kind:'Icnus · Playtest',
+    text:'Eight Xash3D runs. Bandit 2, follow-up AI, early shot, waiting, porch, deeper retreat, flank, canyon bend, search and guard.',url:trialRoute});
   for(const p of atlas)for(const [i,e] of p.events.entries()){
     results.push({title:e.title,kind:'Icnus · '+p.name+' · '+p.id,
       text:[e.summary,e.test,e.targetsLabel,...(e.beats||trapBeats(e.trap)).flat()].join(' '),
@@ -423,7 +428,7 @@ function bind(){
   window.addEventListener('hashchange',render);
 }
 async function boot(){
-  [manual,chapters,phases,atlas]=await Promise.all(['progress','chapters','phases','choreography'].map(name=>readJSON(name+'.json')));
+  [manual,chapters,phases,atlas,pursuitRuns]=await Promise.all(['progress','chapters','phases','choreography','pursuit'].map(name=>readJSON(name+'.json')));
   tasks=manual.milestones;updates=manual.updates;
   currentPhase=phases.find(p=>!phaseDone(p));
   active=currentPhase?groupTasks(currentPhase).find(t=>t.status!=='Complete'):tasks.at(-1);

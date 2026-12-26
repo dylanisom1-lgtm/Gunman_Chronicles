@@ -177,29 +177,13 @@ function ambushStudy(trap){
         </ol>
       </div>
     </section>
-    <section class="sight-decision">
-      <span class="kicker">Proposed direction</span>
-      <h3>Keep the split. Give the pursuit a choice.</h3>
-      <p>Keep the long porch, the empty doorway and the short gap between the first two cues. Let the broad hat and squared shoulders break the line of the dirt before the muzzle flashes. A scrape to the right could give an attentive player time to turn.</p>
-      <p>Once the player ducks behind the rock, let the nearest bandit who saw the retreat check the bend. A partner with a view of the crates can guard the exit. If all four file around the same corner, the trap becomes a queue. If they track the player through stone, the cover stops making sense.</p>
-    </section>
-    <section class="sight-trials">
-      <span class="kicker">Original game · Three runs pending</span>
-      <h3>Does the ambush adapt?</h3>
-      <p>Reload the same save in the canyon each time. Use the same weapon and difficulty. On every run, back up to the same rock at the first sign of movement.</p>
-      <ol>
-        <li><strong>Walk through</strong>Look straight down the boards. Record the first sound, first visible bandit and first shot. Which cue made you turn?</li>
-        <li><strong>Wait at the door</strong>Stand still for ten seconds before repeating the walk. Does anything stir early? Count how many bandits follow you past the rock.</li>
-        <li><strong>Fire early</strong>Wait at the same door, fire once into the dirt halfway through the wait, then cross. Does anyone respond before the crossing or change the pursuit?</li>
-      </ol>
-      <p>Note where each pursuer stops when sight is broken. Repeat a surprising result before attributing it to AI. A different first glimpse can come from the camera alone.</p>
-    </section>
     <details class="study-note sight-sources">
-      <summary>How the study was measured</summary>
+      <summary>How the sightlines and climb were estimated</summary>
       <p><strong>Yard.</strong> The installed west4a map places four bandits in one squad. Each has a scripted move up 104 units and across 80 to a second mark. The three viewpoints use nearby navigation points, with the middle one eight units short of the trigger boundary. The diagram simplifies the walls and porch. Rays to the four marks run horizontally through static level geometry 60 units above the yard. Props, moving doors, other actors, camera height and the player’s collision width can change the result.</p>
-      <p><strong>Motion.</strong> The bandit model’s trap sequence contains 60 samples at 45 per second. The highest head hitbox corner first clears the yard at sample 14, counting from zero. Sample 59 ends the clip. The map also sends setup signals and uses relays. Only the cue delays are fixed in this chart. The first visible pixel, the first shot and the moment the AI takes control still need measuring in play.</p>
+      <p><strong>Motion.</strong> The bandit model’s trap sequence contains 60 samples at 45 per second. The highest head hitbox corner first clears the yard at sample 14, counting from zero. Sample 59 ends the clip. The map also sends setup signals and uses relays. Only the cue delays are fixed in this chart. The trials below measure what followed in play.</p>
       <p><strong>Route.</strong> <a href="https://valvearchive.com/Games%20%28Third-Party%29/Gunman%20Chronicles/Documents/Gunman%20Chronicles%20Prima%20Official%20eGuide.pdf#page=137" target="_blank" rel="noopener noreferrer">Prima’s Official Strategy Guide, p. 132, steps 22–26 ↗</a> identifies the camouflaged pits and recommends a retreat into the canyon. The recorded run shows one player taking cover. Neither source establishes how the squad decides to pursue.</p>
     </details>
+    ${trialStudy()}
   </section>`;
 }
 
@@ -233,4 +217,5 @@ function mountAmbush(root,trap){
     draw();
   };
   stand(position);
+  bindTrials(root,pursuitRuns);
 }

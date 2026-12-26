@@ -33,6 +33,7 @@
         ["Compare enemy placements and weapon options", true],
         ["Assess all twelve Icnus maps against the four remembered qualities", true],
         ["Diagram the Icnus encounters and separate scripted cues from playtest questions", true],
+        ["Compare the Outpost One ambush across approaches and retreat distances", true],
         ["Review environmental storytelling and sound in play", false],
         ["Agree on recommendations for the first prototype", false]
       ]
@@ -182,6 +183,16 @@
     }
   ],
   "updates": [
+    {
+      "id": "outpost-trials",
+      "date": "2026-12-26",
+      "type": "Playtest",
+      "title": "The last bandit out leads the chase",
+      "detail": "Trace four bandits in eight Xash3D runs at Outpost One. Six short retreats drew fire from the approach. In both deeper retreats, three men rounded the bend. Compare the routes at 12 seconds.",
+      "milestone": "assessment",
+      "chapter": "choreography",
+      "section": "west4a/e/trials"
+    },
     {
       "id": "outpost-sightlines",
       "date": "2026-12-25",

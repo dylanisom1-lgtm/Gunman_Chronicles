@@ -1,6 +1,6 @@
 /* Outpost One • station and sightline study */
 #sightlines{border-top:1px solid #64543c;margin:20px 0 0;padding:14px 0 0}
-#sightlines:focus{outline:none}
+#sightlines:focus,#trials:focus{outline:none}
 #sightlines .line .kicker{margin:0}
 #sightlines h2{font-size:clamp(1.84rem,3.3vw,2.7rem)}
 #sightlines h3{font-size:clamp(1.5rem,2.35vw,1.94rem);line-height:1.19}
@@ -57,11 +57,45 @@
 .sight-trials strong{display:block;color:var(--ink);margin-bottom:6px}
 .sight-trials strong::before{content:counter(run,decimal-leading-zero);color:var(--signal);font:600 .95rem var(--mono);margin-right:11px}
 .sight-sources{border-bottom:none}
+#trials{border-top:1px solid #64543c;padding-top:14px}
+.trial-head,.trial-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(345px,1fr);gap:clamp(16px,2.6vw,38px)}
+.trial-head{align-items:center;margin:14px 0}
+.trial-choices{grid-template-columns:1fr 1fr 1.35fr 1.55fr}
+.trial-repeats{grid-template-columns:1fr 1fr}
+.trial-grid{align-items:start}
+.trial-grid .sight-sheet{position:sticky;top:110px}
+.pursuit-plot{max-height:min(560px,calc(100vh - 200px))}
+.trial-key div{display:flex;gap:4px;align-items:center}
+.trial-key div span{margin-right:4px}
+.trial-key button{border:1px solid #64543c;border-radius:50%;width:42px;height:42px;font:600 1.05rem var(--mono)}
+.trial-key button:hover{border-color:var(--gold)}
+.trial-key button[aria-pressed=true]{background:#ffb160;color:#261d11}
+.trial-controls .line{font-weight:600}
+#trial-time,.trial-readout{font:600 1rem/1.5 var(--mono);color:#8de2d0}
+#run-time{width:100%;accent-color:#8de2d0;height:39px;margin:0;cursor:ew-resize}
+.trial-stops{grid-template-columns:1.45fr 1fr .85fr .85fr}
+.trial-stops button[aria-pressed=true]{background:#243830;color:#9ae7d5;border-color:#639887}
+#run-instruction{margin:12px 0 8px;color:#e3d7c1;min-height:4.7em}
+.trial-readout{padding:8px 0;border-block:1px solid var(--edge);margin-bottom:10px;font-size:.92rem}
+.trial-table>div,.trial-table button{display:grid;grid-template-columns:.9fr 1.3fr 1fr 1fr;width:100%;text-align:center;align-items:center;font:500 1rem var(--mono)}
+.trial-table>div{margin:12px 0 5px;color:var(--muted);font-size:.86rem}
+.trial-table button{min-height:44px;border-top:1px solid var(--edge)}
+.trial-table button:hover{background:var(--hover)}
+.trial-table [aria-pressed=true]{background:#382a1c;color:#ffcf8e}
+.trial-table b{justify-self:center;border:1px solid currentColor;border-radius:50%;width:27px;line-height:25px}
+.trial-table [aria-pressed=true] b{background:#ffb160;color:#23180c}
+.trial-hint{color:#ded5c2;border-left:2px solid var(--gold);padding-left:16px;margin:23px 0 0;max-width:84ch}
+#trials .sight-decision strong,.trial-hint strong{color:var(--ink)}
+#trials .sight-decision{margin:12px 0 24px}
 @media(max-width:900px){
   .sight-essay{grid-template-columns:1fr;gap:15px}
 }
 @media(max-width:820px){
   .sight-study{grid-template-columns:1fr;gap:15px}
+  .trial-head,.trial-grid{grid-template-columns:1fr;gap:10px}
+  .trial-head{margin:10px 0}
+  .trial-grid .sight-sheet{position:static}
+  #run-instruction{min-height:0}
   .sight-plot{max-height:415px}
   .sight-trials ol{grid-template-columns:1fr;gap:16px}
   .sight-controls .line{margin-top:12px}
@@ -73,6 +107,11 @@
   .sight-plot{max-height:40vh}
   .sight-sheet .chart-key{font-size:.73rem;gap:4px 10px;padding:8px 6px}
   .station-group button,.turn-group button{font-size:.9rem}
+  .trial-grid .pursuit-plot{max-height:43vh}
+  .trial-grid .trial-key{padding:6px;gap:6px 12px}
+  .trial-key button{width:clamp(32px,10.5vw,44px);height:clamp(32px,10.5vw,44px)}
+  .trial-choices button,.trial-stops button{font-size:clamp(.78rem,3.4vw,.9rem);padding:3px 1px}
+  .trial-readout,.trial-table>div{font-size:.81rem}
   .motion-row{grid-template-columns:1.5rem 2rem minmax(0,1fr) 2.8rem 2.34rem;gap:5px;font-size:.84rem}
   .motion-labels{font-size:.74rem}
   .motion-axis span{font-size:.66rem}
@@ -82,6 +121,11 @@
   .motion-axis span:nth-child(even){display:none}
 }
 @media print{
+  #trials{break-before:page}
+  .trial-grid .sight-sheet{position:static;break-inside:avoid}
+  .trial-grid,.trial-head{display:block}
+  .trial-head button:not([aria-pressed=true]),.trial-stops,#run-time,#share-trial{display:none}
+  .trial-table button,.trial-readout,#trial-time,#run-instruction,.trial-hint,.trial-hint strong{color:black!important;background:white!important}
   .sight-study,.sight-essay,.sight-trials ol{display:block}
   .sight-study,.sight-essay,.motion-chart,.sight-trials,.sight-decision{break-inside:avoid}
   #sightlines{break-before:page}

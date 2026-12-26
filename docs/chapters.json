@@ -32,7 +32,7 @@
     "id": "original",
     "icon": "book",
     "title": "Original game review",
-    "lead": "Phase 1 findings from the installed maps and training instructions. A playtest will check how these details come across in motion.",
+    "lead": "Phase 1 findings from the installed maps, training instructions and eight compatibility runs at Outpost One.",
     "milestone": "assessment",
     "sections": [
       [
@@ -68,7 +68,7 @@
       [
         "Open",
         "First playtest on Icnus",
-        "Begin at Outpost One and compare the trap across three approaches. Then watch for a conflict at the Motor Pool and listen for the first machinery on the approach to the refinery. The Icnus field study contains the location notes and test plan."
+        "Outpost One revealed a pursuit that changes with the depth of the retreat. Next, watch for a conflict at the Motor Pool and listen for the first machinery on the approach to the refinery. The Icnus field study contains the location notes and test plan."
       ]
     ]
   },
@@ -101,7 +101,7 @@
             [3, 4, 8],
             [2, 6, 9]
           ],
-          "note": "These are scheduled delays in the trap trigger, measured in seconds. The map also contains automatic setup cues. A playtest must establish the first visible movement and when each bandit can react.",
+          "note": "These are scheduled delays in seconds. In the first Xash3D walk, the first lid was moving within a tenth of a second and Bandit 1 was visible by about 0.8 s. The moment each man gains control remains open.",
           "compare": "On Ferrin Moon, the map labeled Output Section A (rust2b) connects a door and two Rustbit spawners to one trigger. Both scenes are candidates for the remembered ambushes. The robot encounter concentrates the reveal in one opening. The outpost distributes it across four."
         }
       ],
@@ -151,7 +151,7 @@
               "counts": [8, 6, 0],
               "evidence": "Four bandits belong to one trap squad. A separate demolition specialist has a mine-laying sequence. A breakable object and a button can both trigger a piano sound. Barn boards, plaster and seven ladders appear in the same outpost.",
               "reading": "The porch leads your eye past the door and into the yard. Advancing puts the second bandit’s position on your right. Backing up brings it into view again and puts the building between you and one of the other positions.",
-              "test": "Walk through, pause before crossing and try an early shot from the same spot. Record the first sound, the first opponent you spot and the first action that changes."
+              "test": "Stopping just inside the canyon still drew fire. A deeper retreat drew three men around the bend. In a listening pass, record the first sound that makes you turn and compare it with the first visible lid."
             },
             {
               "id": "west4b",
@@ -325,9 +325,9 @@
         }
       ],
       [
-        "Open",
+        "Evidence",
         "First playtest and decision",
-        "Start with Outpost One. Save before the suspected trap and try a normal approach, a long pause and an early disturbance. On each pass record the first warning, the first visible opponent, the moment the danger makes sense and one thing that changes. A fixed opening can still be convincing.",
+        "In eight Xash3D runs, Bandit 1 always fired first. Bandit 2 always reached the porch approach first. Only the deeper retreats drew men around the bend. Keep the staggered surprise and make it possible to tell who is searching, who is guarding and what each has learned.",
         {
           "id": "playtest",
           "label": "Playtest",
@@ -350,7 +350,7 @@
       [
         "Evidence",
         "Sources and limits",
-        "This pass covers the twelve linked Icnus maps in the installed game. It compares entity connections, surface names, model and animation data, unlit texture averages, sound references and the Mainframe recordings. The Ferrin Moon comparisons use rust2b, rust7b, rust7c and rust7d. No live playthrough is included. Interpretations and recommended changes are provisional.",
+        "This pass covers the twelve linked Icnus maps in the installed game. It compares entity connections, surface names, model and animation data, unlit texture averages, sound references and the Mainframe recordings. The Ferrin Moon comparisons use rust2b, rust7b, rust7c and rust7d. Only the Outpost One trap has controlled gameplay results. They use Xash3D FWGS with a staged start. The separate recorded playthrough supplies context for the approach.",
         {
           "id": "sources",
           "label": "Sources"
@@ -362,7 +362,7 @@
     "id": "choreography",
     "icon": "target",
     "title": "Icnus choreography",
-    "lead": "Explore twelve maps, step through the four pit covers at Outpost One and turn to see how the ambush splits your attention.",
+    "lead": "Explore twelve maps, step through the trapdoors at Outpost One and compare the paths of four bandits in eight recorded trials.",
     "milestone": "assessment",
     "sections": [
       [
@@ -373,12 +373,12 @@
       [
         "Evidence",
         "Reading the clocks",
-        "Each sequence has its own starting condition. The clocks measure scheduled signals from that point. A signal can start an animation, activate a controller or fail to reach a target. The Outpost One study also estimates motion from the bandit model. Timing the first sound, visible movement and shot requires a playthrough."
+        "Each sequence has its own starting condition. The clocks measure scheduled signals from that point. A signal can start an animation, activate a controller or fail to reach a target. At Outpost One, compare the estimated motion with the evidence from the compatibility runs."
       ],
       [
         "Proposed",
         "The moment an ambush changes",
-        "Keep the four staggered openings. Then let the bandits react to what they can see and hear. On a second pass, retreat as soon as the first hatch moves. Can one bandit lose track of you while another covers the way out? Watch for a readable difference between their decisions."
+        "Keep the four staggered openings. When the player disappears, let one bandit call out the last known position while another covers the way out. Test whether the player can recognize the handoff and interrupt it."
       ]
     ]
   },
@@ -520,7 +520,23 @@
       [
         "Confirmed",
         "The ambush and the response",
-        "Stage the opening surprise, then give enemies room to make decisions. At Outpost One, use the four trapdoors to study timing. Test how the response changes if the player retreats, interrupts the setup or draws a second faction into the fight."
+        "Preserve the split reveal at Outpost One. Once the trap opens, let the squad respond to what each member has seen, heard or been told. Keep the broad hat and square shoulders readable against the dirt so a player can follow an individual through the fight."
+      ],
+      [
+        "Proposed",
+        "Pursuit after contact",
+        "The man who fired first and the first man to give chase were different in all eight Xash3D trials. Make that distinction legible. Use the same opening and vary only what the squad can learn once the player moves out of view.",
+        {
+          "id":"pursuit",
+          "label":"Pursuit",
+          "points":[
+            ["Hold the corner","If the player is still visible, the shooter keeps the angle and a partner watches the crates. Leave a route the player can discover. Count how many men abandon the yard."],
+            ["Disappear behind the boulder","The witness calls the last visible landmark. One nearby bandit answers and searches there. If the player quietly doubles back, the search should reach the old position before the scout gives up or calls for help."],
+            ["Interrupt the call","Break contact before the warning finishes. A guard who heard nothing and saw nothing should keep his post. Make noise from another direction and watch who turns first."],
+            ["Lose the scout","If a partner sees the scout go down, let him call for cover or fall back. Keep the exit watched unless someone has a reason to leave. A second opponent should never step into the same exposed spot simply because it is vacant."],
+            ["Acceptance test","Run each branch with debug labels hidden. Ask the player to identify the pursuer, the guard and the cue that gave each away. Repeat with a different route and check that the player can exploit one mistaken assumption."]
+          ]
+        }
       ],
       [
         "Proposed",
