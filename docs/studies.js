@@ -7,7 +7,8 @@ const conceptPath=(id,original=false)=>'./assets/studies/'+id+(original?'-origin
 const thumbPath=id=>'./assets/studies/'+id+'-thumb.webp';
 function studyLinks(id){
   const links={
-    icnus:['choreography','outpost','alliance','concepts'],frontier:['concepts'],ai:['outpost','alliance','choreography'],
+    icnus:['choreography','outpost','alliance','concepts'],frontier:['concepts'],ai:['architecture','outpost','alliance'],
+    alliance:['architecture','outpost'],production:['architecture'],
     original:['choreography','alliance'],scope:['concepts']
   }[id]||[];
   if(!links.length)return '';

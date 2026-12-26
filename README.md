@@ -15,6 +15,8 @@ The first phase with unfinished milestones is current. Early work in a later pha
 
 ## How to read it
 
+The [unified AI architecture · AI-01](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/architecture) defines how actors learn, share, decide and act. Open the [system diagram](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/architecture/owners) or [change a decision](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/architecture/trace/bridge-110). **Copy this case** preserves the selected example and its three conditions. The examples illustrate proposals. The [Unreal acceptance checks](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/architecture/tests) await a playable build.
+
 The [faction warfare study](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/alliance) covers 24 staged Ferrin Moon trials in Xash3D FWGS. [Compare targets](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/alliance/clash) at four seconds, then switch to Run B and inspect the end of the fight. The [drawbridge exercise](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/alliance/mainframe) is a proposal for the Mainframe’s behavior.
 
 - [Outpost One encounter specification · OP-01](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/outpost) defines the first squad behavior test. Compare **Call heard** with **Call cut short**, then follow the link to the paired [acceptance tests](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/outpost/tests). These illustrated responses are proposals for a playable blockout. The eight observations from the compatibility engine are kept separately.
@@ -37,6 +39,8 @@ The [faction warfare study](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/
 4. Commit to `main` with repository write access, or submit a pull request. Pages publishes the committed changes to all devices. Reload the site after deployment to see them.
 
 ## Maintain the guide
+
+- AI-01 uses the `architecture` chapter of [docs/chapters.json](docs/chapters.json) and the decision examples in [docs/architecture.js](docs/architecture.js). Keep example IDs and the order of each example’s three flags stable. Shared URLs encode checked as 1 and unchecked as 0. Keep acceptance test IDs stable as well. Update the version, examples, automated checks and progress log together when a rule changes. Keep evidence from a playable build separate from the examples.
 
 - The `alliance` chapter separates measured behavior, proposed rules and outstanding tests. [docs/ferrin.json](docs/ferrin.json) holds aggregate observations from the six vent trials. Conditions have two runs each with 101 samples rounded to the nearest tenth of a second. Each row stores elapsed seconds, live Rustbits, live Xenomes, live tube creatures, Xenomes targeting Rustbits, Rustbits targeting Xenomes, Rustbits targeting tubes, actors targeting the player, distinct Rustbits targeted by Xenomes, rounds spent and whether the grate is gone (0 or 1). The clock starts at the first save. Keep game content, captures and raw saves private. [docs/ferrin.js](docs/ferrin.js) renders the comparison, the friendly-fire and hatch summaries and the proposed drawbridge choices.
 

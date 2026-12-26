@@ -157,7 +157,7 @@ function outpostView(c,section,marker){
       ${c.sections.map(([,,,extra])=>`<a href="#${postLink}/${extra.id}" ${section===extra.id?'aria-current="location"':''}>${esc(extra.label)}</a>`).join('')}
     </div>
     ${c.sections.map(s=>postSection(c,s,selection,section==='tests'?marker:null)).join('')}
-    ${studyEnd(c,['ai','choreography','play','crossing'])}
+    ${studyEnd(c,['architecture','ai','choreography','play','crossing'])}
   </article>`;
 }
 

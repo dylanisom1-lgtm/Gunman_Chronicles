@@ -36,6 +36,7 @@
         ["Compare the Outpost One ambush across approaches and retreat distances", true],
         ["Specify the Outpost One squad, player choices and prototype acceptance tests", true],
         ["Test faction targeting, the Mainframe’s truce, friendly fire and the portable core on Ferrin Moon", true],
+        ["Specify how perception, private memory, faction orders and Mainframe permissions work together", true],
         ["Review environmental storytelling and sound in play", false],
         ["Agree on recommendations for the first prototype", false]
       ]
@@ -120,6 +121,7 @@
       "test": "Repeat the encounter quietly and then noisily. Record which cue led each group to change its behavior.",
       "tasks": [
         ["Run the Outpost One squad tests in a playable blockout and record what the player understood", false],
+        ["Run the AI-01 acceptance tests in Unreal, including truce delivery, refusal and checkpoint recovery", false],
         [
           "Give each group a goal independent of the player",
           false
@@ -186,6 +188,15 @@
     }
   ],
   "updates": [
+    {
+      "id": "ai-architecture",
+      "date": "2026-12-26",
+      "type": "Decision",
+      "title": "What the Mainframe knows, and what she may do",
+      "detail": "AI-01 brings the squad, faction and Mainframe rules into one specification. Change a call, a sighting or a permission in four examples. The design sets out ten checks for a future Unreal build.",
+      "milestone": "assessment",
+      "chapter": "architecture"
+    },
     {
       "id": "ferrin-alliance",
       "date": "2026-12-26",

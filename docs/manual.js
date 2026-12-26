@@ -103,6 +103,7 @@ function overview(){
     </div></section>
     ${phaseStrip()}
     <div class="study-start">
+      <a href="#guide/architecture">${icon('compass')} AI architecture</a>
       <a href="#guide/alliance">${icon('chat')} Factions &amp; the Mainframe</a>
       <a href="#guide/outpost">${icon('signal')} Outpost One specification</a>
       <a href="#guide/choreography/west4a/e">${icon('target')} Explore Icnus choreography</a>
@@ -185,6 +186,7 @@ function guide(id,section,marker){
   if(c.id==='choreography')return choreographyView(c,section,marker);
   if(c.id==='concepts')return conceptsView(c,section);
   if(c.id==='outpost')return outpostView(c,section,marker);
+  if(c.id==='architecture')return architectureView(c,section,marker);
   const links=c.sections.filter(s=>s[3]?.label);
   return `<div class="pagehead guide-head"><div><span class="kicker">Gunman Chronicles</span><h1>Design guide</h1></div>${tools()}</div>
   <div class="reader">
@@ -246,6 +248,7 @@ function render(){
   if(view==='guide'&&key==='concepts')bindConcepts();
   if(view==='guide'&&key==='outpost')bindOutpost(getChapter(key));
   if(view==='guide'&&key==='alliance')bindFerrin(ferrinRuns);
+  if(view==='guide'&&key==='architecture')bindArchitecture(getChapter(key));
   const select=$('#choose-chapter');
   if(select)select.onchange=()=>location.hash='guide/'+select.value;
   main.focus({preventScroll:true});
@@ -255,9 +258,10 @@ function render(){
     isTrialLink(location.hash) ? $('#trials') :
     location.hash==='#'+ambushRoute ? $('#sightlines') :
     view==='guide'&&key==='outpost'&&section==='tests'&&marker ? document.getElementById('case-'+marker)||$('#tests') :
+    view==='guide'&&key==='architecture'&&section==='tests'&&marker ? document.getElementById('ai-test-'+marker)||$('#tests') :
     view==='guide' && section ? $$('.passage,.place,.methodology details').find(x=>x.id===section) : null;
   if(dest?.matches('.place'))dest.open=true;
-  if(dest?.matches('#sightlines,#trials,.post-section,.post-test'))dest.focus({preventScroll:true});
+  if(dest?.matches('#sightlines,#trials,.post-section,.post-test,.ai-section,.ai-test'))dest.focus({preventScroll:true});
   if(dest)dest.scrollIntoView({block:'start'});
 }
 function filterList(button){
@@ -273,7 +277,7 @@ function buildSearch(){
     results.push({title:c.title,text:c.lead,kind:'Chapter',url:'guide/'+c.id});
     c.sections.forEach(s=>{
       const [state,title,body,extra]=s;
-      const text=[body,extra?.note,extra?.compare,extra?.caption,extra?.alt,extra?.detail,...(extra?.points||[]).flat(),...(extra?.palette||[]).flat()].filter(Boolean).join(' ');
+        const text=[body,extra?.note,extra?.compare,extra?.caption,extra?.alt,extra?.detail,...(extra?.points||[]).flat(),...(extra?.palette||[]).flat(),...(extra?.matrix||[]).flat()].filter(Boolean).join(' ');
       results.push({title,text,kind:c.title+' · '+state,url:'guide/'+c.id+'/'+sectionId(s)});
       for(const r of extra?.route||[])results.push({title:r.name,text:[r.evidence,r.reading,r.test].join(' '),kind:c.title+' · '+r.id,url:'guide/'+c.id+'/'+r.id});
     });
@@ -283,6 +287,7 @@ function buildSearch(){
   results.push({title:'Outpost One pursuit trials',kind:'Icnus · Playtest',
     text:'Eight Xash3D runs. Bandit 2, follow-up AI, early shot, waiting, porch, deeper retreat, flank, canyon bend, search and guard.',url:trialRoute});
   results.push(...outpostSearch(getChapter('outpost')));
+  results.push(...architectureSearch(getChapter('architecture')));
   for(const p of atlas)for(const [i,e] of p.events.entries()){
     results.push({title:e.title,kind:'Icnus · '+p.name+' · '+p.id,
       text:[e.summary,e.test,e.targetsLabel,...(e.beats||trapBeats(e.trap)).flat()].join(' '),

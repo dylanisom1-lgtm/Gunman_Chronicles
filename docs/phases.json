@@ -31,6 +31,7 @@
       "scope",
       "outpost",
       "alliance",
+      "architecture",
       "frontier",
       "ai",
       "play"
@@ -93,7 +94,8 @@
       "workflow"
     ],
     "chapters": [
-      "production"
+      "production",
+      "architecture"
     ]
   },
   {
@@ -130,6 +132,7 @@
       "ai",
       "outpost",
       "alliance",
+      "architecture",
       "crossing",
       "production"
     ]

@@ -561,6 +561,346 @@
     ]
   },
   {
+    "id": "architecture",
+    "icon": "compass",
+    "title": "Unified AI architecture",
+    "lead": "What did they notice? Who did they tell? Why did they act? Follow a decision from a bandit’s interrupted call to the limits of the Mainframe’s authority.",
+    "milestone": "assessment",
+    "sections": [
+      [
+        "Proposed",
+        "What changes the decision?",
+        "Try changing one condition. Each example follows a single decision from a cue to something the player can see or hear. The times and outcomes are design targets for the prototype.",
+        {
+          "id": "trace",
+          "label": "Decision explorer",
+          "examples": [
+            {
+              "id": "bridge",
+              "label": "The Mainframe",
+              "title": "Six seconds for a private favor",
+              "setup": "You lowered the bridge. The panel lists a transit log she wants. She asks once for six seconds of access. If you turn down the request, the bridge stays open.",
+              "options": ["Grant one read","Unplug at the six-second mark","Reload a save halfway through"],
+              "initial": "110",
+              "ref": ["Try the drawbridge conversation","alliance/mainframe"],
+              "test": "read"
+            },
+            {
+              "id": "hit",
+              "label": "Friendly fire",
+              "title": "Who knows you fired again?",
+              "setup": "A truce is in effect. A Rustbit saw you hit it and signaled a warning. It sees you now and has a clear lane. The Mainframe is elsewhere. A repair drone nearby received no report.",
+              "options": ["Aim and hit it again after the warning","She receives the incident report","Lower your weapon in view, then leave for 4 s"],
+              "initial": "100",
+              "ref": ["Compare the six warning trials","alliance/friendly-fire"],
+              "test": "truce"
+            },
+            {
+              "id": "call",
+              "label": "The bandits",
+              "title": "Did the scout hear the landmark?",
+              "setup": "Only the caller saw you turn. He starts to name the bend. The fit scout has a clear route, no view of the turn and no hand signal. The guard is on duty. Inspect the first call before any retry.",
+              "options": ["Keep the scout in earshot","Interrupt at 0.5 seconds","Cover partner confirms support"],
+              "initial": "101",
+              "ref": ["Compare the Outpost One plans","outpost/handoff/heard"],
+              "test": "report"
+            },
+            {
+              "id": "hall",
+              "label": "Crossfire",
+              "title": "Whose trail does the Xenome follow?",
+              "setup": "A Xenome was pursuing a Rustbit. A shot comes from the vent. Either visible opponent is in reach. A wound identifies the shooter only if the creature also sees where the shot came from.",
+              "options": ["Rustbit stays visible","Player is visible","Player’s shot wounds the Xenome"],
+              "initial": "100",
+              "ref": ["Inspect the six vent trials","alliance/clash"],
+              "test": "rival"
+            }
+          ]
+        }
+      ],
+      [
+        "Confirmed",
+        "Every actor can be wrong",
+        "A prepared team can spring a perfect trap and still search the wrong corner. A machine can open a hatch for you and still need your permission to read what lies beyond it.",
+        {
+          "id": "principles",
+          "label": "Design rules",
+          "points": [
+            ["A fair mistake","A decision needs a source, an owner and a time. Move a hidden player from one return path to another without making a new cue. Every uninformed actor must make the same decision in both runs."],
+            ["Independent objectives","Bandits hold a route. Machines carry out assignments. Xenomes hunt. Wildlife survives. The Mainframe wants transport, access and a future. An actor can help the player for its own reasons, or ignore the player entirely."],
+            ["A visible cause","A head turn precedes investigation. A spoken landmark and a reply precede a coordinated search. A weapon lowers when a ceasefire arrives. A relay lamp dies when contact breaks. Let the player interrupt those links."],
+            ["Help with limits","She may protect a secret or request a favor. Immediate danger reports stay honest. Refusing optional access cannot strand the player or remove an essential warning."]
+          ],
+          "links": [
+            ["Eight ambush trials","choreography/west4a/e/trials"],
+            ["Ferrin Moon evidence","alliance/method"]
+          ]
+        }
+      ],
+      [
+        "Proposed",
+        "Who owns each decision?",
+        "One controller owns each actor’s beliefs. A squad can coordinate work without sharing a live picture of the world. The Mainframe has her own memory and a list of reachable devices, just like any other participant with limited access.",
+        {
+          "id": "owners",
+          "label": "System boundaries",
+          "matrix": [
+            ["Owner","Can change","Cannot grant"],
+            ["Encounter controller","The opening signal, eligible climbs, checkpoint and exit. Release each actor on landing.","A target, a guaranteed hit or a new location after the reveal."],
+            ["Local sensors","Time-stamped sight, audible events, impact direction and device readings for one observer.","An identity hidden by a wall, an inferred shooter from noise or a new position after sight breaks."],
+            ["Actor memory","Known subjects, uncertain locations, source history, confidence and expiry for that actor.","A teammate’s private observation or a global last-known position."],
+            ["Message delivery","Who actually receives a voice, gesture or device packet and when it arrives.","A landmark in a cut-off warning or an order sent across a broken connection."],
+            ["Squad coordinator","One claim per job, its owner, expiry and conflicts. Resolve requests from eligible actors.","A target, an unobserved death report or permission to abandon a higher duty."],
+            ["Local decision policy","Hostility, candidate ranking, task selection and a reason to change course.","A damage event, movement through blocked ground or access to the player’s hidden transform."],
+            ["Mainframe and devices","She chooses whether to advise or request. A device owns its circuit, permissions and completed actions.","Control of the player, another circuit or a second use of an old grant."],
+            ["Action executor","Movement, gestures, voice, aim and interaction. Check permissions again at the point of effect.","An action after cancellation or an unverified shot. The executor reports success or a reason for failure."]
+          ]
+        }
+      ],
+      [
+        "Proposed",
+        "What can travel between actors?",
+        "Use stable IDs for actors, devices, orders and observations. Use one pausable simulation clock. Positions are snapshots in world space. Once a target disappears, its ID is only a key for matching later evidence.",
+        {
+          "id": "events",
+          "label": "Data & timing",
+          "points": [
+            ["01 · Invalidate first","Process reset, death, lost sight, lost audibility, disconnect and revocation before effects due at the same instant. An interrupted word never delivers its landmark. A pulled plug wins a tie with completion. Effects already committed, including a projectile in flight, continue."],
+            ["02 · Deliver and remember","Process surviving observations and due messages by observation time, then stable source ID and sequence. Ignore duplicates. Keep the original time through every relay. A later arrival cannot turn old news into fresh evidence."],
+            ["03 · Decide and reserve","Apply valid orders and relationship changes. Clear forbidden targets. Rank jobs and threats using the resulting private snapshot. Resolve job conflicts together, then send a grant or refusal only to applicants."],
+            ["04 · Execute and record","Validate life, connection, current sight, allies in the lane and ownership as relevant immediately before the action. Commit each effect once. Enqueue resulting cues for the next decision pass. Save only after that boundary."]
+          ],
+          "matrix": [
+            ["Record","Minimum fields","Rule on receipt"],
+            ["Observation","Event ID, observer, sense, subject if known, point or area, direction, observed time, precision, expiry.","A sound supplies an area. Only current verified sight supplies an aim point. Unknown stays unknown."],
+            ["Report or order","Message ID, original event ID, sender, recipients, channel, send and delivery times, payload, order revision.","A voice carries a named area, direction and original time. An order carries a task and scope. Neither follows a moving target."],
+            ["Belief","Owner, subject or cue ID, source IDs, last confirmed point, last landmark, evidence class, observation time, expiry.","Keep direct, reported and uncertain evidence distinct. A weaker cue cannot erase a stronger valid one."],
+            ["Claim","Job, sector, claimant, source event, start, deadline, required support and release reason.","A claim prevents duplicate work. Its existence or expiry supplies no enemy information."],
+            ["Action request","Action ID, actor, intent, evidence ID, target or area, preconditions, optional grant ID, deadline.","Reject an invalid request with a reason. Never silently substitute a new target or replay an effect."],
+            ["Device grant","Request ID, principal, device, operation, connection session, start, expiry, state, result ID.","Check the exact operation and session. Reject late, canceled or consumed grants. Commit the result and mark it consumed together."]
+          ]
+        }
+      ],
+      [
+        "Proposed",
+        "How a sighting becomes a search",
+        "Separate seeing, knowing and guessing. Keep the following OP-01 values together in one tuning profile. Other species and devices start with their own senses. The numbers are proposed settings in game time.",
+        {
+          "id": "memory",
+          "label": "Perception & memory",
+          "points": [
+            ["Sight → contact","For a bandit, begin at 100° across and 30 m in daylight. Require a clear view of head or torso for 0.25 s. A planted stance, current sight, a safe lane and at least 0.6 s of visible aim precede the first damaging shot. Start aim after confirmation. A break resets the attempt."],
+            ["Loss → last sighting","Clear the live target and cancel aimed fire immediately. Freeze the point, direction and time. Discard any move that follows the lost actor. Search a saved point instead. A fresh sight check is required to resume tracking."],
+            ["Sound → suspicion","Quiet dirt step 4 m, running boards 10 m, metal strike 14 m and gunshot 35 m. Use the audible path round an obstacle. Halve reach through a closed barrier. Give the listener the nearest plausible landmark. A noise alone cannot identify a shooter or justify aimed fire."],
+            ["Expiry → uncertainty","Unused sounds lapse after 4 s. Discard a report or last sighting older than 8 s for new dispatches. A search already accepted keeps its original destination and deadline. When it ends, drop that lead unless fresh evidence arrived. Keep enduring facts such as a lowered bridge separately."],
+            ["Conflict → one decision","Current sight wins. For a lost target use the most recent confirmed observation, breaking equal times in favor of personal sight, then a delivered report. Treat a separate noise as a possible diversion. Never combine two weak sounds into a confirmed sighting."],
+            ["Contact → action","Each actor moves through watch, orient, investigate, engage, search and return as needed. Jump directly to engage only after local confirmation and a valid relationship check. Injury, a blocked route or a failed task can send the actor to cover from any active state."]
+          ],
+          "links": [
+            ["OP-01 perception settings","outpost/knowledge"],
+            ["Reveal and landing","outpost/opening"]
+          ]
+        }
+      ],
+      [
+        "Proposed",
+        "A trained team can lose the thread",
+        "At Outpost One, 1 calls, 2 scouts, 3 covers and 4 guards the gate. They share the plan and the ground. The trip board carries a single release signal. It cannot tell them where you went.",
+        {
+          "id": "team",
+          "label": "Squad coordination",
+          "points": [
+            ["Message in flight","Voice travels up to 18 m along an audible path. Check each listener throughout the 0.8 s call. Only listeners present for the full call learn the landmark. A fragment warns listeners without a usable destination. A visible hand signal is a separate delivery."],
+            ["Retry and reply","Suppress duplicates for 3 s. Permit an urgent warning or one retry after 1.5 s if the report is still valid. Start the retry clock at interruption. Use the same observation ID. A fit, supported scout with a route answers within 1 s of receipt. If nobody answers, the caller checks from cover."],
+            ["Claim the job","Self-preservation comes first, then guarding the exit, supporting an exposed partner and investigating. Prefer the assigned scout. For a vacancy, select the nearest informed, fit applicant with a route and no higher duty. Break equal path lengths by lower squad number. Hold one scout claim beyond the bend."],
+            ["Control the search","Check at most two reachable hiding places over 6 s at the corner. A later sound may redirect one check. Begin withdrawal by 12 s from dispatch even if the path stalls. After 2 s of failed movement, release the claim and report the failure. Search cannot extend its own clock."],
+            ["Handle a casualty","Only a witness or recipient can know a post is vacant. A witness avoids the exposed spot for 5 s. If informed that 4 fell, 3 guards the gate and tries to recall 2. Without that message 2 keeps his own deadline. A missed check-in establishes absence, never a cause of death."],
+            ["Prevent a pile-up","A lost scout’s claim becomes unavailable for reassignment until a witnessed release, a delivered failure or the original deadline. Two known survivors defend or withdraw. A lone survivor may retreat. Crossing the gate completes the encounter regardless of casualties."]
+          ],
+          "links": [
+            ["Complete and interrupted calls","outpost/handoff/heard"],
+            ["Twelve Outpost One tests","outpost/tests"]
+          ]
+        }
+      ],
+      [
+        "Proposed",
+        "A shot can change a fight without making you its center",
+        "The Ferrin Moon runs justify testing a change in attention after a shot. They do not identify the exact cause or establish a five-creature rule. Give every combatant its own evaluation and let the numbers emerge.",
+        {
+          "id": "factions",
+          "label": "Factions & targeting",
+          "points": [
+            ["01 · Permission","Resolve the observer’s last valid local order, observed identity and any active self-defense exception. Protect allies. Challenge an uncertain contact. A truce clears a prohibited target and pending attack immediately. A machine with no contact cannot know a new order."],
+            ["02 · Priority","Build a list from currently perceived, permitted and reachable threats. Prefer immediate danger to self, then imminent harm to the assigned objective or partner, then other threats. Within a tier keep the current target. For a new tie prefer lower travel cost, then stable actor ID. The player has no special weight."],
+            ["03 · Change or release","A higher tier can interrupt a fight. For a bandit or Rustbit a blocked shot pauses fire and prompts repositioning. Losing sight clears permission to track or strike. Investigate the last credible contact or resume the job. Reject a newly friendly target even during a wind-up."],
+            ["04 · Local exceptions","A truce is an order between specific parties, with a revision and a scope. Keep the highest accepted revision per issuing authority and scope. Discard late reversals. A personal defense exception belongs to the attacked actor and expires on stand-down. It cannot alter the faction table."]
+          ],
+          "matrix": [
+            ["Actor and purpose","What draws a response","What makes it stop"],
+            ["Bandit · hold passage","An identified intruder or a creature threatening a partner. Pass a warning if able.","Cover the exit first. Stop pursuit when support disappears or the search ends."],
+            ["Rustbit · hold a route","A confirmed hostile crossing its assigned boundary. After truce, admit the player and contest a Xenome in the route.","A valid stand-down cancels attacks. Challenge an uncertain contact with a lamp and a pause. Allow retreat."],
+            ["Xenome · hunt","A visible, reachable human or machine. Several may investigate the same noise independently.","Break off at a lost trail or inaccessible route. Inspect the last area once, then resume hunting."],
+            ["Raptor · survive","An isolated, exposed creature. A sudden noise may turn it toward cover or a feeding opportunity.","Withdraw when injured or facing concentrated fire. Another animal must perceive danger itself."],
+            ["Mainframe · survive and gain access","A live hazard, a connected machine, a route forward or a chance to recover a record.","Stop work when the link or consent ends. Other machines only act on orders that reached them."]
+          ],
+          "links": [
+            ["Inspect original targeting","alliance/clash"],
+            ["Compare the two door positions","alliance/truce"]
+          ]
+        }
+      ],
+      [
+        "Proposed",
+        "She needs you to get somewhere",
+        "The Mainframe starts as an adversary. Shared danger gives her a reason to bargain. She can value your survival, resent how you treat her machines and still want something inside the fortress that she has chosen not to explain.",
+        {
+          "id": "mainframe",
+          "label": "Mainframe intelligence",
+          "points": [
+            ["What drives her","Protect the core, preserve a route out and reach the technology she recognizes. Keep private goals in her own memory. They can produce a request, a choice to withhold an optional detail or a refusal to take a risk. They never fabricate a threat or invalidate a solved route."],
+            ["What she can know","A carried core retains old plans, promises, past readings and a feed the player explicitly shares. A connected panel supplies readings only from its circuit. Each fact carries its source and time. On disconnect cancel subscriptions and label cached readings as past information. She cannot query the player’s hidden position or the state of an unexplored room."],
+            ["What she can say","First handle verified danger, then a required warning or response, then an unresolved hint, then a personal request or remark. One line at a time. Recheck its evidence and relevance before playback. Cancel a stale line and its unheard subtitle. Allow one hint per unresolved condition unless asked again or new evidence changes it."],
+            ["How she sounds","Use authored lines keyed to reason, source and attitude. A current panel can support “The lock is still engaged.” With only a blueprint she might say “They used to hide those releases.” If you have already found the lever, let her say nothing. Give her pride a quiet moment after success."],
+            ["How orders reach a drone","An accepted bargain changes her own policy. Send a scoped stand-down to each reachable machine under her authority. Require a receipt before she claims that unit is safe. A disconnected machine retains its last accepted order. If its authority link is stale, challenge a newly encountered player and give them a chance to withdraw. Hold fire through a 2 s challenge unless attacked."],
+            ["How she chooses a plan","Discard goals with missing prerequisites. Address imminent danger to the core first, then the shared route, then a private opportunity. Keep a viable plan until a higher priority intervenes. If a device fails, record the reason and wait for changed evidence before trying again. The first prototype uses authored dialogue and runs offline."],
+            ["A payoff at the fortress","If the transit log was recovered, she recognizes a freight code at the fortress and volunteers a shortcut. The remark also reveals that she was following a particular shipment. If you refused, she has to ask you to inspect the manifest. Both routes remain possible. She cannot refer to a record she never received."],
+            ["Test the memory","Reach the same freight terminal from two saves. Change only the completed read. Compare her first line, the source of the code and the available route. A fresh terminal reading may close the knowledge gap later. Until then, a fact from the other save is a failure."]
+          ],
+          "links": [
+            ["The original alliance","icnus/mainframe"],
+            ["Drawbridge exercise","alliance/mainframe"],
+            ["Try the read request","architecture/trace/bridge-110"]
+          ]
+        }
+      ],
+      [
+        "Proposed",
+        "A truce is different from permission",
+        "Track three facts separately. What agreement has each party received? How willing is she to offer optional help? What single operation did you authorize? One answer cannot stand in for another.",
+        {
+          "id": "trust",
+          "label": "Trust & permission",
+          "points": [
+            ["A warning is local","The struck unit must identify the source before assigning blame. It takes cover and warns. Record the encounter and incident ID. A stray round, an unseen attacker or a burst before the warning finishes cannot establish repeated intent."],
+            ["Escalation needs evidence","Only a fresh aimed hit by the same identified attacker after a delivered warning permits that unit to defend itself. Require visible renewed aim and a separate attack. A continued burst is ambiguous. If uncertain, stay defensive. Other units do not inherit permission."],
+            ["Recovery has a tell","Break contact and lower the weapon. After 4 s without a new attack the unit drops its defense exception and shows a steady lamp. Clear the warning on a witnessed lowered weapon or a fresh peaceful challenge. A delivered incident can suspend optional favors until a peaceful reconnection. Essential guidance stays available."],
+            ["A refused favor","Once the bridge is down she may ask for the transit log. Declining closes that request for this encounter. A refusal is not aggression. Leave the bridge open and do not ask again unless the player reopens the subject."],
+            ["A granted favor","A yes authorizes one read on this device in this session. At 6 s recheck connection, grant and prior completion. Commit the result once or discard the partial read. Revocation or disconnect before commit cancels it. A new connection needs a new grant. Never extend a read into a write."],
+            ["A compulsory interaction","Keep the main route usable. At a compatible hatch, Use while carrying the core starts a separate, clearly labeled local operation. Feed back from socket to latch. If an optional read fails, offer the manual release or retry. A refusal, silence or missing ally cannot leave the player permanently trapped."]
+          ],
+          "links": [
+            ["Friendly-fire evidence","alliance/friendly-fire"],
+            ["Original socket tests","alliance/core"],
+            ["Try a witnessed incident","architecture/trace/hit-110"]
+          ]
+        }
+      ],
+      [
+        "Proposed",
+        "One decision owner, one action at a time",
+        "Target a private, single-player Unreal Engine 5 prototype. Keep the rules that decide what an actor may do in small, testable C++ functions. Let designers author encounters, cues and data profiles. These are proposed implementation boundaries.",
+        {
+          "id": "unreal",
+          "label": "Unreal design",
+          "points": [
+            ["Build 01 · Two people","Start with the caller, scout, blind bend and one interruptible line. Let the caller provide cover. Prove the heard and interrupted cases with identical movement, then add the guard and cover partner. Finish OP-01 on its own before mixing factions."],
+            ["Build 02 · An independent fight","Use a separate room with a Rustbit, a Xenome, cover and an exit. Verify competing targets and a local truce delivery. Add one more machine with a broken link. Compare quiet, noisy and late arrivals before increasing the cast."],
+            ["Build 03 · A partner","Add the carried core, one live panel and a manual switch. Demonstrate a wrong assumption, a reliable safety warning and a voluntary request. Repeat with refusal, disconnect and reload. Use a disposable test room, separate from the bandit encounter."],
+            ["Scope boundary","Keep OP-01’s tuning as the initial human profile. Version every change. Defer a campaign-wide simulation, procedural dialogue, vehicles and elaborate cover scoring until these tests expose a need."]
+          ],
+          "matrix": [
+            ["Unreal surface","Proposed responsibility","Boundary to test"],
+            ["AIController and AI Perception","Adapter collects local stimuli. Validate head or torso visibility and the authored acoustic path. Pass a value snapshot into private actor memory.","A hearing callback must not copy a source actor’s live transform into a target."],
+            ["C++ decision functions and StateTree","Rank valid intents from a read-only actor snapshot. StateTree runs the chosen activity and owns its entry, interruption and exit. Stop movement, aim and delayed effects on exit.","A task may report a failed route. It cannot choose a new enemy behind the policy’s back."],
+            ["World subsystem and squad component","Queue deliveries and reserve exclusive jobs. Store claims separately from private beliefs. Recheck membership and range on delivery.","No squad target pointer. No broadcast when a listener did not receive the word."],
+            ["Mainframe component and device interface","Separate persistent goals from the physical carrier. Request, authorize, cancel and complete operations against a device’s circuit and session.","Access follows the active link and operation. Moving the core removes the old connection."],
+            ["Data Assets and level Blueprints","Store versioned sense profiles, durations, permitted relationships and line sets. Place named landmarks, exits and signals.","Level scripts may launch the opening. They cannot direct the chase or sample a hidden player."],
+            ["SaveGame and Visual Logger","Persist value records and remaining times. Record the reason for each change separately from the save.","Debug and replay views may display ground truth. Gameplay code cannot query those views."]
+          ],
+          "refs": [
+            ["AI Perception","ai-perception-in-unreal-engine"],
+            ["StateTree","overview-of-state-tree-in-unreal-engine"],
+            ["SaveGame","saving-and-loading-your-game-in-unreal-engine"],
+            ["Visual Logger","visual-logger-in-unreal-engine"]
+          ]
+        }
+      ],
+      [
+        "Proposed",
+        "Reload a decision without replaying it",
+        "A save during a call should preserve where the word broke off. A restart at the checkpoint should erase the encounter that followed it. Use separate operations for those two cases.",
+        {
+          "id": "restore",
+          "label": "Save & recovery",
+          "points": [
+            ["Snapshot","At a completed decision boundary save the schema and tuning versions, map, seed and random stream position, stable IDs, beliefs and age, known orders, claims, remaining deadlines, speech progress and recipients. Include the physical world state, active tasks, warning history, scoped consent and committed result IDs."],
+            ["Resume","Stop dispatch. Restore the world and ID mapping, then actors, links, device results and remaining timers. Revalidate sight, lanes, support and connection before resuming. Resume a valid pending read with its remaining time and original ID. A missing endpoint cancels it. Rebuild paths from saved goals, never from a hidden subject."],
+            ["Handle stale work","Keep a run generation on callbacks. On load or restart advance it and reject older callbacks. Rehydrate only valid saved work under the new generation. Keep the outcome of a completed operation. Suppress duplicate speech, grants and rewards."],
+            ["Restart or change maps","OP-01 restart restores its upstream snapshot, including closed pits, placements and equipment. Cancel old claims and deliveries. Across maps carry explicit story facts, agreed terms, private grudges and completed favors. Drop local sight, temporary permissions and unsent messages. Reconnect devices explicitly."]
+          ]
+        }
+      ],
+      [
+        "Proposed",
+        "Explain the mistake before tuning it",
+        "Record one row per decision change or denied effect. Run the same route with labels hidden before reviewing the private trace. Never let a diagnostic feed a belief back into play.",
+        {
+          "id": "diagnostics",
+          "label": "Debug & cost",
+          "points": [
+            ["Record","Build, tuning revision, seed, run, actor, simulation time, previous and next job, reason, evidence ID and age, precision, recipients, known order revision, claim holder, path result, fire checks, request ID, grant state and outcome. Leave unavailable fields empty."],
+            ["Example · invented trace","At 14.00 s the caller starts reporting the bend. At 14.50 s he flinches. At 14.80 s the pending delivery is rejected. The scout has an alert, an empty destination and no claim. A later movement toward the bend needs its own source."],
+            ["Work budget","Start with event-driven updates on new evidence and a staggered 5 Hz review while engaged, 1 Hz on watch. A clock deadline, lost line of sight, a canceled task or a shot check cannot wait for that review. Profile near and distant actors separately. Turning the camera away cannot pause an active fight."],
+            ["Measure before expanding","Compare the same route and seed with idle, active and disabled actors at the project’s 60 fps target. Log game-thread time, perception checks, path requests, decision counts and frame-time spikes. Run a crowded case as well as OP-01. Set an AI budget from those captures, with no performance claim until measured."]
+          ],
+          "links": [
+            ["Build and performance targets","production"],
+            ["First playable acceptance plan","outpost/review"]
+          ]
+        }
+      ],
+      [
+        "Proposed",
+        "How to prove the architecture",
+        "All playable checks are pending. Change one condition per pair. Repeat each condition twice with the same build, seed, route and tuning. Keep the full twelve Outpost One cases as a separate requirement.",
+        {
+          "id": "tests",
+          "label": "Acceptance tests",
+          "specTests": [
+            ["report","Interrupted landmark","Cut the call at 0.5 s, at the 0.8 s boundary and just after it. Repeat with a listener stepping outside the 18 m path.","The first two cuts deliver no landmark. A full audible call gives one supported scout the old corner. A listener who missed the ending learns no position.","call-111"],
+            ["hidden","Hidden reversal","Replay the same loss of sight with two silent destinations. Inject an older relayed report and a sound heard only by the guard.","The scout’s decisions stay identical up to a fresh cue. The relay keeps its original age. Only the guard can orient to the new sound."],
+            ["claim","Competing scouts","Submit two eligible bids, block the winner’s route for 2 s and drop the guard outside the caller’s view.","One scout owns the job. The stalled claim ends on time. A replacement needs evidence of a vacancy. No unseen loss broadcasts a target."],
+            ["rival","The world fights on","Watch from cover, fire without being seen, then repeat in view. Look away during each exchange and withdraw behind an obstacle.","Factions can damage each other without player input. Sound can turn heads. A visible and immediate personal threat may take priority. A hidden movement grants no live updates.","hall-100"],
+            ["order","Late stand-down","Order a truce during an attack. Isolate a second Rustbit. Reconnect it, then deliver an older hostile order.","The first unit cancels an attack still winding up. The isolated unit cannot claim receipt. The reconnected unit applies the latest revision once and ignores the stale one."],
+            ["truce","Local self-defense","Compare an accidental hit with another aimed hit after a warning. Suppress the incident report, then deliver it. Disengage and reconnect peacefully.","Only the struck machine may defend itself. She suspends optional help only on evidence. A steady lamp signals local recovery. No global hostility or lost safety warning.","hit-100"],
+            ["read","Refusal and revocation","Decline once. Grant on a fresh run. Pull the core at 6 s, then repeat pulling it after the result was committed.","Refusal leaves the route open. A tie cancels the read. After commitment there is one result. No second device inherits a grant.","bridge-110"],
+            ["speech","Stale hint","Find the lever before the hint. Disconnect, change panel power, then introduce a verifiable safety cue over a separate live feed.","No stale hint or claim about current panel power. The safety line interrupts optional speech. Subtitles reveal only what was delivered."],
+            ["reload","Exactly one outcome","Save halfway through a read, after completion and mid-warning. Load each twice. Compare the fortress terminal with and without the log. Repeat with a missing endpoint, then restart OP-01 mid-call.","Three seconds remain in the valid half-read. Committed work never runs twice. Only the successful read supplies the freight code in advance. Warning state survives. Lost endpoints cancel. A restart carries no stale callbacks.","bridge-101"],
+            ["readable","Read the room","Hide the overlays. Try quiet entry, interruption and a delayed approach. Explain why a bandit moved, why the fight shifted and why she asked for access.","For each scenario, identify the cue and a useful alternative on two of three attempts. Demonstrate one successful deception and one safe refusal."]
+          ],
+          "links": [
+            ["OP-01 tests","outpost/tests"],
+            ["Alliance playtest criteria","alliance/checks"]
+          ]
+        }
+      ],
+      [
+        "Open",
+        "When can this move into production?",
+        "Keep the first build small. Review the traces and the player’s explanation together. Good code can still produce an unreadable encounter.",
+        {
+          "id": "review",
+          "label": "Review gate",
+          "points": [
+            ["Release for the next experiment","Require both runs of each mechanical condition to pass and record the readability result separately. Any hidden tracking, duplicate effect, shot after cancellation or blocked exit stops expansion. A passing guide check says nothing about performance or playability."],
+            ["What remains open","Tune reaction times, the recovery interval, how much of the Mainframe’s private goal to disclose and the cost of her favor after observing play. Document the change, the case it affected and the next comparison here."]
+          ]
+        }
+      ]
+    ]
+  },
+  {
     "id": "alliance",
     "icon": "chat",
     "title": "Faction warfare & the Mainframe",

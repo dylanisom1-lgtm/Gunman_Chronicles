@@ -270,6 +270,82 @@ for(const link of ['carried','panel','lost']){
 assert.match(scope.bridgeReply('panel','down','no')[2],/No read starts/);
 assert.match(scope.bridgeReply('panel','down','yes')[2],/disconnect early/);
 console.log('Ferrin Moon study, 606 samples, eight comparisons and drawbridge decisions checked.');
+const design=chapters.find(c=>c.id==='architecture');
+assert(design&&design.milestone==='assessment');
+assert(updates.some(u=>u.id==='ai-architecture'&&u.chapter===design.id));
+assert(['original','infrastructure','prototype'].every(id=>phases.find(p=>p.id===id).chapters.includes(design.id)));
+assert(!milestones.find(m=>m.id==='encounter').tasks.find(([task])=>task.includes('AI-01'))[1]);
+assert(read('index.html').includes('architecture.js')&&read('index.html').includes('architecture.css')&&read('architecture.css').length);
+new Script(read('architecture.js')).runInNewContext(scope);
+const {aiExamples,aiChecks,aiTraceLink}=new Script('({aiExamples,aiChecks,aiTraceLink})').runInNewContext(scope);
+const examples=aiExamples(design),specTests=aiChecks(design);
+assert.deepEqual(examples.map(x=>x.id),['bridge','hit','call','hall']);
+const testIDs=unique(specTests.map(t=>t[0]));
+assert.equal(testIDs.size,10);
+const pathsAI=new Set(scope.architectureSearch(design).map(e=>e.url));
+const aiRendered=scope.architectureView(design);
+assert(!aiRendered.includes('undefined'));
+const flowLinks=Array.from(scope.aiFlow().matchAll(/href="#guide\/architecture\/([a-z-]+)"/g),m=>m[1]);
+assert.equal(flowLinks.length,8);
+assert(flowLinks.every(id=>design.sections.some(s=>s[3].id===id)));
+for(const [,,,extra] of design.sections){
+  assert(aiRendered.includes('id="'+extra.id+'"'));
+  if(extra.matrix)assert(extra.matrix.every(r=>r.length===3&&r.every(Boolean)));
+  for(const [,path] of [...(extra.links||[]),...(extra.examples||[]).map(e=>e.ref)]){
+    const [id,slug,marker]=path.split('/');
+    const chapter=chapters.find(c=>c.id===id);
+    assert(chapter,path);
+    if(!slug)continue;
+    if(id==='choreography'){assert.equal(path,studyPath.slice(6));continue;}
+    assert(chapter.sections.some(s=>s[3]?.id===slug),path);
+    if(id==='outpost'&&marker)assert(specPaths.has('guide/'+path));
+    if(id==='architecture'&&marker){
+      const {item,bits}=scope.aiExampleState(design,marker);
+      assert.equal(aiTraceLink(item,bits),'guide/'+path);
+    }
+  }
+}
+for(const [id,title,setup,pass,example] of specTests){
+  assert(title&&setup&&pass&&pathsAI.has('guide/architecture/tests/'+id));
+  assert(scope.architectureView(design,'tests',id).includes('id="ai-test-'+id+'" class="ai-test ai-highlight"'));
+  if(example){
+    const {item,bits}=scope.aiExampleState(design,example);
+    assert.equal(item.id+'-'+bits,example);
+    assert.equal(scope.aiLinkedTest(item,bits),id);
+  }
+}
+for(const item of examples){
+  assert.equal(item.options.length,3);
+  assert(testIDs.has(item.test)&&pathsAI.has(aiTraceLink(item,item.initial)));
+  for(let i=0;i<8;i++){
+    const bits=i.toString(2).padStart(3,'0');
+    const marker=item.id+'-'+bits;
+    const result=scope.aiDecision(item.id,bits);
+    assert(result.title&&result.cue&&result.steps.length===3);
+    const selected=scope.aiExampleState(design,marker);
+    assert.equal(selected.item.id,item.id);
+    assert.equal(selected.bits,bits);
+    const page=scope.architectureView(design,'trace',marker);
+    assert(page.includes('data-share="guide/architecture/trace/'+marker+'"')&&page.includes(result.title));
+    assert(page.includes('data-ai-check href="#guide/architecture/tests/'+scope.aiLinkedTest(item,bits)+'"'));
+    assert.equal((page.match(/ checked/g)||[]).length,[...bits].filter(b=>b==='1').length);
+    if(item.id==='bridge')assert.equal(result.committed,[4,5].includes(i));
+    if(item.id==='hit'){
+      assert.equal(result.defensive,[4,6].includes(i));
+      assert.equal(result.restricted,[6,7].includes(i));
+    }
+    if(item.id==='call'){
+      assert.equal(result.dispatched,i===5);
+      assert.equal(result.received,[4,5].includes(i));
+    }
+    if(item.id==='hall')assert.equal(result.target,['none','none','player','player','rustbit','rustbit','rustbit','player'][i]);
+  }
+}
+for(const bad of ['bridge-0101','hit-','hall-2','other-000','call-<b>']){
+  const {item,bits}=scope.aiExampleState(design,bad);
+  assert.equal(bits,item.initial);
+}
+console.log('AI-01 design examples, all 32 combinations, ten future test descriptions and their links checked.');
 for(const [,,,extra] of art){
   assert(extra.alt && extra.detail && (!extra.study || (extra.link && sceneIDs.has(extra.study))));
   for(const suffix of ['original.jpg','concept.webp','thumb.webp']){
