@@ -1,0 +1,181 @@
+{
+  "phase": "Pre-production",
+  "milestones": [
+    {
+      "id": "foundation",
+      "title": "Project foundations",
+      "status": "Complete",
+      "goal": "Establish a working reference, an engine target and a shared place for design decisions.",
+      "test": "Verify the installed game, the editor version and the repository independently.",
+      "tasks": [
+        [
+          "Inventory the retail installation",
+          true
+        ],
+        [
+          "Confirm the running Unreal Editor version",
+          true
+        ],
+        [
+          "Connect the project repository",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "identity",
+      "title": "Define the frontier",
+      "status": "In progress",
+      "goal": "Choose a landmark, a reason to reach it and the first choice along the way.",
+      "test": "Agree on one location, one player objective and one choice that changes how the encounter unfolds.",
+      "tasks": [
+        [
+          "Commit to the colonial sci-fi Western setting",
+          true
+        ],
+        [
+          "Set a single-player PC scope",
+          true
+        ],
+        [
+          "Choose the opening landmark and objective",
+          false
+        ],
+        [
+          "Agree on the first meaningful player choice",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "combat",
+      "title": "Movement & gunplay",
+      "status": "Planned",
+      "goal": "Find a movement speed and a weapon rhythm that make quick decisions feel natural.",
+      "test": "A tester can cross the same space two ways and switch weapon modes under pressure without opening a menu.",
+      "tasks": [
+        [
+          "Build a small movement course with placeholder geometry",
+          false
+        ],
+        [
+          "Prototype one weapon with two distinct modes",
+          false
+        ],
+        [
+          "Test the controls and sightlines on both routes",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "encounter",
+      "title": "Enemy intelligence",
+      "status": "Planned",
+      "goal": "Make two enemy groups respond to one another while giving the player room to intervene.",
+      "test": "Repeat the encounter quietly and then noisily. Record which cue led each group to change its behavior.",
+      "tasks": [
+        [
+          "Give each group a goal independent of the player",
+          false
+        ],
+        [
+          "Test sight, noise and last-known position",
+          false
+        ],
+        [
+          "Verify that enemies can lose contact and search",
+          false
+        ],
+        [
+          "Compare the outcomes of three approaches",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "location",
+      "title": "First finished location",
+      "status": "Planned",
+      "goal": "Carry one stretch of the frontier from a blockout to a lit, audible, playable place.",
+      "test": "A new tester can identify the objective and two routes from the environment alone, including during a firefight.",
+      "tasks": [
+        [
+          "Approve the silhouette and material palette",
+          false
+        ],
+        [
+          "Dress one exterior and a connected interior",
+          false
+        ],
+        [
+          "Test lighting, sound cues and route readability",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "slice",
+      "title": "Playable vertical slice",
+      "status": "Planned",
+      "goal": "Combine movement, combat and the setting into a short, self-contained PC build.",
+      "test": "Complete a start-to-finish playtest, reload a checkpoint, replay the encounter differently and record performance.",
+      "tasks": [
+        [
+          "Connect the approach, encounter and exit",
+          false
+        ],
+        [
+          "Restore encounter state from a checkpoint",
+          false
+        ],
+        [
+          "Package and playtest a Windows build",
+          false
+        ],
+        [
+          "Record performance and decide what to expand",
+          false
+        ]
+      ]
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-12-25",
+      "type": "Decision",
+      "title": "The Western stays",
+      "detail": "The colonial sci-fi Western is central to the reimagining. Frontier life should shape the layouts, tools and sound of the world.",
+      "milestone": "identity",
+      "chapter": "frontier",
+      "id": "western"
+    },
+    {
+      "date": "2026-12-25",
+      "type": "Research",
+      "title": "Original installation inventoried",
+      "detail": "The retail installation contains 72 compiled maps, 304 model files and 2,293 audio files. Four maps are labeled as cinematics and five appear in the multiplayer rotation. Several maps can form a single location.",
+      "milestone": "foundation",
+      "chapter": "scope",
+      "id": "inventory"
+    },
+    {
+      "date": "2026-12-25",
+      "type": "Setup",
+      "title": "Unreal Engine 5.9 verified",
+      "detail": "The running editor and engine build information both confirm version 5.9.0. A portable Blender 4.5 executable was also located. No gameplay build has been tested.",
+      "milestone": "foundation",
+      "chapter": "production",
+      "id": "editor"
+    },
+    {
+      "date": "2026-12-25",
+      "type": "Setup",
+      "title": "The field manual has a home",
+      "detail": "The public project repository will track design decisions, milestone evidence and development notes. The original game files stay outside the repository.",
+      "milestone": "foundation",
+      "chapter": "production",
+      "id": "repository"
+    }
+  ]
+}

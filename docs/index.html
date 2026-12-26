@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#151613">
+  <meta name="description" content="The working design guide for a personal Gunman Chronicles reimagining. Explore the frontier, follow milestones and read development notes.">
+  <meta property="og:title" content="Gunman Chronicles · Field Manual">
+  <meta property="og:description" content="Design decisions, milestones and development notes for a sci-fi Western.">
+  <meta property="og:image" content="https://dylanisom1-lgtm.github.io/Gunman_Chronicles/assets/frontier.webp">
+  <title>Gunman Chronicles · Field Manual</title>
+  <link rel="icon" href="./assets/badge.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/frontier.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="./manual.css">
+  <script defer src="./manual.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="mast">
+    <div class="wrap header-inner">
+      <a href="#overview" class="brand" aria-label="Field manual, project overview">
+        <img src="./assets/badge.svg" width="39" height="39" alt="">
+        <span>Field Manual</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#overview">Overview</a><a href="#guide">Design guide</a><a href="#milestones">Milestones</a><a href="#updates">Updates</a>
+      </nav>
+      <div class="tools">
+        <button id="search" class="search-btn" aria-label="Search the manual" title="Search (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5.5 5.5"/></svg><span>Search</span><kbd>/</kbd></button>
+        <a id="repo" class="plain-tool" target="_blank" rel="noopener" href="https://github.com/dylanisom1-lgtm/Gunman_Chronicles" title="View repository" aria-label="View the public repository on GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M12 .65a11.55 11.55 0 0 0-3.65 22.52c.58.11.79-.25.79-.56v-2.18c-3.22.7-3.9-1.36-3.9-1.36-.52-1.35-1.28-1.71-1.28-1.71-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.74-1.55-2.57-.29-5.27-1.28-5.27-5.71 0-1.26.45-2.3 1.19-3.1-.12-.3-.51-1.48.11-3.07 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.77.12 3.07a4.46 4.46 0 0 1 1.18 3.1c0 4.44-2.7 5.41-5.28 5.7.42.36.79 1.06.79 2.15v3.21c0 .31.21.67.8.56A11.55 11.55 0 0 0 12 .65Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+  <main id="content" class="wrap" tabindex="-1">
+    <p class="waiting">Opening the field manual…</p>
+    <noscript>This interactive guide needs JavaScript. The project files can also be read on GitHub.</noscript>
+  </main>
+  <footer class="wrap"><span>Gunman Chronicles &nbsp; / &nbsp; Independent fan project</span><span id="edition"></span></footer>
+  <dialog id="finder" aria-labelledby="finder-label">
+    <div class="dialog-head"><h2 id="finder-label">Search the manual</h2><button class="close" aria-label="Close search" data-close></button></div>
+    <input type="search" id="query" placeholder="Try “ambush” or “water tower”" aria-label="Search words" autocomplete="off">
+    <div id="result-count" class="minor" role="status"></div><div id="results"></div>
+  </dialog>
+  <dialog id="editor" aria-labelledby="editor-title"></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>

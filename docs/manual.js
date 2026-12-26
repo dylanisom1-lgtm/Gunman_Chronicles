@@ -1,0 +1,292 @@
+'use strict';
+
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
+const repo = $('#repo').href;
+const paths = {
+  book:'M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2v15',
+  flag:'M5 22V3m0 1c5-5 9 4 15 0v10c-6 4-10-5-15 0',
+  log:'M5 5h16M5 12h16M5 19h16M2 5h.2M2 12h.2M2 19h.2',
+  clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+  edit:'m16 4 2-2 4 4-2 2M16 4 4 16l-1 5 5-1L20 8M16 4l4 4',
+  link:'M9 15l6-6M6 12l-2 2a4.25 4.25 0 0 0 6 6l3-3M18 12l2-2a4.25 4.25 0 0 0-6-6l-3 3',
+  print:'M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6zM17 12h1',
+  close:'M5 5l14 14M19 5 5 19',
+  check:'m4 12 5 5 11-11',
+  more:'m7 10 5 5 5-5',
+  chat:'M21 11c0 5-4 8-9 8-1 0-3 0-4-1l-6 3 2-6a9 9 0 1 1 17-4Z',
+  compass:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM16 7l-2.5 6.5L7 16l3-6z',
+  sun:'M2 16h20M5 19h14M8 22h8M6 16a6 6 0 0 1 12 0M12 2v4M3.6 6.5l2 2M20.4 6.5l-2 2M1 12h2M21 12h2',
+  target:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 1v7M12 16v7M1 12h7m8 0h7M12 12h.1',
+  signal:'M9 8a5 5 0 0 0 0 8m6-8a5 5 0 0 1 0 8M6 5a9 9 0 0 0 0 14M18 5a9 9 0 0 1 0 14M12 11a1 1 0 1 1 0 2 1 1 0 0 1 0-2',
+  map:'m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3zM8 3v15M16 6v15',
+  tools:'M15 3a6 6 0 0 0-6 8l-7 7 4 4 7-7a6 6 0 0 0 8-7l-4 4-4-1-1-4 4-4z',
+  monitor:'M2 4h20v13H2zM12 17v4M7 21h10',
+  copy:'M8 8h13v13H8zM4 15H3V3h12v1'
+};
+const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
+const esc = x=>String(x).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+const date = d => new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
+const tag = x => `<span class="tag ${esc(x.toLowerCase().replaceAll(' ','-'))}">${esc(x)}</span>`;
+let manual, chapters, tasks, updates, active, results, timer;
+const getTask = id=>tasks.find(t=>t.id===id);
+const getChapter = id=>chapters.find(c=>c.id===id);
+const closed = m=>m.tasks.filter(t=>t[1]).length;
+const totalDone = ()=>tasks.filter(m=>m.status==='Complete').length;
+const discussion = (title,ref) => {
+  const text = `Field manual · ${title}\n${location.href.split('#')[0]}#${ref}\n\nObservation or proposed change\n\n\nHow would we test it?\n`;
+  return `<a class="action" href="${repo}/issues/new?title=${encodeURIComponent('[Guide] '+title+' — ')}&amp;body=${encodeURIComponent(text)}" target="_blank" rel="noopener" title="Open a public GitHub issue">${icon('chat')}Discuss on GitHub</a>`;
+};
+const tools = ()=>`<div class="actions"><button class="action" data-share>${icon('link')}Copy link</button><button class="action hide-phone" data-print>${icon('print')}Print</button></div>`;
+const header=(title,desc,actions=tools())=>`<div class="pagehead"><div><span class="kicker">Gunman Chronicles</span><h1>${esc(title)}</h1><p>${esc(desc)}</p></div>${actions}</div>`;
+function subhead(name,label,url,ico){
+  return `<div class="subhead"><h2>${icon(ico)}${name}</h2><a href="#${url}">${label}</a></div>`;
+}
+function meter(m){
+  const n=closed(m), count=m.tasks.length;
+  return `<div class="meter"><progress value="${n}" max="${count}" aria-label="Milestone checklist"></progress><span>${n} of ${count} done</span></div>`;
+}
+function listTasks(m){
+  return `<ul class="checks">${m.tasks.map(([text,done])=>`<li class="${done?'checked':''}"><span class="tick">${done?icon('check'):''}</span><span class="sr">${done?'Done':'Pending'}. </span>${esc(text)}</li>`).join('')}</ul>`;
+}
+function logPreview(){
+  return `<div class="log-preview">${updates.slice(0,3).map((u,i)=>`<a href="#updates/${u.id}" class="event"><div class="line"><span class="category">${esc(u.type)}</span><time>${date(u.date)}</time></div><h3>${esc(u.title)}</h3><p>${esc(u.detail)}</p></a>`).join('')}</div>`;
+}
+function overview(){
+  const m=active;
+  return `<section class="hero" aria-label="Project overview">
+    <div class="hero-content"><div class="hero-label">Game design document</div>
+      <h1><img src="./assets/title.svg" alt="Gunman Chronicles" width="462" height="131"></h1>
+      <div class="meta"><span class="phase">${esc(manual.phase)}</span><span>Unreal Engine 5.9</span><span>PC · Single-player</span></div>
+    </div></section>
+    <div class="columns">
+      <section>${subhead(totalDone()===tasks.length?'Final milestone':'Current milestone','All milestones','milestones','flag')}
+        <div class="focus">
+          <div class="line"><span class="minor">Milestone ${tasks.indexOf(m)+1} of ${tasks.length}</span>${tag(m.status)}</div>
+          <h3><a href="#milestones/${m.id}">${esc(m.title)}</a></h3>
+          <p>${esc(m.goal)}</p>${meter(m)}${listTasks(m)}
+          <div class="focus-end"><a class="cta" href="#milestones/${m.id}">View milestone</a><button class="text-btn" data-edit="${m.id}">${icon('edit')}Update progress</button></div>
+        </div>
+      </section>
+      <section>${subhead('Latest updates','View all','updates','clock')}${logPreview()}</section>
+    </div>
+    <section class="directory">${subhead('Design guide','Open guide','guide','book')}
+    <div class="tiles">${chapters.map(c=>`<a class="tile" href="#guide/${c.id}">${icon(c.icon)}<div><h3>${esc(c.title)}</h3><p>${esc(c.lead)}</p></div></a>`).join('')}</div></section>`;
+}
+function guide(id,section){
+  const c=getChapter(id)||chapters[0], m=getTask(c.milestone);
+  const sectionId=s=>s[1].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-+$/,'');
+  return `<div class="pagehead guide-head"><div><span class="kicker">Gunman Chronicles</span><h1>Design guide</h1></div>${tools()}</div>
+  <div class="reader">
+    <aside><div class="minor">Chapters</div>${chapters.map(ch=>`<a href="#guide/${ch.id}" ${ch===c?'aria-current="page"':''}>${icon(ch.icon)}${esc(ch.title)}</a>`).join('')}
+      <label class="selector"><span class="sr">Chapter</span><select id="choose-chapter">${chapters.map(ch=>`<option value="${ch.id}" ${ch===c?'selected':''}>${esc(ch.title)}</option>`).join('')}</select>${icon('more')}</label>
+    </aside>
+    <article>
+      <div class="chapter"><span class="chapter-mark">${icon(c.icon)}</span><h2>${esc(c.title)}</h2><p>${esc(c.lead)}</p></div>
+      ${c.sections.map(s=>`<section id="${sectionId(s)}" class="passage"><div class="line">${tag(s[0])}<button class="plain-tool" data-share="guide/${c.id}/${sectionId(s)}" title="Copy section link" aria-label="Copy link to ${esc(s[1])}">${icon('link')}</button></div><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></section>`).join('')}
+      <div class="article-foot"><a class="action" href="#milestones/${m.id}">${icon('flag')}${esc(m.title)}</a>${discussion(c.title,'guide/'+c.id)}</div>
+    </article>
+  </div>`;
+}
+function milestoneRow(m,idx,open){
+  const linked=chapters.filter(c=>c.milestone===m.id);
+  return `<details class="milestone" id="m-${m.id}" data-status="${m.status}" ${open?'open':''}>
+    <summary><span class="num">${String(idx+1).padStart(2,'0')}</span><span class="ms-name">${esc(m.title)}</span>${tag(m.status)}
+    <span class="ms-count">${closed(m)}/${m.tasks.length} tasks</span>${icon('more')}</summary>
+    <div class="ms-detail">
+      <p>${esc(m.goal)}</p>${meter(m)}${listTasks(m)}
+      <div class="test"><strong>Completion test</strong><p>${esc(m.test)}</p></div>
+      ${linked.length?`<div class="related">${linked.map(c=>`<a href="#guide/${c.id}">${icon('book')}${esc(c.title)}</a>`).join('')}</div>`:''}
+      <div class="article-foot"><button class="cta" data-edit="${m.id}">${icon('edit')}Update progress</button>${discussion(m.title,'milestones/'+m.id)}<button class="action" data-share="milestones/${m.id}">${icon('link')}Copy link</button></div>
+    </div></details>`;
+}
+const filters=values=>`<div class="filters" role="group" aria-label="Filter results">${['All',...new Set(values)].map(v=>`<button type="button" data-filter="${esc(v)}" aria-pressed="${v==='All'}">${esc(v)}</button>`).join('')}</div>`;
+function milestones(id){
+  const current=getTask(id)||active;
+  return header('Milestones',`${totalDone()} of ${tasks.length} milestones complete. Each milestone has its own checklist and completion test.`)+
+    filters(tasks.map(x=>x.status))+`<div class="road">${tasks.map((m,i)=>milestoneRow(m,i,current===m)).join('')}</div>`;
+}
+function logView(){
+  return header('Updates','Decisions, research and completed work, newest first.',`<button class="cta" data-edit="${active.id}">${icon('edit')}Log an update</button>`)+
+  filters(updates.map(x=>x.type))+`<div class="journal">${updates.map((u,i)=>`<article id="u-${i}" class="log-row" data-status="${esc(u.type)}">
+    <time datetime="${u.date}">${date(u.date)}</time><div><div class="line"><span class="category">${esc(u.type)}</span><button class="plain-tool" data-share="updates/${esc(u.id)}" aria-label="Copy link to update">${icon('link')}</button></div>
+      <h2>${esc(u.title)}</h2><p>${esc(u.detail)}</p><div class="related"><a href="#milestones/${u.milestone}">${icon('flag')}${esc(getTask(u.milestone).title)}</a>${getChapter(u.chapter)?`<a href="#guide/${u.chapter}">${icon('book')}${esc(getChapter(u.chapter).title)}</a>`:''}</div>
+    </div></article>`).join('')}</div>`;
+}
+function render(){
+  if(location.hash==='#content'){$('#content').focus();return;}
+  const [page,key,section]=location.hash.slice(1).split('/');
+  const views={overview,guide,milestones,updates:logView};
+  const view=Object.hasOwn(views,page)?page:'overview';
+  const main=$('#content');
+  main.innerHTML = views[view](key,section);
+  for(const a of $$('nav a')){
+    if(a.hash==='#'+view){
+      a.setAttribute('aria-current','page');
+      document.title=`${view==='guide'?(getChapter(key)||chapters[0]).title:a.textContent} · Gunman Chronicles`;
+    }else a.removeAttribute('aria-current');
+  }
+  const select=$('#choose-chapter');
+  if(select)select.onchange=()=>location.hash='guide/'+select.value;
+  main.focus({preventScroll:true});
+  window.scrollTo(0,0);
+  const dest = view==='updates' && key ? document.getElementById('u-'+updates.findIndex(x=>x.id===key)) :
+    view==='milestones' && key ? document.getElementById('m-'+key) :
+    view==='guide' && section ? $$('.passage').find(x=>x.id===section) : null;
+  if(dest)dest.scrollIntoView({block:'start'});
+}
+function filterList(button){
+  const filter=button.dataset.filter;
+  $$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  $$('[data-status]').forEach(n=>n.hidden=filter!=='All'&&n.dataset.status!==filter);
+}
+function buildSearch(){
+  results=[];
+  chapters.forEach(c=>{
+    results.push({title:c.title,text:c.lead,kind:'Chapter',url:'guide/'+c.id});
+    c.sections.forEach(([state,title,text])=>results.push({title,text,kind:c.title+' · '+state,url:'guide/'+c.id+'/'+title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-+$/,'')}));
+  });
+  tasks.forEach(m=>results.push({title:m.title,text:[m.goal,m.test,...m.tasks.map(x=>x[0])].join(' '),kind:'Milestone · '+m.status,url:'milestones/'+m.id}));
+  updates.forEach(u=>results.push({title:u.title,text:u.detail,kind:'Update · '+u.type,url:'updates/'+u.id}));
+}
+function search(){
+  const words=$('#query').value.toLowerCase().trim().split(/\s+/);
+  const matches=words[0]?results.filter(r=>words.every(w=>(r.title+' '+r.text+' '+r.kind).toLowerCase().includes(w))):results.filter(r=>r.kind==='Chapter');
+  $('#result-count').textContent=!words[0]?'Browse chapters':matches.length===1?'1 result':matches.length+' results';
+  $('#results').innerHTML=matches.map(r=>`<a href="#${r.url}"><span>${esc(r.kind)}</span><strong>${esc(r.title)}</strong><p>${esc(r.text)}</p></a>`).join('')||'<p>No matches. Try a shorter phrase or search for “patrol”.</p>';
+}
+function openSearch(){
+  $('#finder').showModal();
+  $('#query').value='';
+  search();
+  $('#query').focus();
+}
+function message(t){
+  const el=$('#toast');el.textContent=t;el.classList.add('on');
+  clearTimeout(timer);timer=setTimeout(()=>el.classList.remove('on'),2400);
+}
+async function copyLink(ref){
+  const link=ref?location.href.split('#')[0]+'#'+ref:location.href;
+  try{await navigator.clipboard.writeText(link);message('Link copied');}
+  catch{window.prompt('Copy link',link);}
+}
+async function readJSON(path){
+  const res=await fetch('./'+path,{cache:'no-cache'});
+  if(!res.ok)throw Error(path+' unavailable');
+  return res.json();
+}
+const editor=$('#editor');
+const options=(values,current)=>values.map(([k,label])=>`<option value="${esc(k)}" ${k===current?'selected':''}>${esc(label)}</option>`).join('');
+const choice=(id,values,current)=>`<div class="selector"><select id="${id}">${options(values,current)}</select>${icon('more')}</div>`;
+function openEditor(id){
+  editor.innerHTML=`<div class="dialog-head"><h2 id="editor-title">Record progress</h2><button class="close" data-close aria-label="Close editor">${icon('close')}</button></div>
+    <p>Draft an update here. It becomes public after a maintainer saves it on GitHub.</p>
+    <form id="draft">
+      <label>Milestone${choice('milestone-choice',tasks.map(m=>[m.id,m.title]),id)}</label>
+      <div id="update-checks"></div>
+      <div class="edit-line"><label>Entry type${choice('change-type',['Progress','Decision','Playtest','Research','Setup','Blocker'].map(s=>[s,s]),'Progress')}</label>
+      <label>Related chapter${choice('change-chapter',[['','None'],...chapters.map(c=>[c.id,c.title])],chapters.find(c=>c.milestone===id)?.id||'')}</label></div>
+      <label>Headline<input id="change-title" placeholder="What changed?" maxlength="84" required pattern=".*\\S.*"></label>
+      <label>Update<textarea id="change-note" rows="3" placeholder="What did we learn? What should happen next?" maxlength="1200" required></textarea></label>
+      <div id="edit-error" role="alert"></div>
+      <div class="edit-foot"><button type="submit" class="cta">Review update</button><button type="button" class="action" data-close>Cancel</button></div>
+    </form><div id="review" hidden></div>`;
+  const draft=$('#draft');
+  const showChecks=()=>{
+    const m=getTask($('#milestone-choice').value);
+    $('#update-checks').innerHTML=`<fieldset><legend>Completed tasks</legend>${m.tasks.map(([t,done])=>`<label><input type="checkbox" ${done?'checked':''}>${esc(t)}</label>`).join('')}</fieldset>
+      <label>Status${choice('change-state',['Planned','In progress','Blocked','Complete'].map(x=>[x,x]),m.status)}</label>`;
+    $('#change-chapter').value=chapters.find(c=>c.milestone===m.id)?.id||'';
+    $('#update-checks fieldset').onchange=()=>{
+      const xs=$$('#update-checks input');
+      const select=$('#change-state');
+      if(xs.every(x=>x.checked))select.value='Complete';
+      else if(select.value!=='Blocked')select.value='In progress';
+    };
+  };
+  $('#milestone-choice').onchange=showChecks;
+  showChecks();
+  draft.onsubmit=async e=>{
+    e.preventDefault();
+    const error=$('#edit-error');error.textContent='';
+    const data=structuredClone(manual);
+    const m=data.milestones.find(x=>x.id===$('#milestone-choice').value);
+    m.status=$('#change-state').value;
+    $$('#update-checks input').forEach((x,i)=>m.tasks[i][1]=x.checked);
+    if((m.status==='Complete')!==(closed(m)===m.tasks.length)){
+      error.textContent='Choose Complete exactly when all tasks are checked.';return;
+    }
+    if(m.status==='Planned'&&closed(m)){
+      error.textContent='Choose In progress or Blocked for a milestone with completed tasks.';return;
+    }
+    const title=$('#change-title').value.trim(),detail=$('#change-note').value.trim();
+    if(!title||!detail){error.textContent='Add a headline and an update.';return;}
+    const now=new Date(), day=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+    const entry={id:'log-'+Date.now().toString(36),date:day,type:$('#change-type').value,title,detail,milestone:m.id,chapter:$('#change-chapter').value};
+    data.updates.unshift(entry);
+    try{
+      if(JSON.stringify(await readJSON('progress.json'))!==JSON.stringify(manual)){
+        error.textContent='A newer record is online. Save your note, refresh the page and reapply it before publishing.';return;
+      }
+    }catch{error.textContent='The latest published record could not be checked. Reconnect and try again.';return;}
+    draft.hidden=true;
+    const preview=$('#review');
+    preview.hidden=false;
+    const issue=repo+'/issues/new?title='+encodeURIComponent('['+entry.type+'] '+title)+'&body='+encodeURIComponent(`${m.title} · ${m.status}\n\n${detail}\n\n${m.tasks.map(([label,done])=>`- [${done?'x':' '}] ${label}`).join('\n')}`);
+    preview.innerHTML=`<div class="line">${tag(m.status)}<time>${date(day)}</time></div><h3>${esc(title)}</h3><p>${esc(detail)}</p>${meter(m)}
+      <h4>Publish as a maintainer</h4><ol><li>Copy the complete record below.</li><li>Open the GitHub editor. Replace all of <code>progress.json</code> with the copied text.</li><li>Review the diff and commit to <code>main</code>. Pages will rebuild for every device.</li></ol>
+      <div class="edit-foot"><button class="cta" id="copy-record">${icon('copy')}Copy record</button><a href="${repo}/edit/main/docs/progress.json" target="_blank" rel="noopener" class="action">Open GitHub editor</a></div>
+      <details><summary>View complete record</summary><textarea aria-label="Complete progress record" rows="6" readonly></textarea></details>
+      <div class="edit-foot"><button class="action" id="edit-again">Keep editing</button><a class="action" target="_blank" rel="noopener" href="${esc(issue)}">Suggest as a public issue</a></div>`;
+    const area=$('#review textarea');area.value=JSON.stringify(data,null,2)+'\n';
+    $('#copy-record').onclick=async()=>{
+      try{await navigator.clipboard.writeText(area.value);$('#copy-record').textContent='Record copied';}
+      catch{$('#review details').open=true;area.focus();area.select();$('#copy-record').textContent='Copy selected text';}
+    };
+    $('#edit-again').onclick=()=>{preview.hidden=true;draft.hidden=false;editor.scrollTop=0;};
+    $('#copy-record').focus({preventScroll:true});
+    editor.scrollTop=0;
+  };
+  editor.showModal();
+  editor.scrollTop=0;
+}
+function bind(){
+  $('#search').onclick=openSearch;
+  $('#query').oninput=search;
+  $('#query').onkeydown=e=>{
+    if(e.key==='Enter'||e.key==='ArrowDown'){
+      e.preventDefault();
+      const first=$('#results a');
+      if(first)e.key==='Enter'?first.click():first.focus();
+    }
+  };
+  $('#finder .close').innerHTML=icon('close');
+  document.addEventListener('keydown',e=>{
+    if($('dialog[open]')||e.isComposing)return;
+    if(e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();openSearch();}
+  });
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button,a');if(!b)return;
+    if(b.hasAttribute('data-close'))b.closest('dialog').close();
+    if(b.hasAttribute('data-filter'))filterList(b);
+    if(b.hasAttribute('data-edit'))openEditor(b.dataset.edit);
+    if(b.hasAttribute('data-share'))copyLink(b.dataset.share);
+    if(b.hasAttribute('data-print'))window.print();
+    if(b.matches('a[href^="#"]')&&!b.classList.contains('skip')){
+      if($('#finder').open)$('#finder').close();
+      if(location.hash===b.hash){e.preventDefault();render();}
+    }
+  });
+  window.addEventListener('hashchange',render);
+}
+async function boot(){
+  [manual,chapters]=await Promise.all([readJSON('progress.json'),readJSON('chapters.json')]);
+  tasks=manual.milestones;updates=manual.updates;
+  active=tasks.find(t=>t.status==='In progress')||tasks.find(t=>t.status!=='Complete')||tasks.at(-1);
+  $('#edition').textContent='Updated '+date(updates[0].date);
+  buildSearch();bind();render();
+}
+boot().catch(err=>{
+  $('#content').innerHTML=`<h1>Field manual unavailable</h1><p>Open the guide on GitHub Pages or use a local web server, then refresh.</p><a class="action" href="${repo}/tree/main/docs">Open the guide files</a>`;
+  console.error(err);
+});

@@ -1,0 +1,196 @@
+[
+  {
+    "id": "scope",
+    "icon": "compass",
+    "title": "Creative direction",
+    "lead": "What to preserve, what to change and how to judge a first build.",
+    "milestone": "identity",
+    "sections": [
+      [
+        "Confirmed",
+        "The game we remember",
+        "Keep the friction between a frontier settlement and the technology that sustains it. A rider on the horizon and a landing beacon should belong in the same picture. The original colonial sci-fi Western atmosphere is the creative priority."
+      ],
+      [
+        "Confirmed",
+        "A personal reimagining",
+        "Design for one player on PC. Improve the look of the world and the decisions enemies make. The project can change distances, routes and encounters when doing so brings the setting to life."
+      ],
+      [
+        "Proposed",
+        "The first ten minutes",
+        "Give the player a landmark they can see but cannot reach directly. Let them notice a conflict before either side spots them. By the time they arrive, the route they chose should have changed who is waiting there."
+      ],
+      [
+        "Open",
+        "A memory worth protecting",
+        "Which sight, sound or encounter from the original would make the new version feel familiar immediately? Record that memory before deciding how much space or detail the location needs."
+      ]
+    ]
+  },
+  {
+    "id": "frontier",
+    "icon": "sun",
+    "title": "Art & world",
+    "lead": "Build a working colony where the machinery has outlived its warranty.",
+    "milestone": "identity",
+    "sections": [
+      [
+        "Confirmed",
+        "The colonial Western",
+        "Keep the Western visible at a distance. From a ridge, the player should recognize a town, the working land around it and the wilderness that closes in at the edge. Its dependence on off-world technology gives the place its character."
+      ],
+      [
+        "Proposed",
+        "Two generations of construction",
+        "The first settlers landed with standardized pressure modules. The next generation added open porches, shade cloth and yards for repairing equipment. Show the join between those generations. A hand-cut brace across a factory-made door tells a story that a pristine wall cannot."
+      ],
+      [
+        "Proposed",
+        "Light, color and scale",
+        "Reserve the orange of low sunlight for open ground. Put cool steel, faded paint and deep shade under porch roofs. Give active machinery a consistent lamp color and a sound cue so a player can read its state even in silhouette."
+      ],
+      [
+        "Proposed",
+        "The sound of habitation",
+        "Start with the thump of a distant pump. Closer in, add a loose belt, dry grit on sheet metal and a radio struggling to hold a signal. When the pump stops, the player should hear what it was masking."
+      ],
+      [
+        "Open",
+        "The first landmark",
+        "A water tower makes the colony’s dependence on one machine obvious. A grounded transport suggests a settlement built around a failed departure. Choose one silhouette before commissioning a full environment."
+      ]
+    ]
+  },
+  {
+    "id": "play",
+    "icon": "target",
+    "title": "Movement & weapons",
+    "lead": "Let the player change tactics without losing sight of the fight.",
+    "milestone": "combat",
+    "sections": [
+      [
+        "Proposed",
+        "Find the stride first",
+        "Set up a straight run, a turn through a doorway and a climb to a roof. Tune acceleration, stopping distance and camera movement against those three actions. Preserve the ability to reverse course when a new threat appears."
+      ],
+      [
+        "Proposed",
+        "One tool, two commitments",
+        "Test one adjustable weapon in a broad, close-range mode and a precise, slower mode. Give each a distinct moving part, report and reticle. The player should be able to tell which is ready while watching an enemy."
+      ],
+      [
+        "Proposed",
+        "Make space matter",
+        "Place a long lane beside a covered route with tight corners. The lane rewards precision. The covered route rewards a quick reaction. Count how often the tester changes modes and ask what prompted the switch."
+      ],
+      [
+        "Open",
+        "How much should switching cost?",
+        "Try an instant switch and a short mechanical adjustment. Keep the delay only if it creates an interesting decision and the player can tell when the weapon is ready."
+      ]
+    ]
+  },
+  {
+    "id": "ai",
+    "icon": "signal",
+    "title": "Enemy intelligence",
+    "lead": "Give people, machines and wildlife different reasons to notice you.",
+    "milestone": "encounter",
+    "sections": [
+      [
+        "Confirmed",
+        "Enemies with readable intent",
+        "Improved enemy intelligence is a core goal. Judge improvements by what players can see, hear and exploit during an encounter."
+      ],
+      [
+        "Proposed",
+        "A sound behind the pump house",
+        "A human calls out and watches the nearest exit. A predator moves downwind and waits. A maintenance drone turns its lamp toward the sound, then finishes inspecting the valve if nothing moves. Start with the same noise and three different priorities."
+      ],
+      [
+        "Proposed",
+        "What an enemy knows",
+        "Track the last reliable cue, its position and how long ago it occurred. An enemy who loses sight should investigate that place. A teammate can learn about it through a call or a working radio. Interrupting the signal should matter."
+      ],
+      [
+        "Proposed",
+        "A fight that can end",
+        "Give the patrol a reason to defend the pump, the predator a reason to retreat when hurt and the drone a job to resume. Watch the space for a minute without entering. Then cross it in view and compare the outcome."
+      ],
+      [
+        "Open",
+        "First pair to test",
+        "Build two behaviors before attempting all three. A patrol and a predator test tracking and retreat. A patrol and a machine test communication and competing objectives."
+      ]
+    ]
+  },
+  {
+    "id": "crossing",
+    "icon": "map",
+    "title": "First encounter",
+    "lead": "A proposed test at a settlement’s failing water relay.",
+    "milestone": "identity",
+    "sections": [
+      [
+        "Proposed",
+        "The dry crossing",
+        "A ridge overlooks a station. Below, a stranded convoy blocks the short road. A pump has fallen silent, and a patrol keeps looking toward the gulch. The player needs to reach the relay and reopen the crossing."
+      ],
+      [
+        "Proposed",
+        "Three approaches",
+        "The roof gives a clear view but exposes the player against the sky. The drainage ditch conceals movement until a loose metal grate gives it away. The road is fastest if the patrol is busy elsewhere."
+      ],
+      [
+        "Proposed",
+        "A choice the player can hear",
+        "Starting the backup motor masks footsteps and attracts the patrol. Leaving it off keeps the yard quiet enough to hear an animal under the boardwalk. Neither approach should depend on an invisible trigger that knows the player’s route."
+      ],
+      [
+        "Proposed",
+        "Keep the exit possible",
+        "A damaged motor must leave a manual route through the gate. Test a quiet crossing, a loud intervention and a long delay. Record the first point where the player understood why the scene changed."
+      ],
+      [
+        "Open",
+        "What belongs in the first build?",
+        "The relay is a pitch. Decide whether it captures the remembered frontier better than a remote landing site before making it part of the campaign."
+      ]
+    ]
+  },
+  {
+    "id": "production",
+    "icon": "tools",
+    "title": "Build & testing",
+    "lead": "Use small, repeatable tests to make production decisions.",
+    "milestone": "slice",
+    "sections": [
+      [
+        "Confirmed",
+        "Reference and tools",
+        "Unreal Engine 5.9.0 is available for development. The original installation is a reference for the project. Keep retail assets and local machine details out of this public manual."
+      ],
+      [
+        "Proposed",
+        "A small build with a clear end",
+        "Aim for a 10–15 minute playable route with an exterior, a connected interior, two enemy groups, one configurable weapon and a checkpoint. Leave vehicles, multiplayer and the wider campaign for a later scope decision."
+      ],
+      [
+        "Proposed",
+        "Playtest record",
+        "Capture the build revision, route, action, expected reaction and observed reaction. Include one quiet run, one fight and one checkpoint reload. The most useful note records a specific surprise and the cue that caused it."
+      ],
+      [
+        "Proposed",
+        "Performance target",
+        "Start by measuring at 2560 × 1440 with a working target of 60 frames per second. Compare the same camera path with and without active enemies. Record CPU and GPU frame times separately so the next change addresses the actual bottleneck."
+      ],
+      [
+        "Open",
+        "Expansion decision",
+        "Before extending the campaign, compare the time spent building the location with the time a player spends exploring it. The monthly budget and release schedule remain undecided."
+      ]
+    ]
+  }
+]

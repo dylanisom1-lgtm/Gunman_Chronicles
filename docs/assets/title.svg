@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 462 131" role="img" aria-label="Gunman Chronicles">
+<defs>
+  <path id="n" d="M0 0H28L50 53V12H44V0H72V12H66V87H45L22 33V75H28V87H0V75H6V12H0Z"/>
+  <path id="c" d="M0 4 4 0H19L23 4V11H17V6H6V25H17V20H23V27L19 31H4L0 27Z"/>
+  <path id="star" d="M0 -13L3 -3L11 -5L6 1L9 9L0 5L-9 9L-6 1L-11 -5L-3 -3Z"/>
+</defs>
+<g fill="#ffeac7" transform="translate(0 2)">
+<path d="M1 11 12 0H54L65 11V29H43V14H24V73H43V54H34V41H66V87H54L50 82 43 87H12L1 76Z"/>
+<path transform="translate(70)" d="M0 0H34V12H28V73H45V12H39V0H71V12H66V76L55 87H17L6 76V12H0Z"/>
+<use href="#n" x="145"/>
+<path transform="translate(221)" d="M0 0H35L47 42 59 0H93V12H87V75H93V87H59V75H65V33L51 79H39L25 33V75H31V87H0V75H6V12H0Z"/>
+<path transform="translate(318)" fill-rule="evenodd" d="M0 75H5L17 12H12V0H61V12H56L68 75H73V87H39V75H45L43 63H26L24 75H30V87H0ZM28 50H41L35 15Z"/>
+<use href="#n" x="390"/>
+</g>
+<g transform="translate(0 100)" fill="#ffad5e">
+<path d="M0 13H28V17H0ZM434 13H462V17H434Z"/><use href="#star" x="46" y="16"/><use href="#star" x="416" y="16"/>
+<use href="#c" x="70"/>
+<path transform="translate(106)" d="M0 0H6V12H17V0H23V31H17V18H6V31H0Z"/>
+<path transform="translate(142)" fill-rule="evenodd" d="M0 0H19L23 4V15L18 19 24 31H17L11 20H6V31H0ZM6 6V14H17V6Z"/>
+<path transform="translate(178)" fill-rule="evenodd" d="M0 4 4 0H19L23 4V27L19 31H4L0 27ZM6 6V25H17V6Z"/>
+<path transform="translate(214)" d="M0 0H6L17 19V0H23V31H17L6 12V31H0Z"/>
+<path transform="translate(250)" d="M0 0H11V5H8.5V26H11V31H0V26H2.5V5H0Z"/>
+<use href="#c" x="274"/>
+<path transform="translate(310)" d="M0 0H6V25H21V31H0Z"/>
+<path transform="translate(343)" d="M0 0H21V6H6V12H18V18H6V25H21V31H0Z"/>
+<path transform="translate(376)" d="M0 4 4 0H18L22 4V10H16V6H6V12H18L22 16V27L18 31H4L0 27V21H6V25H16V18H4L0 14Z"/>
+</g></svg>
