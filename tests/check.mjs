@@ -284,6 +284,10 @@ const testIDs=unique(specTests.map(t=>t[0]));
 assert.equal(testIDs.size,10);
 const pathsAI=new Set(scope.architectureSearch(design).map(e=>e.url));
 const aiRendered=scope.architectureView(design);
+assert(aiRendered.includes('href="#guide/architecture/signal-bend"'));
+assert(aiRendered.includes('id="signal-bend"') && aiRendered.includes('10.15 s'));
+assert(updates.some(u=>u.id==='signal-bend' && u.milestone==='encounter'));
+assert(!milestones.find(m=>m.id==='encounter').tasks.find(([task])=>task.includes('memory panel hidden'))[1]);
 assert(!aiRendered.includes('undefined'));
 const flowLinks=Array.from(scope.aiFlow().matchAll(/href="#guide\/architecture\/([a-z-]+)"/g),m=>m[1]);
 assert.equal(flowLinks.length,8);
@@ -328,7 +332,7 @@ for(const item of examples){
     const page=scope.architectureView(design,'trace',marker);
     assert(page.includes('data-share="guide/architecture/trace/'+marker+'"')&&page.includes(result.title));
     assert(page.includes('data-ai-check href="#guide/architecture/tests/'+scope.aiLinkedTest(item,bits)+'"'));
-    assert.equal((page.match(/ checked/g)||[]).length,[...bits].filter(b=>b==='1').length);
+    assert.equal((page.match(/<input\b[^>]*\schecked\b/g)||[]).length,[...bits].filter(b=>b==='1').length);
     if(item.id==='bridge')assert.equal(result.committed,[4,5].includes(i));
     if(item.id==='hit'){
       assert.equal(result.defensive,[4,6].includes(i));

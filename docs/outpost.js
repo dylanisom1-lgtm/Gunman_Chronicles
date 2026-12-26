@@ -151,7 +151,7 @@ function outpostView(c,section,marker){
   const selection=postSelection(c,section==='handoff'?marker:null);
   return `<article class="post-spec">
     ${studyHeader(c,'')}
-    <div class="post-meta"><span>OP-01 · Encounter specification</span><span>v0.1 · Awaiting prototype</span></div>
+    <div class="post-meta"><span>OP-01 · Encounter specification</span><a href="#guide/architecture/signal-bend">Two-bandit trial →</a></div>
     <p class="post-lead">${esc(c.lead)}</p>
     <div class="jump-list" role="navigation" aria-label="Specification index">
       ${c.sections.map(([,,,extra])=>`<a href="#${postLink}/${extra.id}" ${section===extra.id?'aria-current="location"':''}>${esc(extra.label)}</a>`).join('')}

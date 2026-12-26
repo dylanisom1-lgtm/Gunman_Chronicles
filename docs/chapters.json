@@ -620,6 +620,32 @@
       ],
       [
         "Confirmed",
+        "Signal Bend · First playable experiment",
+        "A call can put a scout on your trail and leave the freight gate unguarded. Cut the call and he stays near your exit. The first private Unreal build tests that tradeoff in an original freight yard with two bandits.",
+        {
+          "id": "signal-bend",
+          "label": "Signal Bend · build 01",
+          "points": [
+            ["First listen","Press 1 and wait by the green freight stack for seven seconds. Listen for the reply and the boots on gravel. Repeat with 2. Try both again and run through the blue lights at Gate 07. Which outcome made it easier to get out?"],
+            ["Try the interruption","Press 3 for manual control. Strafe right with D, then press Space while the caller speaks. The caller can try once more after 1.5 s. Use the mouse to look and left click to stun. R restarts. Tab reveals who saw you and what the scout heard."],
+            ["What ran","Build 01.1 uses a fixed layout, the upstream checkpoint and 60 simulation steps per second. The private Windows project passed 27 automated checks in Unreal Engine 5.9. A clean checkout produced the same decision trace. The tests use two separate memories and authored paths."],
+            ["What still needs a player","With Tab off, tell the two men apart, explain why the scout moved or held, and exploit that difference on a replay. Judge the temporary voices, footsteps and poses before adding the other two bandits. The full squad, faction warfare and Mainframe tests remain open."]
+          ],
+          "matrix": [
+            ["Change","What the scout received","Observed response"],
+            ["Let the word finish","At 0.80 s he heard the name of the bend.","He answered 0.45 s later and left his post. When the player stayed there, he saw them for himself."],
+            ["Cut at 0.50 s or exactly 0.80 s","He heard trouble without a destination.","He asked where and held his post. One step after the boundary, the report was already delivered."],
+            ["Move away unseen","He retained the same named corner for two different hidden destinations.","He checked two places and returned 10.15 s after dispatch. Both routes produced identical decisions."],
+            ["Cross the rear lane after a cut","He got his own clear view of the player.","He engaged without a report. The player still reached the gate with both men alive."]
+          ],
+          "links": [
+            ["Change the conditions","architecture/trace/call-101"],
+            ["Full squad acceptance tests","outpost/tests"]
+          ]
+        }
+      ],
+      [
+        "Confirmed",
         "Every actor can be wrong",
         "A prepared team can spring a perfect trap and still search the wrong corner. A machine can open a hatch for you and still need your permission to read what lies beyond it.",
         {
@@ -863,7 +889,7 @@
       [
         "Proposed",
         "How to prove the architecture",
-        "All playable checks are pending. Change one condition per pair. Repeat each condition twice with the same build, seed, route and tuning. Keep the full twelve Outpost One cases as a separate requirement.",
+        "Signal Bend has tested the timing of a spoken landmark and the scout’s response to a hidden reversal. The larger cases below still require their full casts and conditions. Change one condition per pair and repeat each twice with the same build, seed, route and tuning.",
         {
           "id": "tests",
           "label": "Acceptance tests",
@@ -1183,7 +1209,7 @@
       [
         "Proposed",
         "Acceptance tests",
-        "All cases are awaiting a playable build. Record a build ID, tuning revision, seed and checkpoint for each attempt. Hold the route constant between paired tests. A successful diagram check cannot pass an enemy behavior test.",
+        "The two-bandit Signal Bend trial covers parts of 04, 05 and 06. All twelve full-squad cases remain open. Record the build, tuning revision, seed and checkpoint. Hold the route constant between paired tests.",
         {
           "id": "tests",
           "label": "Acceptance tests",

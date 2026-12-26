@@ -15,7 +15,9 @@ The first phase with unfinished milestones is current. Early work in a later pha
 
 ## How to read it
 
-The [unified AI architecture · AI-01](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/architecture) defines how actors learn, share, decide and act. Open the [system diagram](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/architecture/owners) or [change a decision](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/architecture/trace/bridge-110). **Copy this case** preserves the selected example and its three conditions. The examples illustrate proposals. The [Unreal acceptance checks](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/architecture/tests) await a playable build.
+The [unified AI architecture · AI-01](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/architecture) defines how actors learn, share, decide and act. Open the [system diagram](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/architecture/owners) or [change a decision](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/architecture/trace/bridge-110). **Copy this case** preserves the selected example and its three conditions.
+
+[Signal Bend · build 01](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/architecture/signal-bend) records the first two-bandit Unreal experiment. Compare the interrupted warning with a completed call and a quiet reversal. The build stays private. The [full acceptance plan](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/architecture/tests) includes the wider squad, factions and Mainframe.
 
 The [faction warfare study](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/alliance) covers 24 staged Ferrin Moon trials in Xash3D FWGS. [Compare targets](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/alliance/clash) at four seconds, then switch to Run B and inspect the end of the fight. The [drawbridge exercise](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/alliance/mainframe) is a proposal for the Mainframe’s behavior.
 
