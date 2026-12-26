@@ -4,6 +4,15 @@
 
 An independent fan project exploring the colonial sci-fi Western identity of Gunman Chronicles. This repository hosts the design document and its progress record. It contains no playable build or original game assets. The cover is original AI-generated concept art for the manual.
 
+## Project phases
+
+1. [Understand the original](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#phases/original) and classify the evidence.
+2. [Establish the artistic direction](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#phases/art) for the colonial sci-fi Western.
+3. [Establish development infrastructure](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#phases/infrastructure) and verify a reproducible private build.
+4. [Build a playable prototype](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#phases/prototype) and test it in different ways.
+
+The first phase with unfinished milestones is current. Early work in a later phase can start without changing that order. Each phase has a shareable link, a deliverable and a completion test.
+
 ## How to read it
 
 - **Confirmed** records a decision. **Proposed** describes an idea to test. **Open** identifies a decision to make.
@@ -22,6 +31,7 @@ An independent fan project exploring the colonial sci-fi Western identity of Gun
 
 - Edit [docs/chapters.json](docs/chapters.json) for design decisions. Each section uses the order status, heading and prose. Keep section headings stable when possible because their names form section links.
 - Edit [docs/progress.json](docs/progress.json) to set the phase, change the roadmap or add dated evidence. Keep IDs stable, put newer entries first and link decisions to their chapter. State which test passed when closing a milestone.
-- GitHub Pages serves `main` from `/docs`. No separate build, analytics service or client credentials are needed.
+- Maintain the scope, deliverables, chapter links and milestone IDs in [docs/phases.json](docs/phases.json). Assign each milestone to one phase in roadmap order.
+- GitHub Pages serves the site from `main`. The root entry opens `/docs/` and preserves deep links. Publishing directly from `/docs` also works.
 - For a local preview, run `python -m http.server 8000 --bind 127.0.0.1 --directory docs` at the repository root. Visit [the local preview](http://127.0.0.1:8000/). Run `node tests/check.mjs` with Node 18 or later to check the record and links.
 - All committed files and issue comments are public. Keep installation files, licensed assets, keys, account information and machine-specific details outside this repository.

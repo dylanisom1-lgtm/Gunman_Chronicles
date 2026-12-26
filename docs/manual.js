@@ -28,7 +28,7 @@ const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${pat
 const esc = x=>String(x).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
 const date = d => new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
 const tag = x => `<span class="tag ${esc(x.toLowerCase().replaceAll(' ','-'))}">${esc(x)}</span>`;
-let manual, chapters, tasks, updates, active, results, timer;
+let manual, chapters, tasks, updates, active, results, timer, phases, currentPhase;
 const getTask = id=>tasks.find(t=>t.id===id);
 const getChapter = id=>chapters.find(c=>c.id===id);
 const closed = m=>m.tasks.filter(t=>t[1]).length;
@@ -52,6 +52,47 @@ function listTasks(m){
 function logPreview(){
   return `<div class="log-preview">${updates.slice(0,3).map((u,i)=>`<a href="#updates/${u.id}" class="event"><div class="line"><span class="category">${esc(u.type)}</span><time>${date(u.date)}</time></div><h3>${esc(u.title)}</h3><p>${esc(u.detail)}</p></a>`).join('')}</div>`;
 }
+const groupTasks = phase => phase.milestones.map(getTask);
+const phaseFor = task => phases.find(p=>p.milestones.includes(task.id));
+const phaseNo = phase => phases.indexOf(phase)+1;
+const phaseDone = phase => groupTasks(phase).every(t=>t.status==='Complete');
+const phaseStatus = p => phaseDone(p)?'Complete':groupTasks(p).some(t=>t.status==='Blocked')?'Blocked':
+  p===currentPhase?'Current':groupTasks(p).some(t=>t.status==='In progress')?'Started':'Planned';
+const phaseLink = m => {
+  const p=phaseFor(m);
+  return `<a href="#phases/${p.id}">${icon('map')}Phase ${phaseNo(p)} · ${esc(p.label)}</a>`;
+};
+function phaseStrip(selected){
+  return `<ol class="phase-strip" aria-label="Project phases">${phases.map((p,i)=>`<li>
+    <a href="#phases/${p.id}" class="${p===currentPhase?'now ':''}${p===selected?'viewing':''}" ${p===selected?'aria-current="page"':''}>
+      <span class="phase-index">Phase ${i+1}${p===currentPhase?'<span>Current</span>':phaseDone(p)?'<span>Done</span>':''}</span>
+      <strong>${esc(p.label)}</strong>
+    </a></li>`).join('')}</ol>`;
+}
+function phaseView(id){
+  const p=phases.find(x=>x.id===id)||currentPhase||phases.at(-1);
+  const related=groupTasks(p);
+  const entries=updates.filter(u=>p.milestones.includes(u.milestone));
+  return header('Project phases','Select a phase to see its goals, milestones and completion test.',`<button class="action" data-share="phases/${p.id}">${icon('link')}Copy phase link</button>`)+
+    phaseStrip(p)+`<div class="phase-layout">
+    <article class="phase-brief">
+      <div class="phase-heading"><span class="kicker">Phase ${phaseNo(p)} of ${phases.length}</span>${tag(phaseStatus(p))}</div>
+      <h2>${esc(p.title)}</h2><p class="question">${esc(p.question)}</p>
+      ${p.focus.map(([title,body])=>`<section class="phase-work"><h3>${esc(title)}</h3><p>${esc(body)}</p></section>`).join('')}
+      <section class="phase-exit"><h3>Deliverable</h3><p>${esc(p.deliverable)}</p>
+        <h3>Completion test</h3><p>${esc(p.exit)}</p></section>
+      <div class="article-foot">${discussion('Phase '+phaseNo(p)+' · '+p.title,'phases/'+p.id)}
+        <button class="action hide-phone" data-print>${icon('print')}Print phase</button></div>
+    </article>
+    <div class="phase-references">
+      <section><h2>${icon('flag')}Milestones</h2>
+        ${related.map(m=>`<a class="phase-step" href="#milestones/${m.id}"><strong>${esc(m.title)}</strong>
+          <span class="line">${tag(m.status)}<span>${closed(m)} of ${m.tasks.length} tasks</span></span></a>`).join('')}
+      </section>
+      <section><h2>${icon('book')}Design guide</h2>${p.chapters.map(getChapter).map(c=>`<a class="reference-link" href="#guide/${c.id}">${icon(c.icon)}${esc(c.title)}</a>`).join('')}</section>
+      ${entries.length?`<section><h2>${icon('clock')}Related updates</h2>${entries.map(u=>`<a class="phase-note" href="#updates/${u.id}"><time>${date(u.date)}</time>${esc(u.title)}</a>`).join('')}</section>`:''}
+    </div></div>`;
+}
 function overview(){
   const m=active;
   return `<section class="hero" aria-label="Project overview">
@@ -59,6 +100,7 @@ function overview(){
       <h1><img src="./assets/title.svg" alt="Gunman Chronicles" width="462" height="131"></h1>
       <div class="meta"><span class="phase">${esc(manual.phase)}</span><span>Unreal Engine 5.9</span><span>PC · Single-player</span></div>
     </div></section>
+    ${phaseStrip()}
     <div class="columns">
       <section>${subhead(totalDone()===tasks.length?'Final milestone':'Current milestone','All milestones','milestones','flag')}
         <div class="focus">
@@ -84,6 +126,7 @@ function guide(id,section){
     <article>
       <div class="chapter"><span class="chapter-mark">${icon(c.icon)}</span><h2>${esc(c.title)}</h2><p>${esc(c.lead)}</p></div>
       ${c.sections.map(s=>`<section id="${sectionId(s)}" class="passage"><div class="line">${tag(s[0])}<button class="plain-tool" data-share="guide/${c.id}/${sectionId(s)}" title="Copy section link" aria-label="Copy link to ${esc(s[1])}">${icon('link')}</button></div><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></section>`).join('')}
+      <div class="related">${phases.filter(p=>p.chapters.includes(c.id)).map(p=>`<a href="#phases/${p.id}">${icon('map')}Phase ${phaseNo(p)} · ${esc(p.label)}</a>`).join('')}</div>
       <div class="article-foot"><a class="action" href="#milestones/${m.id}">${icon('flag')}${esc(m.title)}</a>${discussion(c.title,'guide/'+c.id)}</div>
     </article>
   </div>`;
@@ -96,7 +139,7 @@ function milestoneRow(m,idx,open){
     <div class="ms-detail">
       <p>${esc(m.goal)}</p>${meter(m)}${listTasks(m)}
       <div class="test"><strong>Completion test</strong><p>${esc(m.test)}</p></div>
-      ${linked.length?`<div class="related">${linked.map(c=>`<a href="#guide/${c.id}">${icon('book')}${esc(c.title)}</a>`).join('')}</div>`:''}
+      <div class="related">${phaseLink(m)}${linked.map(c=>`<a href="#guide/${c.id}">${icon('book')}${esc(c.title)}</a>`).join('')}</div>
       <div class="article-foot"><button class="cta" data-edit="${m.id}">${icon('edit')}Update progress</button>${discussion(m.title,'milestones/'+m.id)}<button class="action" data-share="milestones/${m.id}">${icon('link')}Copy link</button></div>
     </div></details>`;
 }
@@ -116,14 +159,15 @@ function logView(){
 function render(){
   if(location.hash==='#content'){$('#content').focus();return;}
   const [page,key,section]=location.hash.slice(1).split('/');
-  const views={overview,guide,milestones,updates:logView};
+  const views={overview,phases:phaseView,guide,milestones,updates:logView};
   const view=Object.hasOwn(views,page)?page:'overview';
   const main=$('#content');
   main.innerHTML = views[view](key,section);
   for(const a of $$('nav a')){
     if(a.hash==='#'+view){
       a.setAttribute('aria-current','page');
-      document.title=`${view==='guide'?(getChapter(key)||chapters[0]).title:a.textContent} · Gunman Chronicles`;
+      const title=view==='guide'?(getChapter(key)||chapters[0]).title:view==='phases'?$('.phase-brief h2').textContent:a.textContent;
+      document.title=`${title} · Gunman Chronicles`;
     }else a.removeAttribute('aria-current');
   }
   const select=$('#choose-chapter');
@@ -142,6 +186,8 @@ function filterList(button){
 }
 function buildSearch(){
   results=[];
+  phases.forEach((p,i)=>results.push({title:p.title,kind:`Phase ${i+1} · ${phaseStatus(p)}`,
+    text:[p.question,p.label,...p.focus.flat(),p.deliverable,p.exit,...groupTasks(p).map(t=>t.title)].join(' '),url:'phases/'+p.id}));
   chapters.forEach(c=>{
     results.push({title:c.title,text:c.lead,kind:'Chapter',url:'guide/'+c.id});
     c.sections.forEach(([state,title,text])=>results.push({title,text,kind:c.title+' · '+state,url:'guide/'+c.id+'/'+title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-+$/,'')}));
@@ -280,9 +326,10 @@ function bind(){
   window.addEventListener('hashchange',render);
 }
 async function boot(){
-  [manual,chapters]=await Promise.all([readJSON('progress.json'),readJSON('chapters.json')]);
+  [manual,chapters,phases]=await Promise.all([readJSON('progress.json'),readJSON('chapters.json'),readJSON('phases.json')]);
   tasks=manual.milestones;updates=manual.updates;
-  active=tasks.find(t=>t.status==='In progress')||tasks.find(t=>t.status!=='Complete')||tasks.at(-1);
+  currentPhase=phases.find(p=>!phaseDone(p));
+  active=currentPhase?groupTasks(currentPhase).find(t=>t.status!=='Complete'):tasks.at(-1);
   $('#edition').textContent='Updated '+date(updates[0].date);
   buildSearch();bind();render();
 }

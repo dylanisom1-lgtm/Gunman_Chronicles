@@ -23,6 +23,19 @@
       ]
     },
     {
+      "id": "assessment",
+      "title": "Assess the original game",
+      "status": "In progress",
+      "goal": "Identify what to preserve, expand, reconsider or retire in the reimagining.",
+      "test": "Review findings from the campaign, combat and world. Agree on what the prototype should retain and identify anything that still needs a playtest.",
+      "tasks": [
+        ["Trace the campaign through the map connections", false],
+        ["Compare enemy placements and weapon options", false],
+        ["Review environmental storytelling and sound in play", false],
+        ["Agree on recommendations for the first prototype", false]
+      ]
+    },
+    {
       "id": "identity",
       "title": "Define the frontier",
       "status": "In progress",
@@ -45,6 +58,31 @@
           "Agree on the first meaningful player choice",
           false
         ]
+      ]
+    },
+    {
+      "id": "art-bible",
+      "title": "Approve the visual guide",
+      "status": "Planned",
+      "goal": "Give the frontier a visual language that can carry across locations.",
+      "test": "Review the three studies together. Describe how the agreed rules would apply to a second settlement.",
+      "tasks": [
+        ["Review an exterior silhouette and lighting study", false],
+        ["Review an interior with visible layers of construction", false],
+        ["Review one piece of equipment and document the shared material palette", false]
+      ]
+    },
+    {
+      "id": "workflow",
+      "title": "Verify the development workflow",
+      "status": "Planned",
+      "goal": "Check that a new session can reproduce a private development build and update the public record safely.",
+      "test": "Build from a fresh checkout, load a test map and verify that the next task is documented.",
+      "tasks": [
+        ["Prepare a private Unreal repository with Git LFS and ignore rules", false],
+        ["Document setup and development instructions in AGENTS.md", false],
+        ["Run an automated build and test map check", false],
+        ["Verify the process for publishing progress without private assets", false]
       ]
     },
     {
@@ -141,6 +179,15 @@
     }
   ],
   "updates": [
+    {
+      "id": "four-phases",
+      "date": "2026-12-25",
+      "type": "Decision",
+      "title": "Four phases guide the project",
+      "detail": "The first phase examines the original game. Art direction, development setup and a small playable prototype follow. Each phase has a deliverable, a completion test and linked milestones.",
+      "milestone": "assessment",
+      "chapter": "scope"
+    },
     {
       "date": "2026-12-25",
       "type": "Decision",

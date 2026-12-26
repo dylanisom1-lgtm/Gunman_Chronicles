@@ -1,0 +1,126 @@
+[
+  {
+    "id": "original",
+    "label": "Original game",
+    "title": "Understand the original",
+    "question": "What made the frontier feel alive, and where did the original fall short?",
+    "focus": [
+      [
+        "Map the campaign",
+        "Follow the connections between maps. Distinguish a change of location from a loading break or a cinematic. Trace how the story moves between them."
+      ],
+      [
+        "Study encounters",
+        "Compare enemy groups, weapon configurations and the choices they offer. Check apparent behavior in play before calling it a rule."
+      ],
+      [
+        "Read the landscape",
+        "Record how architecture, sound and environmental details convey a colony’s history. Compare those observations with the moments players remember."
+      ]
+    ],
+    "deliverable": "A design assessment with evidence, open questions and a recommendation for each major element.",
+    "exit": "Classify each finding as Preserve, Expand, Reconsider or Retire. Agree on which qualities the first playable test must protect.",
+    "milestones": [
+      "foundation",
+      "assessment"
+    ],
+    "chapters": [
+      "scope",
+      "frontier",
+      "ai",
+      "play"
+    ]
+  },
+  {
+    "id": "art",
+    "label": "Art direction",
+    "title": "Establish the artistic direction",
+    "question": "How will a player recognize a frontier colony from the next ridge?",
+    "focus": [
+      [
+        "Choose a first impression",
+        "Settle the landmark, player objective and opening choice. Test whether the silhouette reads before adding surface detail."
+      ],
+      [
+        "Show the age of the settlement",
+        "Contrast original pressure modules with timber porches, local repairs and improvised machinery. Decide how these layers shape routes through the colony."
+      ],
+      [
+        "Agree on visual rules",
+        "Compare original concept studies for the settlement, wilderness and equipment. Record decisions about materials, sunlight, color, scale and sound."
+      ]
+    ],
+    "deliverable": "An illustrated art direction guide with approved original concepts and practical examples for a new location.",
+    "exit": "Approve one exterior, one interior and one equipment study. Use the same visual rules to describe a second location.",
+    "milestones": [
+      "identity",
+      "art-bible"
+    ],
+    "chapters": [
+      "frontier",
+      "crossing"
+    ]
+  },
+  {
+    "id": "infrastructure",
+    "label": "Development setup",
+    "title": "Establish development infrastructure",
+    "question": "Can someone open the project, build it and understand the next task from a clean checkout?",
+    "focus": [
+      [
+        "Separate the projects",
+        "Keep this public manual apart from the private Unreal project. Set up Git LFS for large binary assets and exclude generated folders."
+      ],
+      [
+        "Make a build repeatable",
+        "Document the Unreal version and build tools. Automate a clean build and a basic test that opens the project and loads a test map."
+      ],
+      [
+        "Leave a record",
+        "Write an AGENTS.md for future development sessions. Record design decisions, test evidence and the next task in the public guide after reviewing what can be shared."
+      ]
+    ],
+    "deliverable": "A private development repository, tested setup instructions, automated checks and a working process for updating the manual.",
+    "exit": "A fresh checkout retrieves its assets, builds and runs the test map. The public change log contains no private files or credentials.",
+    "milestones": [
+      "workflow"
+    ],
+    "chapters": [
+      "production"
+    ]
+  },
+  {
+    "id": "prototype",
+    "label": "Playable prototype",
+    "title": "Build a playable prototype",
+    "question": "Do movement, combat and enemy decisions make the frontier convincing in play?",
+    "focus": [
+      [
+        "Start with simple geometry",
+        "Block out the approach, an exterior and one interior. Test movement and one configurable weapon before commissioning finished art."
+      ],
+      [
+        "Make intent legible",
+        "Give two enemy groups independent objectives. Compare a quiet route, an intervention and a delayed approach, then ask what cue explained each reaction."
+      ],
+      [
+        "Finish one short route",
+        "Apply the approved art direction to a limited area. Package a Windows build with a checkpoint, an exit and a way to replay the encounter."
+      ]
+    ],
+    "deliverable": "A proposed 10–15 minute playable slice, playtest observations and a record of performance on the target PC.",
+    "exit": "Complete the route twice with different outcomes, reload the checkpoint and decide whether to change, repeat or expand the test.",
+    "milestones": [
+      "combat",
+      "encounter",
+      "location",
+      "slice"
+    ],
+    "chapters": [
+      "play",
+      "ai",
+      "crossing",
+      "production"
+    ]
+  }
+]

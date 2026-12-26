@@ -12,6 +12,15 @@ function unique(values) {
 }
 const topics=unique(chapters.map(c=>c.id));
 const steps=unique(milestones.map(m=>m.id));
+const phases=JSON.parse(read('phases.json'));
+unique(phases.map(p=>p.id));
+assert.deepEqual(phases.map(p=>p.id),['original','art','infrastructure','prototype']);
+assert.deepEqual(phases.flatMap(p=>p.milestones),milestones.map(m=>m.id));
+for(const p of phases){
+  assert(p.title && p.label && p.question && p.deliverable && p.exit && p.focus.length && p.milestones.length);
+  for(const [title,body] of p.focus)assert(title && body);
+  assert(p.chapters.length && p.chapters.every(id=>topics.has(id)));
+}
 unique(updates.map(u=>u.id));
 assert(phase.length);
 for (const m of milestones) {
@@ -35,4 +44,4 @@ for (const u of updates) {
 }
 new Script(read('manual.js'));
 for (const file of ['manual.css','index.html','assets/title.svg','assets/badge.svg','assets/frontier.webp']) assert(existsSync(path(file)),file);
-console.log(chapters.length+' chapters, '+milestones.length+' milestones and '+updates.length+' updates checked.');
+console.log(phases.length+' phases, '+chapters.length+' chapters, '+milestones.length+' milestones and '+updates.length+' updates checked.');
