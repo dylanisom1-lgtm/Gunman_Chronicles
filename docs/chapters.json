@@ -29,6 +29,50 @@
     ]
   },
   {
+    "id": "original",
+    "icon": "book",
+    "title": "Original game review",
+    "lead": "Phase 1 findings from the installed maps and training instructions. A playtest will check how these details come across in motion.",
+    "milestone": "assessment",
+    "sections": [
+      [
+        "Evidence",
+        "How the campaign fits together",
+        "Following level transitions from the opening tram connects 67 of the 72 map files. The other five match the multiplayer rotation. Four of the 67 are cinematics. Even the opening tram ride spans two files, so counting files would overstate the number of distinct locations."
+      ],
+      [
+        "Evidence",
+        "From the tram to the facility",
+        "The opening and training span six files. Seven more lead from the jungle landing zone to the runway. Two cinematics link the runway to Ferrin Moon (19 files). Another pair leads to Icnus (12), followed by the facility (17) and the ending (2). The links show how areas connect. A playthrough will establish which routes are optional."
+      ],
+      [
+        "Evidence",
+        "Who shares the ground",
+        "The jungle outlaw camp places five bandits, five scorpions and one raptor. The Icnus crash site places four bandits, eight scorpions and three raptors. Ferrin Moon's landing adds a different mix, including eight Rustbots and six Rustbits. These counts cover direct placements only. Scripts can introduce more enemies, and sharing a map tells us little about who reacts to whom."
+      ],
+      [
+        "Evidence",
+        "What the firing range teaches",
+        "The range introduces rapid fire, a sniper kit and a charged shot for the pistol. The shotgun lesson asks the player to adjust the shell count. On Icnus the crash site and cliffside both contain a pistol sniper kit. Watch for the first sightline that makes switching modes worth the time."
+      ],
+      [
+        "Evidence",
+        "The sound of a working frontier",
+        "The Icnus route connects a motor pool, rock crusher, refinery and fortress. The refinery map references wind, cicadas and birds alongside engines, conveyors and a crane. Listen for where the player first hears the machinery and whether it gives away the refinery before it comes into view."
+      ],
+      [
+        "Proposed",
+        "What the first prototype might keep",
+        "Preserve the choice of how to use one weapon. Expand the role of industrial sound by letting a running pump mask footsteps. Reconsider how many inputs a mode change needs during a fight. Leave the decision to retire any feature until we have tried it in play."
+      ],
+      [
+        "Open",
+        "First playtest on Icnus",
+        "At the crash site, wait out of sight and record the first thing that moves or makes a sound. Repeat from the same position with a single shot. Which creatures or people react, and what could they have sensed? On the approach to the refinery, mark the first industrial sound and the first visible machine. Compare those two moments."
+      ]
+    ]
+  },
+  {
     "id": "frontier",
     "icon": "sun",
     "title": "Art & world",

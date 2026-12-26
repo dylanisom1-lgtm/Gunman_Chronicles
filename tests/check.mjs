@@ -34,7 +34,7 @@ for (const c of chapters) {
   assert(steps.has(c.milestone) && c.title && c.lead && c.sections.length);
   unique(c.sections.map(s=>s[1].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-+$/,'')));
   for(const [state,title,body] of c.sections){
-    assert(['Confirmed','Open','Proposed'].includes(state) && title && body);
+    assert(['Confirmed','Evidence','Open','Proposed'].includes(state) && title && body);
   }
 }
 for (const u of updates) {

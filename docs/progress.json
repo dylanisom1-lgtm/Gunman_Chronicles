@@ -29,8 +29,8 @@
       "goal": "Identify what to preserve, expand, reconsider or retire in the reimagining.",
       "test": "Review findings from the campaign, combat and world. Agree on what the prototype should retain and identify anything that still needs a playtest.",
       "tasks": [
-        ["Trace the campaign through the map connections", false],
-        ["Compare enemy placements and weapon options", false],
+        ["Trace the campaign through the map connections", true],
+        ["Compare enemy placements and weapon options", true],
         ["Review environmental storytelling and sound in play", false],
         ["Agree on recommendations for the first prototype", false]
       ]
@@ -179,6 +179,15 @@
     }
   ],
   "updates": [
+    {
+      "id": "campaign-audit",
+      "date": "2026-12-25",
+      "type": "Research",
+      "title": "Traced the campaign and compared encounters",
+      "detail": "Level transitions connect 67 map files, including four cinematics. The first review compares enemy placements, weapon choices and sound cues. A playtest on Icnus will check what the player can hear and how nearby enemies respond.",
+      "milestone": "assessment",
+      "chapter": "original"
+    },
     {
       "id": "four-phases",
       "date": "2026-12-25",

@@ -15,7 +15,7 @@ The first phase with unfinished milestones is current. Early work in a later pha
 
 ## How to read it
 
-- **Confirmed** records a decision. **Proposed** describes an idea to test. **Open** identifies a decision to make.
+- **Evidence** records a finding and its source. **Confirmed** records a decision. **Proposed** describes an idea to test. **Open** identifies a question to resolve.
 - Each milestone has a checklist and a completion test. Published counts describe checklist items, with no estimate of overall game completion.
 - Search with the magnifying glass, `/` or `Ctrl/Cmd + K`. Section links open the same topic on desktop and mobile.
 - Use **Discuss on GitHub** to propose a change in a public issue. Include the observed behavior and a way to test the proposal.
