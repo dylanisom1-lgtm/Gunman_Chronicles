@@ -30,6 +30,7 @@
       "original",
       "scope",
       "outpost",
+      "alliance",
       "frontier",
       "ai",
       "play"
@@ -128,6 +129,7 @@
       "play",
       "ai",
       "outpost",
+      "alliance",
       "crossing",
       "production"
     ]

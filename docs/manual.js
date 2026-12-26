@@ -28,7 +28,7 @@ const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${pat
 const esc = x=>String(x).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
 const date = d => new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
 const tag = x => `<span class="tag ${esc(x.toLowerCase().replaceAll(' ','-'))}">${esc(x)}</span>`;
-let manual, chapters, tasks, updates, active, results, timer, phases, currentPhase, atlas, pursuitRuns;
+let manual, chapters, tasks, updates, active, results, timer, phases, currentPhase, atlas, pursuitRuns, ferrinRuns;
 const getTask = id=>tasks.find(t=>t.id===id);
 const getChapter = id=>chapters.find(c=>c.id===id);
 const closed = m=>m.tasks.filter(t=>t[1]).length;
@@ -103,6 +103,7 @@ function overview(){
     </div></section>
     ${phaseStrip()}
     <div class="study-start">
+      <a href="#guide/alliance">${icon('chat')} Factions &amp; the Mainframe</a>
       <a href="#guide/outpost">${icon('signal')} Outpost One specification</a>
       <a href="#guide/choreography/west4a/e">${icon('target')} Explore Icnus choreography</a>
       <a href="#guide/concepts">${icon('sun')} Compare concept art</a>
@@ -174,7 +175,10 @@ function fieldNotes(extra,chapter){
   const notes=extra.points?`<dl class="field-notes">${extra.points.map(([label,text])=>`<div><dt>${esc(label)}</dt><dd>${esc(text)}</dd></div>`).join('')}</dl>`:'';
   const trials=extra.id==='playtest'||extra.id==='pursuit'?`<div class="actions"><a class="study-link" href="#${trialRoute}">${icon('map')}Compare the eight Outpost One runs</a>
     <a class="study-link" href="#guide/outpost">${icon('signal')}Read the encounter specification</a></div>`:'';
-  return trials+samples+notes;
+  const study=chapter==='alliance'?ferrinPanel(extra.id,ferrinRuns):'';
+  const more=chapter==='icnus'&&['factions','mainframe'].includes(extra.id)
+    ?`<a class="study-link" href="#guide/alliance/${extra.id==='factions'?'clash':'truce'}">${icon('chat')}Explore the Ferrin Moon tests</a>`:'';
+  return study+trials+samples+notes+more;
 }
 function guide(id,section,marker){
   const c=getChapter(id)||chapters[0], m=getTask(c.milestone);
@@ -241,6 +245,7 @@ function render(){
   if(view==='guide'&&key==='choreography')bindChoreography();
   if(view==='guide'&&key==='concepts')bindConcepts();
   if(view==='guide'&&key==='outpost')bindOutpost(getChapter(key));
+  if(view==='guide'&&key==='alliance')bindFerrin(ferrinRuns);
   const select=$('#choose-chapter');
   if(select)select.onchange=()=>location.hash='guide/'+select.value;
   main.focus({preventScroll:true});
@@ -434,7 +439,7 @@ function bind(){
   window.addEventListener('hashchange',render);
 }
 async function boot(){
-  [manual,chapters,phases,atlas,pursuitRuns]=await Promise.all(['progress','chapters','phases','choreography','pursuit'].map(name=>readJSON(name+'.json')));
+  [manual,chapters,phases,atlas,pursuitRuns,ferrinRuns]=await Promise.all(['progress','chapters','phases','choreography','pursuit','ferrin'].map(name=>readJSON(name+'.json')));
   tasks=manual.milestones;updates=manual.updates;
   currentPhase=phases.find(p=>!phaseDone(p));
   active=currentPhase?groupTasks(currentPhase).find(t=>t.status!=='Complete'):tasks.at(-1);

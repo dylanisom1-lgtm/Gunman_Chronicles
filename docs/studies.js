@@ -7,8 +7,8 @@ const conceptPath=(id,original=false)=>'./assets/studies/'+id+(original?'-origin
 const thumbPath=id=>'./assets/studies/'+id+'-thumb.webp';
 function studyLinks(id){
   const links={
-    icnus:['choreography','outpost','concepts'],frontier:['concepts'],ai:['outpost','choreography'],
-    original:['choreography'],scope:['concepts']
+    icnus:['choreography','outpost','alliance','concepts'],frontier:['concepts'],ai:['outpost','alliance','choreography'],
+    original:['choreography','alliance'],scope:['concepts']
   }[id]||[];
   if(!links.length)return '';
   return `<div class="related">${links.map(getChapter).map(c=>`<a href="#guide/${c.id}">${icon(c.icon)}${esc(c.title)} →</a>`).join('')}</div>`;

@@ -314,6 +314,8 @@ select{appearance:none;padding-right:40px}
   .ms-count{font-size:.8rem}
 }
 @media(max-width:350px){
+  #choose-chapter{padding-left:8px;padding-right:30px}
+  aside .selector svg{right:6px}
   .focus h3{font-size:1.53rem}
   .hero-label{letter-spacing:0;color:#ffdfae}
   .hero-label::before{width:10px}

@@ -238,7 +238,7 @@
       [
         "Evidence",
         "Who would they fight without you?",
-        "The strongest lead comes from the map immediately after the truce (rust7c). One trigger groups two tube creature spawners with a friendly Rustbit. Another directs two named robots and schedules friendly Rustbits and Xenomes. The map sets up a collision. Only a playtest can tell us which combatants actually choose one another.",
+        "In the hall below the vent on Ferrin Moon (rust7c), a trigger sets the fight in motion. In all six staged runs, a friendly Rustbit and a Xenome each selected a member of the other group before any player shot. More Xenomes joined in after a shot. The other fights on this map remain separate questions.",
         {
           "id": "factions",
           "label": "Factions",
@@ -350,7 +350,7 @@
       [
         "Evidence",
         "Sources and limits",
-        "This pass covers the twelve linked Icnus maps in the installed game. It compares entity connections, surface names, model and animation data, unlit texture averages, sound references and the Mainframe recordings. The Ferrin Moon comparisons use rust2b, rust7b, rust7c and rust7d. Only the Outpost One trap has controlled gameplay results. They use Xash3D FWGS with a staged start. The separate recorded playthrough supplies context for the approach.",
+        "This pass covers the twelve linked Icnus maps in the installed game. It compares entity connections, surface names, model and animation data, unlit texture averages, sound references and the Mainframe recordings. The Ferrin Moon comparisons use rust2b, rust7b, rust7c and rust7d. The Outpost One and Ferrin Moon studies use staged starts in Xash3D FWGS. The separate recorded playthrough supplies context for the approach to Outpost One.",
         {
           "id": "sources",
           "label": "Sources"
@@ -557,6 +557,138 @@
         "Open",
         "First pair to test",
         "Build two behaviors before attempting all three. A patrol and a predator test tracking and retreat. A patrol and a machine test communication and competing objectives."
+      ]
+    ]
+  },
+  {
+    "id": "alliance",
+    "icon": "chat",
+    "title": "Faction warfare & the Mainframe",
+    "lead": "A battle under a vent, a warning from a former enemy and a partnership that depends on who controls the switch.",
+    "milestone": "assessment",
+    "sections": [
+      [
+        "Evidence",
+        "Who do the Xenomes fight?",
+        "Hold fire in the vent and one of five Xenomes picks a Rustbit. Fire a single round and all five do, even if the shot goes straight up and leaves the grate intact. That’s the picture four seconds into each pair of trials. The player never appears as a target in the samples.",
+        {
+          "id": "clash",
+          "label": "Crossfire",
+          "points": [
+            ["What the level sets up", "On Ferrin Moon (rust7c), a trigger in the vent cues one of two waiting friendly Rustbits. Three seconds after the trigger, the map cues both machines, opens a door and calls for five more Rustbits, five Xenomes and two tube creatures. The chart starts with the first save, after the trigger."],
+            ["What the actors do", "By 1.4 s, a Xenome has selected a Rustbit and a Rustbit has selected a Xenome in all six runs. The two needn’t be targeting each other. At 4 s the five active Xenomes in the firing trials split their attention across three or four different machines."],
+            ["How much one shot tells us", "The intact grate rules out a broken grate as a requirement here. Gun noise, weapon effects and other game signals still need separating. The player stayed in the vent. Entering the hall, drawing fire and withdrawing remain open tests."],
+            ["Try the last sample", "In one grate run five machines survived and no Xenomes did. In the other, four machines and three Xenomes were still alive. Two repeats show that the outcome can differ. They can’t tell us the odds."]
+          ]
+        }
+      ],
+      [
+        "Evidence",
+        "When does a machine become an ally?",
+        "At the earlier ambush on Ferrin Moon (rust2b), both Rustbits behind the door targeted the player. At the truce (rust7b), the Mainframe offers joint escape and promises to call off her drones. Now a familiar silhouette is a reason to hesitate.",
+        {
+          "id": "truce",
+          "label": "The truce",
+          "points": [
+            ["Outside the trigger · two runs", "Three Rustbots already had the player selected. Both attempts to walk up fell short of the trigger. The door remained closed and no Rustbits appeared. Rustbots and Rustbits are different machines."],
+            ["Inside the trigger · two runs", "The same cue operates the door and calls two Rustbits. By the first save the door was up and both Rustbits and all three Rustbots had selected the unarmed player. The brief captures show who targeted whom. They cannot tell us which machine dealt each hit."],
+            ["The offer · two runs", "The scene schedules the truce recording at +28 s and the door release and two friendly spawns at +54 s. In each run the door lifted. The two new machines already had zero health when first observed at one-second intervals. Their fate in the retail engine remains open."],
+            ["The evidence for cooperation", "The next map supplies the strongest evidence. Friendly machines there engage other creatures. The maps use different hostile and friendly actors. Separate starts cannot establish a single machine changing allegiance in place or remembering a grievance across a load."]
+          ]
+        }
+      ],
+      [
+        "Evidence",
+        "What if you shoot a friendly Rustbit?",
+        "One friendly Rustbit is already present in the truce map. We started beside it, independently of the speech, and compared zero, one and three pistol hits twice each.",
+        {
+          "id": "friendly-fire",
+          "label": "Friendly fire",
+          "points": [
+            ["Movement can mislead", "With no hit the Rustbit stayed put. After the first hit the Mainframe’s warning triggered and the robot moved toward the player. Its target field stayed empty. That approach alone could easily look like retaliation."],
+            ["What didn’t change", "Even after three hits the machine never selected the player in the sampled window, which continued for about five seconds after the final hit. We found a warning. Whether a longer attack could break the truce remains open."]
+          ]
+        }
+      ],
+      [
+        "Evidence",
+        "What can she do that you can’t?",
+        "At a wall socket on Ferrin Moon (rust7d), the Mainframe becomes useful in a way you can see. The player carries the core to a connection. Operating it there opens a sliding floor hatch. We tried three inputs from the same spot, twice each.",
+        {
+          "id": "core",
+          "label": "The portable core",
+          "points": [
+            ["Timing", "In both successful trials the socket’s animation first changed at 0.8 s after input. The hatch first moved at 2.8 s and reached its full 62-unit travel by 5.0 s. These are sample times, with 0.2 s between saves."],
+            ["Design reading", "A player could have the right object, stand in the right place and still get no result by pressing Use. Keep the physical connection. Show the available action at the socket, let Use call it and carry the feedback from the plug to the hatch."]
+          ]
+        }
+      ],
+      [
+        "Proposed",
+        "An ambush can be interrupted",
+        "Imagine the Outpost One bandits covering a doorway when a raptor darts across the boards. The guard turns his rifle. The caller keeps watching the alley. For a second the player has a way through. If they take it, a bandit needs to catch them moving before the squad can react.",
+        {
+          "id": "factions",
+          "label": "Faction rules",
+          "points": [
+            ["Bandits · hold the route", "Leave the caller’s last credible report in force. Only the threatened guard or someone who sees the attack can turn immediately. The guard calls the gap if able. Someone else has to hear that call and abandon another duty to fill it."],
+            ["Rustbits · defend a task", "Before the truce they deny passage. After it, machines that receive the stand-down clear the player as a target and defend their assigned route. A machine out of contact gives a visible challenge before engaging. Give the player time and space to back off."],
+            ["Xenomes · pursue contact", "A sound can turn several heads. Each creature chooses a reachable threat it can sense. An exposed machine can remain the best target while a hidden player slips by. Let losing the trail cost the creature time."],
+            ["Wildlife · survive", "A raptor can rush an isolated or wounded actor, then yield to concentrated fire. Other animals react to danger they can perceive. A missed shot in another room does not enlist the pack."],
+            ["Changing targets", "Check permission to attack first. Keep the current credible threat until a close danger, injury, lost contact or a changed order justifies switching. On lost sight, investigate the last known area, let the report expire and return to the job. Never broadcast a hidden player’s position."]
+          ]
+        }
+      ],
+      [
+        "Proposed",
+        "What is she willing to tell you?",
+        "She wants to survive, get transport and reach technology inside the fortress. You need her knowledge. On Icnus she has lost her aerial drone, so every fresh claim needs a source. At the original drawbridge (west6a) she suggests looking for concealed controls and confirms success. Try a proposed version below.",
+        {
+          "id": "mainframe",
+          "label": "Mainframe",
+          "points": [
+            ["What she knows", "A carried core can recall old plans and use a local feed the player shares. A live connection adds readings only from its circuit. Label old information as a guess. On disconnection she retains the last reading and its age, loses remote control and stops giving live updates."],
+            ["What she decides", "Keep immediate danger reports reliable. If an optional connection could recover one of her records, let her ask once, explain the delay and accept refusal. She can keep her reason for wanting the record private. She cannot invent a danger to force consent."],
+            ["What you decide", "You control movement, the physical connection and what may be written. Refusing a favor leaves the manual route open. An interruption cancels pending work. A completed action persists and the next interaction acknowledges it."],
+            ["When to speak", "Offer one useful observation at a decision, then wait for new evidence or a request. Drop stale remarks if the player solves it first. Save the self-congratulation for a quiet moment. Her claims of credit at the bombing run are a good model."],
+            ["If you hurt an ally", "A witnessed hit earns a warning and makes that machine take cover. A fresh aimed hit after the warning allows local self-defense and suspends optional help if the report reaches her. A stray round or an isolated witness cannot turn every machine hostile. Break contact and lower the weapon to let the unit stand down, then reconnect to restore cooperation."]
+          ]
+        }
+      ],
+      [
+        "Proposed",
+        "What would convince us?",
+        "Keep the first Outpost One test focused on four trained humans. Use a separate small room to test the systems below. Record what each actor perceived, the source and age of its information, its chosen target and the reason for any change. Pair that record with what the player could see or hear.",
+        {
+          "id": "checks",
+          "label": "Playtest criteria",
+          "points": [
+            ["01 · Stand aside", "Wait behind cover. Two groups must exchange attacks and the balance must change without player damage. The player can cross while the fighters are occupied. Reject a fight that pauses when the player turns away."],
+            ["02 · Intervene and leave", "Fire from concealment, then repeat in sight. A sound buys investigation. Only a witness gets a position. Break sight and move. Fail if every combatant switches together or tracks the player through cover."],
+            ["03 · Cut the link", "Deliver a truce to one machine and isolate another. Verify that the connected unit stops firing, that the isolated one challenges and that reconnection cancels any stale attack order. The same silhouette and a change of posture should communicate the switch."],
+            ["04 · Crossfire or betrayal", "Compare an accidental graze, a second aimed hit after a warning and an unwitnessed hit. Check who takes cover, who can retaliate, who hears about it and whether the player can de-escalate. No global allegiance change."],
+            ["05 · Refuse the favor", "Find the bridge switch first, decline access, then try disconnecting during a read. The route must work in each case. Reject repeated hints, claims about unseen hazards or a remote action after the connection is gone."],
+            ["06 · Reload mid-decision", "Save after a warning or during a request. Reload with the same local knowledge, permissions and completed actions. No repeated warning, duplicate reward or second hatch opening."]
+          ]
+        }
+      ],
+      [
+        "Open",
+        "From observation to prototype",
+        "We staged 24 single-player trials with the original maps and game code under Xash3D FWGS 0.21, build 4287, at skill 2. Two repetitions each cover two early door positions, the truce, three friendly-fire conditions, three vent conditions and three socket conditions. Pilot runs are excluded. Retail behavior and continuous campaign state remain unverified.",
+        {
+          "id": "method",
+          "label": "Method & decisions",
+          "points": [
+            ["How to read the observations", "Starts were moved to the relevant rooms. The pistol and ammunition were supplied for the firing comparisons. Core trials moved the pickup to the start when required. Geometry and actor logic were left intact. The sound-channel display identified cues in muted runs. It cannot establish what a player would hear in the mix."],
+            ["Counting the fight", "Each vent run contains 101 saves over about 20 seconds. Times are relative to the first save and rounded to tenths. Counts cover the two original friendly machines and the group summoned below the vent. Two pre-placed Xenomes in death poses are excluded. An arrow counts living actors with a living enemy selected at that instant. It cannot establish a shot, a kill or what occurred between samples."],
+            ["Preserve", "Keep a battle the player can watch and exploit, a familiar enemy visibly taking a different side and a portable partner who needs the player’s hands."],
+            ["Expand", "Give factions separate priorities and imperfect information. Let the Mainframe choose when to offer a deal and let the player judge her motives."],
+            ["Reconsider", "Replace the long wait for evidence of a truce with an early, readable act of restraint. Make the socket action discoverable with ordinary Use."],
+            ["Retire", "Rule out global aggression after an unseen accident, automatic targeting of the player and hints that continue after the problem is solved."],
+            ["Still to check", "Walk the entire approach to the robot door, enter and leave the Ferrin hall on foot, then test the Icnus Motor Pool. Its mix of bandits, wildlife and sentries makes it a good check on how far these findings travel."]
+          ]
+        }
       ]
     ]
   },

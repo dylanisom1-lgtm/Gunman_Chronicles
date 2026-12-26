@@ -217,6 +217,59 @@ for(const [i,check] of checks.entries()){
 assert.deepEqual(Array.from(plans.heard.player),Array.from(plans.cut.player));
 assert(!plans.cut.message&&plans.heard.message.includes(2));
 console.log('Outpost One specification, six diagrams, twelve test descriptions and eighteen links checked.');
+const alliance=chapters.find(c=>c.id==='alliance');
+assert(alliance&&phases[0].chapters.includes(alliance.id)&&phases[3].chapters.includes(alliance.id));
+assert(updates.some(u=>u.id==='ferrin-alliance'&&u.chapter===alliance.id));
+assert(read('index.html').includes('ferrin.js')&&read('index.html').includes('ferrin.css')&&read('ferrin.css').length);
+const ferrin=JSON.parse(read('ferrin.json'));
+new Script(read('ferrin.js')).runInNewContext(scope);
+assert.deepEqual(ferrin.map(r=>r.id),['quiet','ceiling','grate']);
+const metrics=new Script('ferrinMetrics').runInNewContext(scope);
+for(const r of ferrin){
+  assert.equal(r.runs.length,2);
+  for(const [rep,series] of r.runs.entries()){
+    assert.equal(series.length,101);
+    for(const [i,frame] of series.entries()){
+      const [time,robots,xenomes,tubes,xr,rx,rt,player,distinct,shots,open]=frame;
+      assert.equal(time,i/5);
+      assert.equal(frame.length,11);
+      assert(frame.slice(1).every(n=>Number.isInteger(n)&&n>=0));
+      assert(robots<=7&&xenomes<=5&&tubes<=2);
+      assert(xr<=xenomes&&rx+rt<=robots&&distinct<=Math.min(xr,robots));
+      assert.equal(distinct===0,xr===0);
+      assert(!rx||xenomes>0);
+      assert(!rt||tubes>0);
+      assert.equal(player,0);
+      assert.equal(shots,Number(r.id!=='quiet'&&time>=2.2));
+      assert.equal(open,Number(r.id==='grate'&&time>=2.2));
+    }
+    assert.equal(series.find(s=>s[4]&&s[5])[0],1.4);
+    assert.deepEqual(series[10].slice(1,6),[7,5,2,1,1]);
+    assert.equal(series[20][4],r.id==='quiet'?1:5);
+    assert(r.id==='quiet'?series[20][8]===1:[3,4].includes(series[20][8]));
+    for(const [m,[,index,max]] of metrics.entries()){
+      assert(series.every(s=>s[index]<=max));
+      const row=scope.ferrinRow(r,rep,m,20);
+      assert(!row.match(/undefined|NaN|Infinity/));
+      assert(row.includes('left:20%')&&row.includes('>'+series[20][index]+'<span'));
+    }
+  }
+}
+assert.deepEqual(ferrin[2].runs.map(s=>s.at(-1).slice(1,3)),[[5,0],[4,3]]);
+for(const id of ['clash','friendly-fire','core','mainframe','method']){
+  assert(alliance.sections.some(s=>s[3].id===id));
+  assert(scope.ferrinPanel(id,ferrin).includes('<'));
+}
+for(const link of ['carried','panel','lost']){
+  for(const stage of ['search','found','down']){
+    const [source,line,why]=scope.bridgeReply(link,stage);
+    assert(source&&why);
+    assert.equal(!line,stage==='found'||(stage==='down'&&link!=='panel'));
+  }
+}
+assert.match(scope.bridgeReply('panel','down','no')[2],/No read starts/);
+assert.match(scope.bridgeReply('panel','down','yes')[2],/disconnect early/);
+console.log('Ferrin Moon study, 606 samples, eight comparisons and drawbridge decisions checked.');
 for(const [,,,extra] of art){
   assert(extra.alt && extra.detail && (!extra.study || (extra.link && sceneIDs.has(extra.study))));
   for(const suffix of ['original.jpg','concept.webp','thumb.webp']){

@@ -35,6 +35,7 @@
         ["Diagram the Icnus encounters and separate scripted cues from playtest questions", true],
         ["Compare the Outpost One ambush across approaches and retreat distances", true],
         ["Specify the Outpost One squad, player choices and prototype acceptance tests", true],
+        ["Test faction targeting, the Mainframe’s truce, friendly fire and the portable core on Ferrin Moon", true],
         ["Review environmental storytelling and sound in play", false],
         ["Agree on recommendations for the first prototype", false]
       ]
@@ -185,6 +186,15 @@
     }
   ],
   "updates": [
+    {
+      "id": "ferrin-alliance",
+      "date": "2026-12-26",
+      "type": "Playtest",
+      "title": "Who do the Xenomes fight?",
+      "detail": "Compare targets in the hall under the vent, check what happened after friendly fire and see how the core opened the hatch. The study covers 24 staged runs on Ferrin Moon and a proposed conversation at the Icnus drawbridge.",
+      "milestone": "assessment",
+      "chapter": "alliance"
+    },
     {
       "id": "outpost-spec",
       "date": "2026-12-26",
