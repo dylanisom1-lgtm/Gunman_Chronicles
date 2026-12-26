@@ -183,7 +183,7 @@ function architectureView(c,section,marker){
     <div class="ai-deck">
       <div><span class="minor">AI-01 · Architecture specification · v0.1</span>
       <p class="post-lead">${esc(c.lead)}</p></div>
-      <a class="ai-pending" href="#guide/architecture/signal-bend">Build 01 · Signal Bend →</a>
+      <a class="ai-pending" href="#guide/architecture/autonomy">Build 02 · Signal Bend →</a>
     </div>
     <div class="ai-layout">
       <div class="ai-sidebar">

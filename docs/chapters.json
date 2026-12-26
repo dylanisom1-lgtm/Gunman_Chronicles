@@ -620,6 +620,92 @@
       ],
       [
         "Confirmed",
+        "Signal Bend · Two independent bandits",
+        "Rook and Vale spend about a second springing the trap. After that, either man can spot you, lose you, pass on a landmark, search, cover his partner or decide the risk is too high. Reach the blue arch at Gate 07.",
+        {
+          "id": "autonomy",
+          "label": "Signal Bend · build 02",
+          "points": [
+            [
+              "What changed after the first playtest",
+              "The opening worked as a piece of choreography. Permanent caller and scout roles made the follow-up easy to predict. Both men now choose from the same actions. Health, stress, ammunition and distance can change who pursues a lead. A hit can break the opening early."
+            ],
+            [
+              "First run with Tab off",
+              "Choose 1 and let the first man see you. Strafe right behind the freight stack, stop before the back lane and listen. Move while they sort out the report. Replay with 3 to swap their starting posts. Which man spoke, which man moved and what gave it away?"
+            ],
+            [
+              "Try to mislead them",
+              "Crouch with C or left Ctrl, then use Q to throw a can toward a different opening. A noise gives them an area to check. To shoot, each bandit needs his own clear view. During a report, Space tests an interruption. A hit with the left mouse button can interrupt him in ordinary play."
+            ],
+            [
+              "Read their decisions",
+              "Use WASD and the mouse to move and look. Press Tab to see each man's evidence, current choice and reason. R restarts and Esc returns to the menu. Choose 2 for the back lane and try to cross the three-door depot without dropping either man."
+            ],
+            [
+              "Inspect the silhouettes",
+              "Choose 4 for the two in-game models. Rotate with the mouse, zoom with the wheel and cycle views with Space. Look for the swept brims, amber lenses, layered breastplates and plated boots. Can you tell Rook's white beard and darker gear from Vale's shorter beard and pale armor at combat distance?"
+            ],
+            [
+              "What remains open",
+              "The models use articulated parts and procedural poses. The voices are temporary. Before expanding the squad, play with the panel hidden and identify one decision you caused them to change. If you can only explain it after reading Tab, record the missing cue."
+            ]
+          ],
+          "matrix": [
+            [
+              "Test in the private Unreal build",
+              "Change",
+              "Observed result"
+            ],
+            [
+              "Lost contact",
+              "Repeat the same sidestep after swapping starting positions.",
+              "Rook reported the bend in one run. Vale reported it in the other."
+            ],
+            [
+              "Search handoff",
+              "Keep the report the same and increase the listener's stress.",
+              "The witness took the search. Both men could also take over when the searcher was staggered."
+            ],
+            [
+              "Interrupt a call",
+              "Cut the voice at 0.50 s, at 0.80 s or one simulation step later.",
+              "The first two cuts kept the landmark private. One step later the listener already had it."
+            ],
+            [
+              "Hidden movement",
+              "Hold the sound cue constant and place the unseen player in two different spots.",
+              "Both men made the same decisions during the comparison. Neither fired on the noise alone."
+            ],
+            [
+              "Back lane",
+              "Run straight through the depot without firing.",
+              "The player reached the gate with 52 health. Both bandits were still alive."
+            ],
+            [
+              "Repeatability",
+              "Replay 12 routes and compare the logs, positions and health.",
+              "64 automated checks passed. Whether the team feels trained and adaptable still needs a player."
+            ]
+          ],
+          "links": [
+            [
+              "Compare the first build",
+              "architecture/signal-bend"
+            ],
+            [
+              "Test the original call",
+              "architecture/trace/call-101"
+            ],
+            [
+              "Full squad criteria",
+              "outpost/tests"
+            ]
+          ]
+        }
+      ],
+      [
+        "Confirmed",
         "Signal Bend · First playable experiment",
         "A call can put a scout on your trail and leave the freight gate unguarded. Cut the call and he stays near your exit. The first private Unreal build tests that tradeoff in an original freight yard with two bandits.",
         {

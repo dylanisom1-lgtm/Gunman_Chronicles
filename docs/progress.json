@@ -121,7 +121,9 @@
       "test": "Repeat the encounter quietly and then noisily. Record which cue led each group to change its behavior.",
       "tasks": [
         ["Build a two-bandit trial and compare a completed call, an interruption and a quiet reversal in Unreal", true],
-        ["Play Signal Bend with the memory panel hidden and explain the scout’s decision", false],
+        ["Record the first playtest finding that fixed caller and scout roles made the follow-up predictable", true],
+        ["Build and exercise the autonomous pair, with reversible starting positions and 12 repeated trials", true],
+        ["Play Build 02 with the memory panel hidden and identify one change of plan from the action alone", false],
         ["Run the Outpost One squad tests in a playable blockout and record what the player understood", false],
         ["Run the AI-01 acceptance tests in Unreal, including truce delivery, refusal and checkpoint recovery", false],
         [
@@ -190,6 +192,15 @@
     }
   ],
   "updates": [
+    {
+      "id": "autonomous-pair",
+      "date": "2026-12-26",
+      "type": "Playtest",
+      "title": "Signal Bend · Build 02 is playable",
+      "detail": "Rook and Vale can trade the lead after the opening. Choose 3 to swap posts, or 4 to inspect the new character models. All 64 automated checks passed. The next playtest asks whether a change of plan is clear with the decision panel hidden.",
+      "milestone": "encounter",
+      "chapter": "architecture"
+    },
     {
       "id": "signal-bend",
       "date": "2026-12-26",
