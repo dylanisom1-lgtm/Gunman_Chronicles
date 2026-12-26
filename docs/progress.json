@@ -34,6 +34,7 @@
         ["Assess all twelve Icnus maps against the four remembered qualities", true],
         ["Diagram the Icnus encounters and separate scripted cues from playtest questions", true],
         ["Compare the Outpost One ambush across approaches and retreat distances", true],
+        ["Specify the Outpost One squad, player choices and prototype acceptance tests", true],
         ["Review environmental storytelling and sound in play", false],
         ["Agree on recommendations for the first prototype", false]
       ]
@@ -117,6 +118,7 @@
       "goal": "Make two enemy groups respond to one another while giving the player room to intervene.",
       "test": "Repeat the encounter quietly and then noisily. Record which cue led each group to change its behavior.",
       "tasks": [
+        ["Run the Outpost One squad tests in a playable blockout and record what the player understood", false],
         [
           "Give each group a goal independent of the player",
           false
@@ -183,6 +185,15 @@
     }
   ],
   "updates": [
+    {
+      "id": "outpost-spec",
+      "date": "2026-12-26",
+      "type": "Decision",
+      "title": "The bandits have rehearsed this",
+      "detail": "Outpost One now has a formal encounter specification. Compare a complete call with an interrupted one, follow four assignments through six situations and review twelve tests for the first playable blockout.",
+      "milestone": "assessment",
+      "chapter": "outpost"
+    },
     {
       "id": "outpost-trials",
       "date": "2026-12-26",

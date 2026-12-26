@@ -174,6 +174,49 @@ for(const r of runs){
   }
 }
 console.log(runs.length+' pursuit trials and '+samples+' shareable views checked.');
+const spec=chapters.find(c=>c.id==='outpost');
+assert(spec&&spec.milestone==='assessment');
+assert(phases[0].chapters.includes(spec.id)&&phases[3].chapters.includes(spec.id));
+assert(updates.some(u=>u.id==='outpost-spec'&&u.chapter===spec.id));
+assert(read('index.html').includes('outpost.js')&&read('index.html').includes('outpost.css')&&read('outpost.css').length);
+new Script(read('outpost.js')).runInNewContext(scope);
+const situations=new Script('caseList').runInNewContext(scope)(spec);
+const checks=new Script('checkList').runInNewContext(scope)(spec);
+const plans=new Script('postPlans').runInNewContext(scope);
+assert.deepEqual([...unique(situations.map(t=>t.id))],Object.keys(plans));
+assert.deepEqual(situations.map(t=>t.test),['03','04','05','06','08','09']);
+assert.equal(checks.length,12);
+assert.equal(scope.postSelection(spec,'invalid').id,'heard');
+scope.esc=s=>s;
+scope.icon=scope.studyHeader=scope.studyEnd=scope.tag=scope.fieldNotes=()=>'';
+const specPaths=new Set(scope.outpostSearch(spec).map(s=>s.url));
+assert.equal(specPaths.size,checks.length+situations.length);
+for(const s of situations){
+  assert(s.label&&s.title&&s.voice&&s.setup&&s.response&&s.choice&&s.cue);
+  const plan=plans[s.id];
+  assert.equal(plan.men.length,4);
+  for(const pos of [plan.player,...plan.men.filter(Boolean)]){
+    assert(pos[0]>=23&&pos[0]<=667&&pos[1]>=23&&pos[1]<=433);
+  }
+  const test='guide/outpost/tests/'+s.test;
+  const link='guide/outpost/handoff/'+s.id;
+  const page=scope.outpostView(spec,'handoff',s.id);
+  assert(!/NaN|undefined/.test(page));
+  assert(page.includes('data-situation="'+s.id+'" aria-pressed="true"'));
+  assert(page.includes('data-share="'+link+'"'));
+  assert(scope.caseView(s).includes('href="#'+test+'"'));
+  assert(specPaths.has(test)&&specPaths.has(link));
+}
+for(const [i,check] of checks.entries()){
+  assert(check.length===3&&check.every(Boolean));
+  const num=String(i+1).padStart(2,'0');
+  assert(specPaths.has('guide/outpost/tests/'+num));
+  const row=scope.testRow(check,i,situations,num);
+  assert(row.includes('chosen')&&row.includes('id="case-'+num+'"'));
+}
+assert.deepEqual(Array.from(plans.heard.player),Array.from(plans.cut.player));
+assert(!plans.cut.message&&plans.heard.message.includes(2));
+console.log('Outpost One specification, six diagrams, twelve test descriptions and eighteen links checked.');
 for(const [,,,extra] of art){
   assert(extra.alt && extra.detail && (!extra.study || (extra.link && sceneIDs.has(extra.study))));
   for(const suffix of ['original.jpg','concept.webp','thumb.webp']){

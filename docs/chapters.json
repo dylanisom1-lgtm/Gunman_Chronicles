@@ -561,6 +561,193 @@
     ]
   },
   {
+    "id": "outpost",
+    "icon": "signal",
+    "title": "Outpost One ambush",
+    "lead": "Four bandits have rehearsed the trap. When you vanish behind the canyon wall, can you tell who will come after you, who will stay at the freight gate and how to slip past them?",
+    "milestone": "assessment",
+    "sections": [
+      [
+        "Proposed",
+        "One call changes the chase",
+        "The bandits win time by denying passage. You win by getting through the freight gate beyond the green container. Every man you draw away from the yard makes that easier.",
+        {
+          "id": "handoff",
+          "label": "Compare responses",
+          "cases": [
+            {"id":"hold","label":"Hold ground","title":"They make you move first","voice":"“I’ve got the boards.”","setup":"Stay visible on the porch. The caller sees you. The scout has a poor angle.","response":"The caller keeps you in view. His partner covers his reload. The scout advances one post and waits. The guard has barely looked away from the gate.","choice":"Wait for the change of shooter, then break toward the canyon. Watch whether the guard turns.","cue":"“Cover me.” A shoulder appears beside the post before the caller lowers his barrel.","test":"03"},
+            {"id":"heard","label":"Call heard","title":"One man goes around the bend","voice":"“Lost him at the rock.”  “I’ll check.”","setup":"Only the caller saw you turn. Two partners hear him name the rock. Neither can see you now.","response":"The scout answers and moves. His partner takes a position overlooking the bend and stops on the yard side. The caller ducks behind a post. The guard stays at the gate.","choice":"Move away quietly. The exchange tells you which corner the scout will check first.","cue":"A second voice answers from a different position. One set of boots leaves the boards.","test":"04"},
+            {"id":"cut","label":"Call cut short","title":"The others hear trouble","voice":"“Lost him at the—”","setup":"Repeat the retreat. This time the caller flinches before he can name the rock. His partners missed the turn and cannot hear your steps.","response":"The scout turns to the caller for a bearing. His partner watches the open porch. The guard stays at the gate. Only the caller knows which way you went.","choice":"Use the delay to move before the caller recovers. A fresh sighting or a completed retry can still put the team back on your trail.","cue":"The scout asks “Where?” and stays put. There are no boots on gravel.","test":"05"},
+            {"id":"return","label":"Double back","title":"The scout can be wrong","voice":"“Nothing at the rock.”","setup":"Let the call finish, then slip back through the blind side of the porch. In this example the return stays unseen and quiet.","response":"The scout checks the rock and looks beyond it. His partner watches the canyon mouth. The caller checks the boards from cover. The guard still watches the exit. They look organized and they’ve lost you.","choice":"Use the scout’s absence to approach the freight stack. If the guard spots you, his new call can end the search.","cue":"The scout’s voice is behind you. The guard is still facing the crates.","test":"06"},
+            {"id":"loss","label":"Scout down","title":"Nobody repeats the same mistake","voice":"“He’s down. Stay back.”","setup":"The scout falls at the bend. His partner sees him go down but cannot see who hit him. The others hear the warning.","response":"The cover man pulls behind a post and warns the team away from the bend. The caller takes the open side of the porch. The guard keeps the gate. For a few seconds, nobody wants the scout’s job.","choice":"Use the pause to move. A casualty tells them where their partner fell. It does not tell them where you are.","cue":"The cover man breaks his forward lean and signals back with an open palm.","test":"08"},
+            {"id":"gate","label":"Rush the gate","title":"The guard calls the team home","voice":"“At the freight gate!”","setup":"The guard sees you clear the green container. Two men in the yard hear his warning. The scout is still checking the rock, out of earshot.","response":"The guard contests the crossing from cover. The caller turns toward the stack. The cover man moves into the yard and calls the scout back. Until the scout hears a warning, he finishes his check.","choice":"Keep moving. The gate stays usable, and the scout must travel back on foot. You can finish before he returns.","cue":"The warning comes from the exit. The scout’s footsteps keep receding.","test":"09"}
+          ]
+        }
+      ],
+      [
+        "Confirmed",
+        "What makes them feel trained",
+        "The surprise should look rehearsed. The mistakes that follow should belong to particular people. The player must be able to recognize a plan, disrupt one part of it and see the others try to recover.",
+        {
+          "id": "intent",
+          "label": "Brief",
+          "points": [
+            ["What to preserve","The empty doorway draws the eye down the boards. A hat breaks the dirt ahead, then movement on the right asks for a turn. The first man to shoot can be different from the first man to follow."],
+            ["What to improve","Give each man a job before contact. Let a partner cover a reload, refuse an exposed crossing or question an unfinished order. The same skill that lets them coordinate makes their habits readable."],
+            ["What counts as fair","Every change of plan needs a cause the player could discover. Keep control through the reveal. Give retreat, deception and a direct push a chance to work. A teammate’s death can cost the group information."]
+          ]
+        }
+      ],
+      [
+        "Evidence",
+        "What the eight runs establish",
+        "In eight Xash3D compatibility runs, 1 fired first at about 3.1 seconds and 2 reached the porch approach first at about 6.6 seconds. Six short retreats drew fire but no pursuit past the bend. On both longer retreats, 2, 3 and 1 crossed in that order. The fourth man never spent a round during observation.",
+        {
+          "id": "evidence",
+          "label": "Evidence",
+          "points": [
+            ["What remains unknown","The runs show paths and ammunition changes. They cannot establish assigned roles, deliberate guarding or who heard what. Sound channels were logged with audio output muted."],
+            ["Design departure","Start with one scout beyond the bend. Test whether a visible partner covering him feels more convincing than three men following. The role assignments, calls, sightlines and timing limits below are proposals for this test."]
+          ]
+        }
+      ],
+      [
+        "Proposed",
+        "The ground they prepared",
+        "Build a short, replayable exterior. The freight gate is a stand-in for onward travel past the crates. Keep it in sight from the approach and leave it operable throughout the encounter.",
+        {
+          "id": "ground",
+          "label": "Ground",
+          "points": [
+            ["Canyon and boulder","Place the checkpoint upstream of the first view of the porch. A shallow retreat should leave a narrow angle for a shot. A deeper turn should block every view from the yard. Put a blind return along the inner wall and leave room for the scout to turn around."],
+            ["Porch and doorway","Use the dark doorway as the visual lure. A hitching post and a thick brace give the caller and his partner separate cover. From the scout’s starting cover the last turn into the canyon must be invisible. Verify at player and enemy eye height."],
+            ["Green container and gate","Leave a quick exposed path across the boards and a slower path behind the freight stack. The guard can watch the opening or lean to check the hidden approach. He cannot see both from one position. Neither route requires killing the squad."],
+            ["Signs of preparation","Match the trap lids to the hardpan but leave a straight seam and scuffed boot heels near one hinge. A service lamp silhouettes a broad hat under the awning. Dry boards, gravel and steel give the player three distinct footstep sounds. Keep shapes chunky and use warm side light to separate them."]
+          ]
+        }
+      ],
+      [
+        "Proposed",
+        "Four jobs before contact",
+        "Numbers identify the bandits in this design study. The men know the ground, the initial assignments and the signal to spring the trap. Everything about the intruder has to be learned.",
+        {
+          "id": "roles",
+          "label": "Squad",
+          "points": [
+            ["1 · Caller","Wide hat and brass collar. He watches the porch, names the last landmark he saw you pass and requests cover before reloading. If he falls, the next witness can speak. Nobody inherits his unspoken knowledge."],
+            ["2 · Scout","Short coat and pale hatband. Start near the low post. Answer a usable report, check the bend and return if the trail goes cold. A blocked route or a missing partner is grounds to stay in cover. He can refuse a bad order."],
+            ["3 · Cover","Broad shoulder plate and rolled sleeves. Watch the scout’s route from the yard and cover a reload only from a clear angle. If the scout goes down, warn the others. If the guard falls, the exit takes priority over supporting a chase."],
+            ["4 · Guard","Faded red duster and square pack. Get between the intruder and the gate. Keep checking the freight stack, even during a chase. Call anyone who reaches the exit. Turn, brace or duck visibly when threatened. Standing watch must never look like being stuck."]
+          ]
+        }
+      ],
+      [
+        "Proposed",
+        "From concealment to the first shot",
+        "Give the squad one rehearsed opening. Use the original 1 → 4 → 3 → 2 order as the first timing reference. From the moment a man has his feet under him, his own senses and current job decide what happens next.",
+        {
+          "id": "opening",
+          "label": "Opening",
+          "points": [
+            ["Concealed","Start with four covered pits and no player target. A loose board at the porch edge trips a mechanical signal to the pits once. Waiting ten seconds leaves everyone hidden. The signal releases the squad. It carries no target position."],
+            ["Suspicious","Before the crossing, a gunshot makes the nearest listener shift under the lid. A scrape or falling grit gives him away. A second noise may change his facing. Noise alone cannot trigger the entire reveal. After 4 quiet seconds he settles."],
+            ["Discovered early","A directly hit lid or exposed bandit breaks concealment locally. Cancel his pending climb cue. A surviving witness may give the same mechanical signal by hand to the remaining pits. If that fails, the board still works. Skip anyone already up, down or unable to emerge."],
+            ["Opening signal","Open lids 1, 4, 3 and 2 at +0.0, +0.3, +0.4 and +0.6 seconds from the signal. Send climb cues at +0.4, +0.5, +0.8 and +0.9 seconds. Aim for 1 ahead and 4 on the right, roughly a quarter-turn apart from the approach. A hinge scrape on the right should reward a quick turn. Give each opening a clear landing space."],
+            ["Contact","A climber can be interrupted and hurt. Release him individually once his feet plant. A blocked landing calls for an alternate step or a hold, never a forced overlap. Require direct sight, a clear friendly lane and at least 0.6 seconds of visible aim before that man’s first damaging shot. No opening shot is guaranteed."],
+            ["A different way in","If the player skirts the board entirely, the squad may miss the chance. Only a real sighting through a gap or direct disturbance can give the game away. Reaching the gate unnoticed is a valid win."]
+          ]
+        }
+      ],
+      [
+        "Proposed",
+        "Who knows what",
+        "A position belongs to the person who observed it. Voice can pass a landmark, a direction and the age of a sighting. It cannot supply a moving target. Use the following values as initial tuning settings in game time.",
+        {
+          "id": "knowledge",
+          "label": "Perception",
+          "points": [
+            ["Sight","Start with a 100° horizontal field, a 30 m daylight range and an unobstructed view of head or torso for 0.25 s. Breaking sight immediately stops tracking and target fire. Freeze the last visible point, direction and time. Reacquiring a target takes a fresh sight check."],
+            ["Hearing","Start with 4 m for a quiet step on dirt, 10 m for a run on boards, 14 m for a metal impact and 35 m for a gunshot. Use distance along open space around the rock. Halve reach behind a closed barrier. Investigate the nearest plausible landmark. Hearing alone never permits an aimed shot."],
+            ["A report","Use local voice. Deliver the landmark 0.8 s after speech begins to listeners within 18 m along an audible path. Send only the named area, direction and original observation time. A flinch, downed speaker or lost audibility before that point leaves only an alert. Allow one retry after 1.5 s. A hand signal can convey the same warning to a partner who actually sees it."],
+            ["Acknowledgement","With a clear route, the chosen scout answers within 1 s of receiving the report if fit and supported. Reserve the job for one man at a time. If nobody answers, the caller checks from cover. A reservation prevents a duplicate task. It never tells another actor where the player is."],
+            ["Conflicting cues","Direct sight wins. A newer confirmed sighting beats an older report. Within the same duty, prefer sight, then a confirmed report, then sound. An unexplained sound can turn a free man toward that area but cannot overwrite a live sighting or draw the sole guard out of the yard. Relaying a report preserves its original time. Ignore duplicates and reports older than 8 s."],
+            ["Readable speech","Name a place only when the speaker has evidence. Leave the landmark until the end of the line so interruption matters. Keep the answer short and spatially distinct. Suppress repeated calls for 3 s, except for one retry or an immediate warning. Subtitles reveal only the audible portion."]
+          ]
+        }
+      ],
+      [
+        "Proposed",
+        "When the plan breaks",
+        "Each man protects himself first. Then the team defends the exit, supports exposed partners, and investigates the last reliable cue in that order. A missing person can leave a job vacant.",
+        {
+          "id": "recovery",
+          "label": "Recovery",
+          "points": [
+            ["Contact and pressure","From cover, one man aims while a partner changes position. A reload request earns an answer only if a partner can see the lane. If nobody answers, reload out of sight. A friendly crossing the muzzle line cancels the shot. Never give the team an accuracy bonus for communicating."],
+            ["Loss of sight","The witness calls the last landmark. Send at most one fit scout past the bend, with one available partner covering the return. A scout who saw the turn himself can act without a report. The guard stays. Compare this with holding the near angle when the player is still visible."],
+            ["Search and withdrawal","At the reported corner, inspect two reachable hiding places for up to 6 s. Return by 12 s from dispatch even if navigation stalls. Fresh direct sight ends the search. A noise may redirect one check within the same budget. No fresh evidence means return to watchful positions with the lids open."],
+            ["Reassignment","If a man is unavailable, choose the nearest fit listener with a clear route and no higher duty. Break distance ties by lower number. The replacement must see the vacancy or hear a report. With a missing guard, 3 takes the gate if informed. Call the scout back if support is lost. If he misses the warning, his own time limit still applies. A failed route for 2 s cancels the move and releases the job."],
+            ["Casualty or isolation","A witnessed fall makes the exposed position off limits for 5 s. A witness warns and changes cover. An unseen loss supplies no location. After a missed check-in at the 12 s limit, the caller can mark the scout unavailable and ask for a reply. When a man believes only he and one partner remain, he abandons pursuit and covers the exit from safety. The last man can retreat. Time and knowledge can differ from one man to the next."],
+            ["Re-entry and completion","A new sighting starts contact from current positions. No second reveal, replenishment or teleport. Crossing the far side of the gate completes the test immediately. With all bandits down the path remains open. On player death or manual restart, reload the upstream checkpoint and clear every pending signal, claim and memory."]
+          ]
+        }
+      ],
+      [
+        "Proposed",
+        "What to build in Unreal",
+        "Treat this as a self-contained enemy behavior test on PC. One player, one adjustable weapon, four human opponents, simple geometry, temporary poses, local voice cues and a restart are enough. Leave vehicles, other factions and the water-relay story for separate tests.",
+        {
+          "id": "build",
+          "label": "Unreal handoff",
+          "points": [
+            ["01 · Prove the space","Mark the trip board, porch, cover posts, bend, blind return, container, gate and exit volume. Test sightlines at eye height with stand-ins. Start with a 1.5 s walk from the door to the board and a 6 s retreat to the shallow angle. Tune by travel time. Check that the player can find the exit before crossing. Add a one-key reset."],
+            ["02 · Prove the opening","Give the encounter controller only the signal latch, climb schedule, eligibility checks, checkpoint and exit. Draw the pitch of the lids and each landing with placeholders. Use the same opening seed for matched comparisons. No controller access to the hidden player is needed after the signal."],
+            ["03 · Prove a single report","Start with the caller and scout. Give each controller private sight, hearing, memory and an interruptible voice event. For this isolated check, the caller covers the scout. Record who heard the landmark. A debug switch can interrupt speech without creating player noise. Test both cases before adding the others."],
+            ["04 · Prove the team","Add cover and guard duties. A small coordinator owns exclusive job claims, release times and blocked positions. Only a local observation or delivered message may request a transition. Log the source of every role change. Use authored cover points and reachable searches before adding more complex selection."],
+            ["05 · Prove the player can read it","Use rough hats, shoulders, hand signs and footfalls before detail work. Run the same cases with and without debug labels. Record player explanations before showing any diagram. Tune communication and pose readability before increasing damage or reaction speed."]
+          ]
+        }
+      ],
+      [
+        "Proposed",
+        "Acceptance tests",
+        "All cases are awaiting a playable build. Record a build ID, tuning revision, seed and checkpoint for each attempt. Hold the route constant between paired tests. A successful diagram check cannot pass an enemy behavior test.",
+        {
+          "id": "tests",
+          "label": "Acceptance tests",
+          "checks": [
+            ["Concealment","Wait 10 s. Reload, wait again and fire into dirt at 5 s within earshot.","Both runs keep four lids closed and zero targets. Only the shot run gives a local warning cue. No enemy fires."],
+            ["Reveal once","Cross the board, reverse, then cross again. Repeat after exposing one pit early.","Each eligible man climbs once in the scheduled order. No duplicate or dead actor rises. No damaging shot precedes a planted stance, sight and the aim delay."],
+            ["Short retreat","Stop in the shallow angle and force the caller to reload. Have a teammate cross the active shooter’s line.","A partner covers if he can. The shooter stops for a friendly obstruction. Nobody crosses the bend while the angle stays usable."],
+            ["Complete report","Only 1 sees the turn. Allow the landmark to finish. Keep 2 and 3 in earshot with a free route.","2 answers within 1 s, then crosses alone. 3 watches the return. 4 stays at the gate. The scout’s first destination is the reported corner."],
+            ["Interrupted report","Repeat 04 with a flinch at 0.5 s. Block sight of any gestures and check before a retry. Repeat with 2 beyond voice range.","The scout receives no landmark from either call. He stays in the yard until he observes something himself or receives a new report."],
+            ["Quiet reversal","After 04, double back silently before 2 reaches the corner. Keep all sightlines blocked.","2 checks the old corner, visits at most two hiding places and abandons the search within 12 s of dispatch. The hidden player’s new position never enters his memory."],
+            ["Diversion","During search, strike metal within range of 3 alone. Then replay with 3 looking directly at the player.","Only the listener can react to the noise. He preserves his cover duty. Direct sight wins in the replay. Neither sound alone nor a stale report licenses a shot."],
+            ["Scout loss","Drop 2 at the bend with only 3 watching. Repeat out of everyone’s view.","The witness warns and avoids that spot for 5 s. Nobody copies the fallen man’s route at once. No unseen fall identifies the attacker or updates distant actors."],
+            ["Exit pressure","Reach the container while the scout is out of earshot. Cross the gate with survivors.","4 calls and contests from cover. Only informed teammates turn. The scout gets no instant update. Crossing ends the test without a kill requirement."],
+            ["Failed plan","Obstruct 2 after dispatch for 2 s. In a second run, let 3 see the guard fall. Reduce the team to two known survivors in a third.","After 2 s of obstruction the scout releases the job and calls back. The informed cover man guards the exit. Two known survivors hold or withdraw. No path request loops indefinitely."],
+            ["Reset and bypass","Restart mid-call, restart mid-search, then slip past the board unseen.","Each restart restores the four placements, closed lids, empty memories and original equipment. No delayed report leaks through. A clean bypass succeeds."],
+            ["Read the team","With overlays hidden, try three routes. Name the scout and guard, identify the tell and change the next approach.","On at least two of three attempts the player can explain both jobs from specific cues. On a replay the player exploits one mistaken belief to make progress."]
+          ]
+        }
+      ],
+      [
+        "Open",
+        "Decision after the first build",
+        "Keep the encounter in the prototype only if teamwork is readable, the player can deceive it and the gate remains reachable. The full campaign placement, final cast, dialogue, art and difficulty remain open.",
+        {
+          "id": "review",
+          "label": "Review",
+          "points": [
+            ["Record the evidence","For every transition log simulation time, actor, old and new job, reason, cue source and age, last known landmark, recipients, path result and fire permission. Save the route, first cue noticed, attacker identified, gate outcome and the player’s explanation. Keep raw logs and recordings private."],
+            ["Release the test for review","Run cases 01–11 twice with the same starting conditions. Require both passes for each case and zero hidden target updates, duplicate claims, friendly shots or blocked exits. Then run case 12. Separate a readable first impression from a learned replay. One player’s results guide this personal build."],
+            ["If the team feels mechanical","Compare the same seed with the scout’s answer muted, then with the guard’s turn removed. Restore whichever cue explained the team’s intent. If the player always wins by waiting at the bend, inspect the guard’s incentives and search limit before changing health or accuracy."]
+          ]
+        }
+      ]
+    ]
+  },
+  {
     "id": "crossing",
     "icon": "map",
     "title": "First encounter",

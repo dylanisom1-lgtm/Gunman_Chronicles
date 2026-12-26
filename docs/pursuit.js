@@ -75,6 +75,7 @@ function trialStudy(){
       <p><strong>Reconsider the early shot.</strong> Try a muffled warning from one pit and a shift of aim from another. Keep the trap concealed. A careful player should have a chance to spot the danger before committing.</p>
       <p><strong>Retire the blind chase.</strong> Test a silent change of direction behind the boulder. The scout should check the old position, search briefly and fall back if the trail goes cold. Interrupt the call and the guard should keep watching the crates until he gets his own cue.</p>
       <p><strong>Pass condition.</strong> Without debug labels, a player can point out the pursuer and the guard, explain what gave them away and use that knowledge to slip past one of them on a second try.</p>
+      <a class="back-chapter" href="#guide/outpost">Read the Outpost One encounter specification →</a>
     </section>
   </section>`;
 }

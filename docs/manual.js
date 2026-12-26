@@ -103,6 +103,7 @@ function overview(){
     </div></section>
     ${phaseStrip()}
     <div class="study-start">
+      <a href="#guide/outpost">${icon('signal')} Outpost One specification</a>
       <a href="#guide/choreography/west4a/e">${icon('target')} Explore Icnus choreography</a>
       <a href="#guide/concepts">${icon('sun')} Compare concept art</a>
     </div>
@@ -171,13 +172,15 @@ function fieldNotes(extra,chapter){
     ${extra.palette.map(([label,name,rgb])=>`<div title="${esc(name)}"><i style="background:${esc(rgb)}"></i>${esc(label)}<code>${esc(rgb)}</code></div>`).join('')}
     </div><figcaption>${esc(extra.caption)}</figcaption></figure>`:'';
   const notes=extra.points?`<dl class="field-notes">${extra.points.map(([label,text])=>`<div><dt>${esc(label)}</dt><dd>${esc(text)}</dd></div>`).join('')}</dl>`:'';
-  const trials=extra.id==='playtest'||extra.id==='pursuit'?`<a class="study-link" href="#${trialRoute}">${icon('map')}Compare the eight Outpost One runs</a>`:'';
+  const trials=extra.id==='playtest'||extra.id==='pursuit'?`<div class="actions"><a class="study-link" href="#${trialRoute}">${icon('map')}Compare the eight Outpost One runs</a>
+    <a class="study-link" href="#guide/outpost">${icon('signal')}Read the encounter specification</a></div>`:'';
   return trials+samples+notes;
 }
 function guide(id,section,marker){
   const c=getChapter(id)||chapters[0], m=getTask(c.milestone);
   if(c.id==='choreography')return choreographyView(c,section,marker);
   if(c.id==='concepts')return conceptsView(c,section);
+  if(c.id==='outpost')return outpostView(c,section,marker);
   const links=c.sections.filter(s=>s[3]?.label);
   return `<div class="pagehead guide-head"><div><span class="kicker">Gunman Chronicles</span><h1>Design guide</h1></div>${tools()}</div>
   <div class="reader">
@@ -237,6 +240,7 @@ function render(){
   }
   if(view==='guide'&&key==='choreography')bindChoreography();
   if(view==='guide'&&key==='concepts')bindConcepts();
+  if(view==='guide'&&key==='outpost')bindOutpost(getChapter(key));
   const select=$('#choose-chapter');
   if(select)select.onchange=()=>location.hash='guide/'+select.value;
   main.focus({preventScroll:true});
@@ -245,9 +249,10 @@ function render(){
     view==='milestones' && key ? document.getElementById('m-'+key) :
     isTrialLink(location.hash) ? $('#trials') :
     location.hash==='#'+ambushRoute ? $('#sightlines') :
+    view==='guide'&&key==='outpost'&&section==='tests'&&marker ? document.getElementById('case-'+marker)||$('#tests') :
     view==='guide' && section ? $$('.passage,.place,.methodology details').find(x=>x.id===section) : null;
   if(dest?.matches('.place'))dest.open=true;
-  if(dest?.matches('#sightlines,#trials'))dest.focus({preventScroll:true});
+  if(dest?.matches('#sightlines,#trials,.post-section,.post-test'))dest.focus({preventScroll:true});
   if(dest)dest.scrollIntoView({block:'start'});
 }
 function filterList(button){
@@ -272,6 +277,7 @@ function buildSearch(){
     text:'Trapdoor ambush, camouflaged pits, bandit timing, flank, retreat, canyon',url:ambushRoute});
   results.push({title:'Outpost One pursuit trials',kind:'Icnus · Playtest',
     text:'Eight Xash3D runs. Bandit 2, follow-up AI, early shot, waiting, porch, deeper retreat, flank, canyon bend, search and guard.',url:trialRoute});
+  results.push(...outpostSearch(getChapter('outpost')));
   for(const p of atlas)for(const [i,e] of p.events.entries()){
     results.push({title:e.title,kind:'Icnus · '+p.name+' · '+p.id,
       text:[e.summary,e.test,e.targetsLabel,...(e.beats||trapBeats(e.trap)).flat()].join(' '),

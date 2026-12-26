@@ -7,7 +7,7 @@ const conceptPath=(id,original=false)=>'./assets/studies/'+id+(original?'-origin
 const thumbPath=id=>'./assets/studies/'+id+'-thumb.webp';
 function studyLinks(id){
   const links={
-    icnus:['choreography','concepts'],frontier:['concepts'],ai:['choreography'],
+    icnus:['choreography','outpost','concepts'],frontier:['concepts'],ai:['outpost','choreography'],
     original:['choreography'],scope:['concepts']
   }[id]||[];
   if(!links.length)return '';
