@@ -28,7 +28,7 @@ const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${pat
 const esc = x=>String(x).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
 const date = d => new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
 const tag = x => `<span class="tag ${esc(x.toLowerCase().replaceAll(' ','-'))}">${esc(x)}</span>`;
-let manual, chapters, tasks, updates, active, results, timer, phases, currentPhase;
+let manual, chapters, tasks, updates, active, results, timer, phases, currentPhase, atlas;
 const getTask = id=>tasks.find(t=>t.id===id);
 const getChapter = id=>chapters.find(c=>c.id===id);
 const closed = m=>m.tasks.filter(t=>t[1]).length;
@@ -102,6 +102,10 @@ function overview(){
       <div class="meta"><span class="phase">${esc(manual.phase)}</span><span>Unreal Engine 5.9</span><span>PC · Single-player</span></div>
     </div></section>
     ${phaseStrip()}
+    <div class="study-start">
+      <a href="#guide/choreography/west4a/e">${icon('target')} Explore Icnus choreography</a>
+      <a href="#guide/concepts">${icon('sun')} Compare concept art</a>
+    </div>
     <div class="columns">
       <section>${subhead(totalDone()===tasks.length?'Final milestone':'Current milestone','All milestones','milestones','flag')}
         <div class="focus">
@@ -128,7 +132,7 @@ function timingStudy({timing,note,compare}){
       <span class="cue-track" aria-hidden="true"><i style="left:${start*10}%;width:${(end-start)*10}%"></i></span>
       <span>${time(end)}</span></div>`).join('')}
     <figcaption>${esc(note)}</figcaption>
-    </figure><p>${esc(compare)}</p>`;
+    </figure><a class="study-link" href="#guide/choreography/west4a/e">${icon('clock')}Step through the ambush</a><p>${esc(compare)}</p>`;
 }
 function surveyRoute(route,chapter){
   const groups=['Fighters','Fauna','Sentries'];
@@ -151,6 +155,7 @@ function surveyRoute(route,chapter){
           <h4>In the files</h4><p>${esc(r.evidence)}</p>
           <h4>Design reading</h4><p>${esc(r.reading)}</p>
           <h4>Check in play</h4><p>${esc(r.test)}</p>
+          <a class="study-link" href="#guide/choreography/${r.id}">${icon('map')}Explore this map</a>
         </div>
       </details>`).join('')}
     </div>
@@ -166,8 +171,10 @@ function fieldNotes(extra,chapter){
   const notes=extra.points?`<dl class="field-notes">${extra.points.map(([label,text])=>`<div><dt>${esc(label)}</dt><dd>${esc(text)}</dd></div>`).join('')}</dl>`:'';
   return samples+notes;
 }
-function guide(id,section){
+function guide(id,section,marker){
   const c=getChapter(id)||chapters[0], m=getTask(c.milestone);
+  if(c.id==='choreography')return choreographyView(c,section,marker);
+  if(c.id==='concepts')return conceptsView(c,section);
   const links=c.sections.filter(s=>s[3]?.label);
   return `<div class="pagehead guide-head"><div><span class="kicker">Gunman Chronicles</span><h1>Design guide</h1></div>${tools()}</div>
   <div class="reader">
@@ -176,6 +183,7 @@ function guide(id,section){
     </aside>
     <article>
       <div class="chapter"><span class="chapter-mark">${icon(c.icon)}</span><h2>${esc(c.title)}</h2><p>${esc(c.lead)}</p></div>
+      ${studyLinks(c.id)}
       ${links.length?`<div role="navigation" class="jump-list" aria-label="In this chapter">${links.map(s=>
         `<a href="#guide/${c.id}/${sectionId(s)}" ${sectionId(s)===section?'aria-current="location"':''}>${esc(s[3].label)}</a>`).join('')}</div>`:''}
       ${c.sections.map(s=>`<section id="${sectionId(s)}" class="passage"><div class="line">${tag(s[0])}${sectionShare(c.id,sectionId(s),s[1])}</div><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p>${fieldNotes(s[3],c.id)}
@@ -212,11 +220,11 @@ function logView(){
 }
 function render(){
   if(location.hash==='#content'){$('#content').focus();return;}
-  const [page,key,section]=location.hash.slice(1).split('/');
+  const [page,key,section,marker]=location.hash.slice(1).split('/');
   const views={overview,phases:phaseView,guide,milestones,updates:logView};
   const view=Object.hasOwn(views,page)?page:'overview';
   const main=$('#content');
-  main.innerHTML = views[view](key,section);
+  main.innerHTML = views[view](key,section,marker);
   for(const a of $$('nav a')){
     if(a.hash==='#'+view){
       a.setAttribute('aria-current','page');
@@ -224,13 +232,15 @@ function render(){
       document.title=`${title} · Gunman Chronicles`;
     }else a.removeAttribute('aria-current');
   }
+  if(view==='guide'&&key==='choreography')bindChoreography();
+  if(view==='guide'&&key==='concepts')bindConcepts();
   const select=$('#choose-chapter');
   if(select)select.onchange=()=>location.hash='guide/'+select.value;
   main.focus({preventScroll:true});
   window.scrollTo(0,0);
   const dest = view==='updates' && key ? document.getElementById('u-'+updates.findIndex(x=>x.id===key)) :
     view==='milestones' && key ? document.getElementById('m-'+key) :
-    view==='guide' && section ? $$('.passage,.place').find(x=>x.id===section) : null;
+    view==='guide' && section ? $$('.passage,.place,.methodology details').find(x=>x.id===section) : null;
   if(dest?.matches('.place'))dest.open=true;
   if(dest)dest.scrollIntoView({block:'start'});
 }
@@ -247,11 +257,16 @@ function buildSearch(){
     results.push({title:c.title,text:c.lead,kind:'Chapter',url:'guide/'+c.id});
     c.sections.forEach(s=>{
       const [state,title,body,extra]=s;
-      const text=[body,extra?.note,extra?.compare,extra?.caption,...(extra?.points||[]).flat(),...(extra?.palette||[]).flat()].filter(Boolean).join(' ');
+      const text=[body,extra?.note,extra?.compare,extra?.caption,extra?.alt,extra?.detail,...(extra?.points||[]).flat(),...(extra?.palette||[]).flat()].filter(Boolean).join(' ');
       results.push({title,text,kind:c.title+' · '+state,url:'guide/'+c.id+'/'+sectionId(s)});
       for(const r of extra?.route||[])results.push({title:r.name,text:[r.evidence,r.reading,r.test].join(' '),kind:c.title+' · '+r.id,url:'guide/'+c.id+'/'+r.id});
     });
   });
+  for(const p of atlas)for(const [i,e] of p.events.entries()){
+    results.push({title:e.title,kind:'Icnus · '+p.name+' · '+p.id,
+      text:[e.summary,e.test,e.targetsLabel,...(e.beats||trapBeats(e.trap)).flat()].join(' '),
+      url:'guide/choreography/'+p.id+'/'+letter(i)});
+  }
   tasks.forEach(m=>results.push({title:m.title,text:[m.goal,m.test,...m.tasks.map(x=>x[0])].join(' '),kind:'Milestone · '+m.status,url:'milestones/'+m.id}));
   updates.forEach(u=>results.push({title:u.title,text:u.detail,kind:'Update · '+u.type,url:'updates/'+u.id}));
 }
@@ -403,7 +418,7 @@ function bind(){
   window.addEventListener('hashchange',render);
 }
 async function boot(){
-  [manual,chapters,phases]=await Promise.all([readJSON('progress.json'),readJSON('chapters.json'),readJSON('phases.json')]);
+  [manual,chapters,phases,atlas]=await Promise.all(['progress','chapters','phases','choreography'].map(name=>readJSON(name+'.json')));
   tasks=manual.milestones;updates=manual.updates;
   currentPhase=phases.find(p=>!phaseDone(p));
   active=currentPhase?groupTasks(currentPhase).find(t=>t.status!=='Complete'):tasks.at(-1);

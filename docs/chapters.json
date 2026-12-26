@@ -359,6 +359,75 @@
     ]
   },
   {
+    "id": "choreography",
+    "icon": "target",
+    "title": "Icnus choreography",
+    "lead": "Explore twelve maps, follow the cues and step through the four trapdoors at Outpost One.",
+    "milestone": "assessment",
+    "sections": [
+      [
+        "Evidence",
+        "Reading the maps",
+        "The diagrams use trigger centers, named actors, control points and level transitions from the installed maps. The lighter contours pick out higher surfaces. Roofs can hide lower floors in this view. Each survey has its own scale. The letters identify selected scenes, and the dashed paths connect scripted waypoints. The player’s route remains open."
+      ],
+      [
+        "Evidence",
+        "Reading the clocks",
+        "Each sequence has its own starting condition. Times measure scheduled signals from that point, unless a new clock is marked. A signal can start an animation, activate a controller or fail to reach a target. Timing the first sound, visible movement and shot requires a playthrough."
+      ],
+      [
+        "Proposed",
+        "The moment an ambush changes",
+        "Keep the four staggered openings. Then let the bandits react to what they can see and hear. On a second pass, retreat as soon as the first hatch moves. Can one bandit lose track of you while another covers the way out? Watch for a readable difference between their decisions."
+      ]
+    ]
+  },
+  {
+    "id": "concepts",
+    "icon": "sun",
+    "title": "Concept art",
+    "lead": "Compare six original screenshots with their reimagined counterparts. Keep the toybox silhouettes and bring the materials to life.",
+    "milestone": "art-bible",
+    "sections": [
+      [
+        "Proposed",
+        "The bandit and the tanks",
+        "Keep the man small between two heavy wedges of armor. The hat gives him a Western silhouette at a glance. Let the brim, chest plates and tank treads catch the same low sun. Keep the gaps between them dark.",
+        {"id":"bandit","label":"Bandit","alt":"An armored bandit between two tanks in a canyon settlement","detail":"A wide hat, bronze plates and long cactus shadows frame the gunman.","study":"west4a/e","link":"Outpost One ambush"}
+      ],
+      [
+        "Proposed",
+        "Over the canyon rim",
+        "The empty sky does most of the work. Hold the rotor clear of the rock and keep the weapon low enough to leave a clear gap. The vehicle should read as a few thick pieces even against the glare.",
+        {"id":"helicopter","label":"Flyover","alt":"A helicopter banking over sandstone walls above a first-person weapon","detail":"A slanting rotor cuts into a luminous band of cloud beyond the rim.","study":"west2/b","link":"Cliffside flight path"}
+      ],
+      [
+        "Proposed",
+        "The burning outpost",
+        "The roof pitch, tower and weather vane make this a town before the tank comes into view. Leave part of that outline standing through the fire. Let light spill through missing boards so the damage changes how the space reads.",
+        {"id":"town","label":"Outpost","alt":"A tank facing a burning house and a square tower topped by a weather vane","detail":"Firelight catches broken timbers, individual roof tiles and the turret.","study":"west6c/b","link":"Outpost Three tower"}
+      ],
+      [
+        "Proposed",
+        "Under the saucer",
+        "The planet and craft repeat the same broad arc. The tiny figures on the rim tell you how large both are. Keep the underside dark enough that the violet core reads first, even on a phone.",
+        {"id":"saucer","label":"Saucer","alt":"A violet-lit saucer hovering over an open compound beneath a huge planet","detail":"Small figures below a dark hull give the ship its scale."}
+      ],
+      [
+        "Proposed",
+        "The machine beneath the dish",
+        "A barrel chest, heavy forearms and short legs give the machine its toybox weight. The single bright eye tells you where it is looking. Concentrate wear around the fists, feet and hinges. Leave the torso easy to read in shadow.",
+        {"id":"robot","label":"Robot","alt":"A squat armored robot walking under the lip of a huge dish","detail":"A cyan eye glows above broad orange armor and massive hands."}
+      ],
+      [
+        "Proposed",
+        "Out of the crate",
+        "The rectangular tear frames the animal’s head and makes the escape obvious. Give the jaw and hooked feet enough mass to read at a distance. Use the orange eye and reflected firelight to pull attention away from the scales.",
+        {"id":"raptor","label":"Raptor","alt":"A green raptor emerging through the side of a shipping crate","detail":"A bright orange eye and thick teal scales stand out against a dark opening.","study":"west3b/a","link":"Sandstone Caves crate"}
+      ]
+    ]
+  },
+  {
     "id": "frontier",
     "icon": "sun",
     "title": "Art & world",
@@ -376,9 +445,9 @@
         "The angular look of the original was part of its appeal. The distinctive shapes of the enemies stayed in memory long after the details of the weapons faded."
       ],
       [
-        "Proposed",
+        "Confirmed",
         "What to sharpen",
-        "Keep broad planes and the facets that catch the light. Judge finer detail at playing distance, especially on enemy heads, shoulders, armor and moving parts."
+        "Aim for a toybox quality. Keep broad planes, chunky proportions and deliberate facets. Give them modern lighting and convincing textures. At a distance the enemy should read from its outline alone. Up close the light can reveal dents in steel, cracked leather and dust caught between plates."
       ],
       [
         "Proposed",
@@ -447,6 +516,11 @@
         "Memory",
         "The changing sides of a fight",
         "Factions fought one another and a once-hostile intelligence became an ally. The robot and rebel ambushes felt as though someone had planned them for the player. Preserve that impression of intent when deciding which actions to script."
+      ],
+      [
+        "Confirmed",
+        "The ambush and the response",
+        "Stage the opening surprise, then give enemies room to make decisions. At Outpost One, use the four trapdoors to study timing. Test how the response changes if the player retreats, interrupts the setup or draws a second faction into the fight."
       ],
       [
         "Proposed",

@@ -2,7 +2,7 @@
 
 [Open the field manual](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/) · [Design guide](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide) · [Milestones](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#milestones) · [Updates](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#updates)
 
-An independent fan project exploring the colonial sci-fi Western identity of Gunman Chronicles. This repository hosts the design document and its progress record. It contains no playable build or original game assets. The cover is original AI-generated concept art for the manual.
+An independent fan project exploring the colonial sci-fi Western identity of Gunman Chronicles. This repository hosts a design document, a progress record and illustrated comparisons. The six reference screenshots show the original game. The new images and cover are AI-generated concept art. No playable build, extracted art, audio or level files are included.
 
 ## Project phases
 
@@ -15,6 +15,8 @@ The first phase with unfinished milestones is current. Early work in a later pha
 
 ## How to read it
 
+- [Concept art](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/concepts) pairs six screenshots with six concepts. Choose a scene, drag the line or use the arrow keys. **Original**, **Split** and **Concept** set exact views. **Enlarge** keeps your divider position. The two images in a pair can differ in framing and pose.
+- [Icnus choreography](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/choreography/west4a/e) maps 47 selected sequences. Choose a location, then a letter to see the trigger, related positions, cue order and playtest question. At Outpost One, switch between the overhead map and the trapdoors. Use the clock to inspect each scheduled signal. **Copy link** shares the selected scene or image pair.
 - [Icnus field study](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/icnus) includes the [ambush timing](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/icnus/ambushes), [twelve locations](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/icnus/route) and [playtest plan](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/icnus/playtest). Open a location for its evidence, interpretation and a question to test. Each location has a shareable link.
 - **Memory** describes a remembered experience. A location suggested by the project remains a candidate until identified.
 - **Evidence** records a finding and its source. **Confirmed** records a decision. **Proposed** describes an idea to test. **Open** identifies a question to resolve.
@@ -31,6 +33,8 @@ The first phase with unfinished milestones is current. Early work in a later pha
 
 ## Maintain the guide
 
+- [docs/choreography.json](docs/choreography.json) stores the twelve surveys in the same order as the field study. Keep scene order stable because each index corresponds to a letter in the URL. `at` marks the input or subject and `pin` positions its label. `targets` are related positions, while `track` connects scripted waypoints. All use a 660 × 522 diagram. Contours generalize upward-facing surfaces into a footprint and two higher bands. Overlapping floors, sightlines and navigation require in-game checks. The close-up trap study uses a separate scale and tenths of a second.
+- For a comparison, pair the concept section ID in [docs/chapters.json](docs/chapters.json) with `-original.jpg`, `-concept.webp` and `-thumb.webp` files in [docs/assets/studies](docs/assets/studies). Only use images approved for public comparison. Link an illustration to a related study with the map ID and lowercase scene letter.
 - Edit [docs/chapters.json](docs/chapters.json) for design decisions. Each section uses the order status, heading and prose. Keep section headings stable when possible because their names form section links.
 - A study section can add a fourth object with a stable ID, a short label and optional notes, timing, colors or locations. Door timings use tenths of a second. Location counts use the order human fighters, raptors and scorpions combined, then sentries. Include only actors placed directly in the map.
 - Edit [docs/progress.json](docs/progress.json) to set the phase, change the roadmap or add dated evidence. Keep IDs stable, put newer entries first and link decisions to their chapter. State which test passed when closing a milestone.

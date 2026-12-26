@@ -32,6 +32,7 @@
         ["Trace the campaign through the map connections", true],
         ["Compare enemy placements and weapon options", true],
         ["Assess all twelve Icnus maps against the four remembered qualities", true],
+        ["Diagram the Icnus encounters and separate scripted cues from playtest questions", true],
         ["Review environmental storytelling and sound in play", false],
         ["Agree on recommendations for the first prototype", false]
       ]
@@ -64,10 +65,11 @@
     {
       "id": "art-bible",
       "title": "Approve the visual guide",
-      "status": "Planned",
+      "status": "In progress",
       "goal": "Give the frontier a visual language that can carry across locations.",
       "test": "Review the three studies together. Describe how the agreed rules would apply to a second settlement.",
       "tasks": [
+        ["Compare six concept images with the original screenshots and record the visual direction", true],
         ["Review an exterior silhouette and lighting study", false],
         ["Review an interior with visible layers of construction", false],
         ["Review one piece of equipment and document the shared material palette", false]
@@ -180,6 +182,24 @@
     }
   ],
   "updates": [
+    {
+      "id": "stage-maps",
+      "date": "2026-12-25",
+      "type": "Research",
+      "title": "The first 0.9 seconds at Outpost One",
+      "detail": "Step through four trapdoors and four bandit cues. Explore 47 sequences across all twelve Icnus maps, each with a question for the first playthrough.",
+      "milestone": "assessment",
+      "chapter": "choreography"
+    },
+    {
+      "id": "toybox",
+      "date": "2026-12-25",
+      "type": "Decision",
+      "title": "Keep the toybox silhouettes",
+      "detail": "Six comparisons show how modern light and texture can sit on the original’s chunky shapes. Drag the divider to compare each screenshot with its concept art.",
+      "milestone": "art-bible",
+      "chapter": "concepts"
+    },
     {
       "id": "icnus-study",
       "date": "2026-12-25",
