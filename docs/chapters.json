@@ -91,7 +91,7 @@
       [
         "Evidence",
         "Four doors in less than a second",
-        "At Outpost One, a single trigger coordinates four trapdoors and four bandits. The door cues fall in an uneven rhythm. The bandits get their cues in two close pairs, at 0.4 and 0.5 seconds, then at 0.8 and 0.9. The slight delay between partners could make a rehearsed move feel like four people reacting to the same signal.",
+        "At Outpost One, four bandits wait in camouflaged pits beside the porch. One trigger sends them cues in two close pairs, at 0.4 and 0.5 seconds, then at 0.8 and 0.9. Look down the porch as you reach the yard. The first pair’s next positions are almost a quarter-turn apart.",
         {
           "id": "ambushes",
           "label": "Ambushes",
@@ -150,8 +150,8 @@
               "name": "Outpost One",
               "counts": [8, 6, 0],
               "evidence": "Four bandits belong to one trap squad. A separate demolition specialist has a mine-laying sequence. A breakable object and a button can both trigger a piano sound. Barn boards, plaster and seven ladders appear in the same outpost.",
-              "reading": "Ordinary possessions and hidden fighting positions occupy the same place. A building can tell you something about its occupants before they show themselves.",
-              "test": "Stop short, approach at walking speed, then rush through. Record the first sound, the first opponent you spot and the first action that differs on replay."
+              "reading": "The porch leads your eye past the door and into the yard. Advancing puts the second bandit’s position on your right. Backing up brings it into view again and puts the building between you and one of the other positions.",
+              "test": "Walk through, pause before crossing and try an early shot from the same spot. Record the first sound, the first opponent you spot and the first action that changes."
             },
             {
               "id": "west4b",
@@ -362,7 +362,7 @@
     "id": "choreography",
     "icon": "target",
     "title": "Icnus choreography",
-    "lead": "Explore twelve maps, follow the cues and step through the four trapdoors at Outpost One.",
+    "lead": "Explore twelve maps, step through the four pit covers at Outpost One and turn to see how the ambush splits your attention.",
     "milestone": "assessment",
     "sections": [
       [
@@ -373,7 +373,7 @@
       [
         "Evidence",
         "Reading the clocks",
-        "Each sequence has its own starting condition. Times measure scheduled signals from that point, unless a new clock is marked. A signal can start an animation, activate a controller or fail to reach a target. Timing the first sound, visible movement and shot requires a playthrough."
+        "Each sequence has its own starting condition. The clocks measure scheduled signals from that point. A signal can start an animation, activate a controller or fail to reach a target. The Outpost One study also estimates motion from the bandit model. Timing the first sound, visible movement and shot requires a playthrough."
       ],
       [
         "Proposed",

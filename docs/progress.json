@@ -183,6 +183,16 @@
   ],
   "updates": [
     {
+      "id": "outpost-sightlines",
+      "date": "2026-12-25",
+      "type": "Research",
+      "title": "Why the second bandit is easy to miss",
+      "detail": "Turn the view at three points along the porch, compare the trap signals with the bandit’s motion and follow one player’s retreat. The three controlled runs are still open.",
+      "milestone": "assessment",
+      "chapter": "choreography",
+      "section": "west4a/e/sightlines"
+    },
+    {
       "id": "stage-maps",
       "date": "2026-12-25",
       "type": "Research",

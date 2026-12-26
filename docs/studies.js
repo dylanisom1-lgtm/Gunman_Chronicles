@@ -163,26 +163,25 @@ function trapBeats(trap){
   }
   return [...at].sort(([a],[b])=>a-b).map(([t,names])=>[(t/10).toFixed(1)+' s',names.join(' + '),t]);
 }
-function deckPlot({strip,gates},t){
+function yardPlot({strip,gates},t){
   const [x,y,w,h]=strip;
   const outline=([a,b,c,d])=>`x="${a}" y="${b}" width="${c}" height="${d}"`;
   const active=t>=0;
   return `<svg class="deck-plot" viewBox="-35 0 600 580" role="img" aria-label="Outpost One trap layout. ${active?gates.filter(g=>g.door<=t).length+' door cues, '+gates.filter(g=>g.actor<=t).length+' bandit cues.':'Before crossing.'}">
     <defs>
-      <pattern id="deck" width="84" height="160" patternUnits="userSpaceOnUse">
-        <path d="M0 160V0H42M42 0V160M42 80H84" stroke="#0b100d" stroke-width="3"/>
-        <path d="M2 0V160M44 0V160" stroke="#ecd9a8" opacity=".11" stroke-width="1"/>
-        <path d="M10 8h1m19 0h1m20 80h1m19 0h1M10 152h1m19 0h1m20-80h1m19 0h1" stroke="#c2aa85" opacity=".27" stroke-width="3"/>
+      <pattern id="yard-sand" width="79" height="71" patternUnits="userSpaceOnUse">
+        <path d="M7 16h2m41 8h1M44 46l2 -1M9 58h1M68 60h2" stroke="#c2aa85" opacity=".2" stroke-width="2"/>
+        <path d="M24 5l4 1M22 33h2M60 11h2M35 57h3" stroke="#0e0e0c" opacity=".4" stroke-width="2"/>
       </pattern>
       <pattern id="stripe" width="14" height="14" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><path d="M0 0V14" stroke="#f4ab5b" stroke-width="10"/></pattern>
     </defs>
-    <rect x="-35" width="600" height="580" fill="#292721"/>
-    <rect x="-35" width="600" height="580" fill="url(#deck)"/>
+    <rect x="-35" width="600" height="580" fill="#302a21"/>
+    <rect x="-35" width="600" height="580" fill="url(#yard-sand)"/>
     <path d="M-13 47V22H12M518 22H543V47M-13 533V558H12M518 558H543V533" stroke="#b59e7c" opacity=".7"/>
     <rect ${outline(strip)} fill="url(#stripe)" opacity="${active ? .83 : .3}" stroke="#ffbc74"/>
     <path d="M${x+w+5} ${y+19}h34" stroke="#f4ab5b" stroke-width="2"/>
     <text x="${x+w+46}" y="${y+26}" fill="#ffbc74">TRIGGER</text>
-    <text x="10" y="63" fill="#d9c4a2">DECK PLAN</text>
+    <text x="10" y="63" fill="#d9c4a2">YARD PLAN</text>
     <text x="10" y="97" class="deck-time" fill="#ffce87">${active?(t/10).toFixed(1)+' s':'Before'}</text>
     ${gates.map(({id,door,actor,box,start,end})=>{
       const hit=door<=t, sent=actor<=t;
@@ -226,7 +225,7 @@ function startClock(scene){
     const tick=times.find(row=>row[2]===t);
     const text=t<0?'Before crossing the trigger':(t/10).toFixed(1)+' s · '+(tick?tick[1]:'No new cue');
     slider.setAttribute('aria-valuetext',text);
-    $('#deck').innerHTML=deckPlot(scene.trap,t);
+    $('#deck').innerHTML=yardPlot(scene.trap,t);
     $('.scrub output').textContent=text;
     for(const b of $$('[data-time]')){
       b.classList.toggle('sent',Number(b.dataset.time)<=t);
@@ -268,6 +267,7 @@ function choreographyView(c,section,marker){
         <figure id="map-sheet"></figure>
         <section id="scene-notes" aria-live="polite"></section>
       </div>
+      <div id="ambush-study"></div>
     </article>
     <section class="methodology">${c.sections.map(s=>`<details class="study-note" id="${sectionId(s)}" ${section===sectionId(s)?'open':''}><summary>${esc(s[1])}</summary>${tag(s[0])}<p>${esc(s[2])}</p></details>`).join('')}</section>`+
     studyEnd(c,['icnus','concepts','ai']);
@@ -278,10 +278,11 @@ function scriptNotes(plan,i){
   const art=getChapter('concepts').sections.find(s=>s[3].id===plan.art);
   return `<div class="line"><span class="minor">${esc(plan.id)} / ${letter(i).toUpperCase()}</span>${tag('Evidence')}</div>
     <h2>${esc(e.title)}</h2><p>${esc(e.summary)}</p>
-    ${isTrap?`<div class="timesteps" role="group" aria-label="Jump to a scheduled cue">
+    ${isTrap?`<a class="back-chapter" href="#${ambushRoute}">Explore the sightlines and retreat ↓</a>
+    <div class="timesteps" role="group" aria-label="Jump to a scheduled cue">
       <button data-time="-1"><span>Before</span>Approach the strip</button>
       ${beats.map(([time,what,t])=>`<button data-time="${t}"><span>${time}</span>${esc(what)}</button>`).join('')}
-    </div><p class="study-small">Each arrow joins a below-deck position to the next scripted mark. The clock shows when the bandit gets a cue. His arrival time is unknown.</p>`:
+    </div><p class="study-small">Each arrow joins a pit to the bandit’s next scripted position. The clock shows when the script sends each cue. His arrival time is unknown.</p>`:
     `<ol class="sequence">${beats.map(([time,what])=>`<li><strong>${esc(time)}</strong><p>${esc(what)}</p></li>`).join('')}</ol>`}
     <div class="test-box"><strong>Check in play</strong><p>${esc(e.test)}</p></div>
     ${art?`<a class="study-art" href="#guide/concepts/${art[3].id}"><img loading="lazy" width="72" height="54" alt="" src="${thumbPath(art[3].id)}">
@@ -302,9 +303,11 @@ function bindChoreography(){
       <p class="study-small">Choose a letter to explore a scene. Pale contours show higher surfaces. The order of play depends on how you approach each location.</p></div>
       ${scene.trap?trapStudy():''}`;
     $('#scene-notes').innerHTML=scriptNotes(plan,i);
+    $('#ambush-study').replaceChildren();
     for(const pin of $$('[data-scene]'))pin.onclick=()=>choose(Number(pin.dataset.scene),true);
     if(scene.trap){
       startClock(scene);
+      mountAmbush($('#ambush-study'),scene.trap);
       const layer=name=>{
         $('#survey').hidden=name!=='survey';
         $('#detail').hidden=name!=='detail';

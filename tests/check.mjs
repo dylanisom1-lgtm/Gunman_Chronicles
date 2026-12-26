@@ -89,8 +89,45 @@ const studies=new Script(read('studies.js'));
 const scope={};
 studies.runInNewContext(scope);
 const timeline=scope.trapBeats(trap);
+const controls={'#deck':{},'#trap-time':{value:4,setAttribute(){}},'.scrub output':{}};
+scope.$=selector=>controls[selector];
+scope.$$=()=>[];
+scope.startClock({trap});
+assert.match(controls['#deck'].innerHTML,/YARD PLAN/);
+assert.equal(controls['.scrub output'].textContent,'0.4 s · Door 3 + Bandit 1');
 assert.deepEqual(Array.from(timeline,row=>row[2]),[0,3,4,5,6,8,9]);
 assert.equal(timeline[2][1],'Door 3 + Bandit 1');
+assert(read('index.html').includes('ambush.css')&&read('ambush.css').length);
+assert(read('index.html').indexOf('ambush.js')>=0 && read('index.html').indexOf('ambush.js')<read('index.html').indexOf('studies.js'));
+new Script(read('ambush.js')).runInNewContext(scope);
+const bearings=station=>Array.from(scope.sightData(station,0),m=>m.bearing);
+const frame=(station,turn)=>Array.from(scope.sightData(station,turn),m=>m.state);
+assert.deepEqual(bearings(0),[1,-25,13,40]);
+assert.deepEqual(bearings(1),[3,-42,23,92]);
+assert.deepEqual(bearings(2),[13,-54,45,117]);
+assert.deepEqual(frame(0,0),['In view','Blocked','In view','In view']);
+assert.deepEqual(frame(1,0),['In view','In view','In view','Right']);
+assert.deepEqual(frame(1,92),['Left','Left','Left','In view']);
+assert.deepEqual(frame(2,0),['In view','Left','In view','Right']);
+assert.equal(frame(2,-140)[3],'Left');
+const pair=i=>scope.firstPair(scope.sightData(i,0));
+assert.deepEqual([0,1,2].map(i=>[pair(i).aim,pair(i).gap]),[[21,39],[48,89],[65,103]]);
+assert.deepEqual(frame(1,pair(1).aim),['In view','Left','In view','In view']);
+assert.deepEqual(frame(2,pair(2).aim),['Left','Left','In view','Right']);
+for(let i=0;i<3;i++){
+  for(let turn=-140;turn<=140;turn++){
+    const marks=scope.sightData(i,turn);
+    assert(marks.some(m=>m.state!=='In view'));
+    assert(!scope.sightPlot(trap,i,turn,marks).match(/NaN|undefined/));
+  }
+}
+assert.deepEqual(JSON.parse(new Script('JSON.stringify(yardMarks.map(yardPoint))').runInNewContext(scope)),trap.gates.map(g=>g.end));
+assert.deepEqual(Array.from(scope.banditMotion(trap),m=>[m.id,m.cue,m.head.toFixed(2),m.end.toFixed(2)]),[
+  [1,.4,'0.71','1.71'],[4,.5,'0.81','1.81'],[3,.8,'1.11','2.11'],[2,.9,'1.21','2.21']
+]);
+const outpost=updates.find(u=>u.id==='outpost-sightlines');
+assert.equal('guide/'+outpost.chapter+'/'+outpost.section,new Script('ambushRoute').runInNewContext(scope));
+console.log('Three viewpoints, 843 view angles, four climb projections and the Outpost One link checked.');
 for(const [,,,extra] of art){
   assert(extra.alt && extra.detail && (!extra.study || (extra.link && sceneIDs.has(extra.study))));
   for(const suffix of ['original.jpg','concept.webp','thumb.webp']){

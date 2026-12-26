@@ -1,0 +1,96 @@
+/* Outpost One • station and sightline study */
+#sightlines{border-top:1px solid #64543c;margin:20px 0 0;padding:14px 0 0}
+#sightlines:focus{outline:none}
+#sightlines .line .kicker{margin:0}
+#sightlines h2{font-size:clamp(1.84rem,3.3vw,2.7rem)}
+#sightlines h3{font-size:clamp(1.5rem,2.35vw,1.94rem);line-height:1.19}
+.sight-lead{max-width:84ch;font-size:1.09rem;color:#cfcabf;margin:12px 0 22px}
+.sight-lead strong,.sight-sources strong{color:var(--ink);font-weight:600}
+.sight-study,.sight-essay{display:grid;align-items:start;gap:clamp(22px,3.3vw,52px)}
+.sight-study{grid-template-columns:minmax(0,1.25fr) minmax(325px,1fr);margin-bottom:34px}
+.sight-sheet{background:#181b17;border:1px solid #524c3f;overflow:hidden;border-radius:7px}
+.sight-plot{display:block;width:100%;max-height:510px;height:auto;stroke:none;fill:none}
+.sight-plot text{font-family:var(--mono);font-weight:700;letter-spacing:.035em;stroke:none}
+.station-group,.turn-group{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.station-group button,.turn-group button{border:1px solid var(--edge);background:var(--panel);border-radius:5px;min-height:44px;font-size:1rem;font-weight:550}
+.station-group button:hover,.turn-group button:hover{background:var(--hover);border-color:var(--gold)}
+.station-group [aria-pressed=true]{border-color:#d6985c;background:#382a1c;color:#ffcf8e}
+.sight-controls .line{margin-top:18px;font-weight:550}
+#sight-turn{display:block;width:100%;margin:1px 0 6px;height:39px;accent-color:#8fe4d5;cursor:ew-resize}
+#sight-bearing{font:600 1rem var(--mono);color:#8fe4d5}
+.turn-group button{background:transparent;color:#e2dbce;font-size:.94rem;font-weight:500}
+.turn-group{grid-template-columns:1fr 1.5fr 1fr}
+#pair-gap{color:var(--gold);margin:18px 0 6px}
+#station-note{color:#dfd6c4;line-height:1.51;margin:0 0 15px}
+.sight-readout{margin:0 0 12px;border-bottom:1px solid var(--edge)}
+.sight-readout>div{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:11px;color:var(--gold);min-height:40px;border-top:1px solid var(--edge);font:500 .95rem var(--mono)}
+.sight-readout span{color:#dbd5c6}
+.sight-readout b{width:25px;line-height:23px;border:1px solid;border-radius:50%;text-align:center}
+.sight-readout [data-view="In view"]{color:#8fe4d5}
+.sight-readout [data-view="In view"] b{background:#8fe4d5;color:#162420}
+.sight-readout [data-view="Blocked"]{color:#c2beae}
+.sight-essay{grid-template-columns:minmax(0,.85fr) minmax(395px,1.15fr);padding:30px 0;border-top:1px solid var(--edge)}
+.sight-essay p,.sight-decision p,.sight-trials p,.sight-sources p{margin-top:13px;max-width:85ch}
+.motion-chart{align-self:center}
+.motion-row{display:grid;grid-template-columns:2rem 3rem minmax(0,1fr) 3.65rem 3.05rem;align-items:center;gap:9px;min-height:39px;border-top:1px solid var(--line);font:500 .94rem/1 var(--mono);text-align:right}
+.motion-row b,.motion-row span:first-child{text-align:center}
+.motion-row b{color:#ffcd92}
+.motion-labels{min-height:28px;border:0;color:#bfbbaa;font-size:.86rem}
+.motion-axis,.motion-track{position:relative;margin:0 8px}
+.motion-axis span{position:absolute;top:0;transform:translate(-50%,-50%);font-size:.78rem}
+.motion-track{height:38px;background:repeating-linear-gradient(90deg,#94856766 0 1px,transparent 1px 20%);border-right:1px solid #94856766}
+.motion-track i{position:absolute;top:14px;height:10px;background:var(--gold)}
+.motion-track i+i{background:#70c3b1}
+.motion-track i:last-child{width:12px;height:12px;background:var(--ink);border:2px solid var(--ground);top:13px;transform:translateX(-50%) rotate(45deg)}
+.motion-chart figcaption{line-height:1.5;font-size:.915rem;color:var(--muted);border-top:1px solid var(--edge)}
+.motion-chart figcaption div{display:flex;gap:6px 18px;flex-wrap:wrap;margin:10px 0;color:var(--ink);font-size:.85rem}
+.run-video,.sight-sources a{color:var(--gold);font-weight:550}
+.run-video:hover,.sight-sources a:hover{ text-decoration:underline}
+.run-notes ol,.sight-trials ol{margin:12px 0 0;padding:0;list-style:none}
+.run-notes li{display:grid;grid-template-columns:auto 1fr;gap:18px;border-top:1px solid var(--line);padding:10px 0;color:#d4cfc1}
+.run-notes time{font:500 .95rem/1.6 var(--mono);color:#a7d2c1}
+.sight-decision{padding:clamp(18px,2.5vw,34px);border-left:3px solid var(--signal);background:linear-gradient(105deg,#352a1c,#1c1f1b)}
+.sight-decision p{color:#ddd4c4;max-width:90ch}
+.sight-trials{padding:32px 0}
+.sight-trials ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.8vw,40px);counter-reset:run;margin:21px 0}
+.sight-trials li{counter-increment:run;padding-top:12px;border-top:1px solid #65543e;color:#d0cbbc}
+.sight-trials strong{display:block;color:var(--ink);margin-bottom:6px}
+.sight-trials strong::before{content:counter(run,decimal-leading-zero);color:var(--signal);font:600 .95rem var(--mono);margin-right:11px}
+.sight-sources{border-bottom:none}
+@media(max-width:900px){
+  .sight-essay{grid-template-columns:1fr;gap:15px}
+}
+@media(max-width:820px){
+  .sight-study{grid-template-columns:1fr;gap:15px}
+  .sight-plot{max-height:415px}
+  .sight-trials ol{grid-template-columns:1fr;gap:16px}
+  .sight-controls .line{margin-top:12px}
+}
+@media(max-width:600px){
+  .sight-lead{font-size:1rem;line-height:1.48;margin:9px 0 16px}
+  .sight-study{margin-bottom:23px}
+  .sight-essay,.sight-trials{padding:23px 0}
+  .sight-plot{max-height:40vh}
+  .sight-sheet .chart-key{font-size:.73rem;gap:4px 10px;padding:8px 6px}
+  .station-group button,.turn-group button{font-size:.9rem}
+  .motion-row{grid-template-columns:1.5rem 2rem minmax(0,1fr) 2.8rem 2.34rem;gap:5px;font-size:.84rem}
+  .motion-labels{font-size:.74rem}
+  .motion-axis span{font-size:.66rem}
+  .run-notes li{gap:11px}
+}
+@media(max-width:380px){
+  .motion-axis span:nth-child(even){display:none}
+}
+@media print{
+  .sight-study,.sight-essay,.sight-trials ol{display:block}
+  .sight-study,.sight-essay,.motion-chart,.sight-trials,.sight-decision{break-inside:avoid}
+  #sightlines{break-before:page}
+  .sight-plot{max-height:350px}
+  .sight-sheet,.motion-track,.motion-track i{print-color-adjust:exact}
+  .sight-decision,.sight-sheet,.sight-readout b{background:white!important}
+  .sight-controls,.sight-essay,.sight-trials,.sight-decision{padding:10px 0}
+  .sight-controls *,.sight-decision *,.sight-essay *,.sight-trials *,.sight-lead strong{color:#121212!important}
+  .station-group button:not([aria-pressed=true]),#sight-turn,.turn-group{display:none}
+  .station-group{display:block}
+  .station-group button{background:none;border:0;min-height:20px}
+}

@@ -506,8 +506,8 @@
       },
       {
         "title": "Trapdoor ambush",
-        "summary": "A narrow trigger strip sends eight cues in nine tenths of a second.",
-        "test": "On three passes, vary your approach. Note the first sound, first visible bandit and first sign that an enemy reacts to you.",
+        "summary": "Four bandits wait in pits in the dirt beside the porch. A narrow strip across the yard sends eight cues in nine tenths of a second.",
+        "test": "When you fall back into the canyon, who follows you around the rock? Watch for a second bandit who stays in the yard.",
         "at": [128, 294],
         "pin": [156, 294],
         "targets": [

@@ -132,7 +132,8 @@ function timingStudy({timing,note,compare}){
       <span class="cue-track" aria-hidden="true"><i style="left:${start*10}%;width:${(end-start)*10}%"></i></span>
       <span>${time(end)}</span></div>`).join('')}
     <figcaption>${esc(note)}</figcaption>
-    </figure><a class="study-link" href="#guide/choreography/west4a/e">${icon('clock')}Step through the ambush</a><p>${esc(compare)}</p>`;
+    </figure><div class="actions"><a class="study-link" href="#guide/choreography/west4a/e">${icon('clock')}Step through the ambush</a>
+      <a class="study-link" href="#${ambushRoute}">${icon('target')}Try the sightlines</a></div><p>${esc(compare)}</p>`;
 }
 function surveyRoute(route,chapter){
   const groups=['Fighters','Fauna','Sentries'];
@@ -215,7 +216,7 @@ function logView(){
   return header('Updates','Decisions, research and completed work, newest first.',`<button class="cta" data-edit="${active.id}">${icon('edit')}Log an update</button>`)+
   filters(updates.map(x=>x.type))+`<div class="journal">${updates.map((u,i)=>`<article id="u-${i}" class="log-row" data-status="${esc(u.type)}">
     <time datetime="${u.date}">${date(u.date)}</time><div><div class="line"><span class="category">${esc(u.type)}</span><button class="plain-tool" data-share="updates/${esc(u.id)}" aria-label="Copy link to update">${icon('link')}</button></div>
-      <h2>${esc(u.title)}</h2><p>${esc(u.detail)}</p><div class="related"><a href="#milestones/${u.milestone}">${icon('flag')}${esc(getTask(u.milestone).title)}</a>${getChapter(u.chapter)?`<a href="#guide/${u.chapter}">${icon('book')}${esc(getChapter(u.chapter).title)}</a>`:''}</div>
+      <h2>${esc(u.title)}</h2><p>${esc(u.detail)}</p><div class="related"><a href="#milestones/${u.milestone}">${icon('flag')}${esc(getTask(u.milestone).title)}</a>${getChapter(u.chapter)?`<a href="#guide/${u.chapter}${u.section?'/'+esc(u.section):''}">${icon('book')}${esc(getChapter(u.chapter).title)}</a>`:''}</div>
     </div></article>`).join('')}</div>`;
 }
 function render(){
@@ -240,8 +241,10 @@ function render(){
   window.scrollTo(0,0);
   const dest = view==='updates' && key ? document.getElementById('u-'+updates.findIndex(x=>x.id===key)) :
     view==='milestones' && key ? document.getElementById('m-'+key) :
+    location.hash==='#'+ambushRoute ? $('#sightlines') :
     view==='guide' && section ? $$('.passage,.place,.methodology details').find(x=>x.id===section) : null;
   if(dest?.matches('.place'))dest.open=true;
+  if(dest?.id==='sightlines')dest.focus({preventScroll:true});
   if(dest)dest.scrollIntoView({block:'start'});
 }
 function filterList(button){
@@ -262,6 +265,8 @@ function buildSearch(){
       for(const r of extra?.route||[])results.push({title:r.name,text:[r.evidence,r.reading,r.test].join(' '),kind:c.title+' · '+r.id,url:'guide/'+c.id+'/'+r.id});
     });
   });
+  results.push({title:'Outpost One sightlines',kind:'Icnus · Encounter study',
+    text:'Trapdoor ambush, camouflaged pits, bandit timing, flank, retreat, canyon, three playtests',url:ambushRoute});
   for(const p of atlas)for(const [i,e] of p.events.entries()){
     results.push({title:e.title,kind:'Icnus · '+p.name+' · '+p.id,
       text:[e.summary,e.test,e.targetsLabel,...(e.beats||trapBeats(e.trap)).flat()].join(' '),
