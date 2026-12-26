@@ -22,9 +22,9 @@
         "Give the player a landmark they can see but cannot reach directly. Let them notice a conflict before either side spots them. By the time they arrive, the route they chose should have changed who is waiting there."
       ],
       [
-        "Open",
+        "Memory",
         "A memory worth protecting",
-        "Which sight, sound or encounter from the original would make the new version feel familiar immediately? Record that memory before deciding how much space or detail the location needs."
+        "The sci-fi Western setting, factions fighting each other, an alliance with the formerly hostile Mainframe and the slightly blocky art all stood out. Distinctive enemy designs and convincing robot and rebel ambushes were easier to recall than individual weapons."
       ]
     ]
   },
@@ -63,12 +63,298 @@
       [
         "Proposed",
         "What the first prototype might keep",
-        "Preserve the choice of how to use one weapon. Expand the role of industrial sound by letting a running pump mask footsteps. Reconsider how many inputs a mode change needs during a fight. Leave the decision to retire any feature until we have tried it in play."
+        "Prioritize a recognizable opponent, an ambush that can be interrupted and a conflict between two groups. Test a moment when the player has a reason to trust a former enemy. A single adjustable weapon should be enough for these trials."
       ],
       [
         "Open",
         "First playtest on Icnus",
-        "At the crash site, wait out of sight and record the first thing that moves or makes a sound. Repeat from the same position with a single shot. Which creatures or people react, and what could they have sensed? On the approach to the refinery, mark the first industrial sound and the first visible machine. Compare those two moments."
+        "Begin at Outpost One and compare the trap across three approaches. Then watch for a conflict at the Motor Pool and listen for the first machinery on the approach to the refinery. The Icnus field study contains the location notes and test plan."
+      ]
+    ]
+  },
+  {
+    "id": "icnus",
+    "icon": "map",
+    "title": "Icnus field study",
+    "lead": "How a scripted ambush can feel alive, why the Mainframe makes an uneasy ally and what gives these twelve maps their Western character.",
+    "milestone": "assessment",
+    "sections": [
+      [
+        "Memory",
+        "What to protect",
+        "Four things stood out on recall before this study began. The Wild West had a place in space. Opposing groups fought each other. An enemy became a necessary ally. Slightly blocky shapes gave that world a style of its own. Enemy designs and two startling ambushes stayed clearer in memory than individual weapons.",
+        {
+          "id": "memories",
+          "label": "Priorities"
+        }
+      ],
+      [
+        "Evidence",
+        "Four doors in less than a second",
+        "At Outpost One, a single trigger coordinates four trapdoors and four bandits. The door cues fall in an uneven rhythm. The bandits get their cues in two close pairs, at 0.4 and 0.5 seconds, then at 0.8 and 0.9. The slight delay between partners could make a rehearsed move feel like four people reacting to the same signal.",
+        {
+          "id": "ambushes",
+          "label": "Ambushes",
+          "timing": [
+            [1, 0, 4],
+            [4, 3, 5],
+            [3, 4, 8],
+            [2, 6, 9]
+          ],
+          "note": "These are scheduled delays in the trap trigger, measured in seconds. The map also contains automatic setup cues. A playtest must establish the first visible movement and when each bandit can react.",
+          "compare": "On Ferrin Moon, the map labeled Output Section A (rust2b) connects a door and two Rustbit spawners to one trigger. Both scenes are candidates for the remembered ambushes. The robot encounter concentrates the reveal in one opening. The outpost distributes it across four."
+        }
+      ],
+      [
+        "Evidence",
+        "From the crash site to the fortress",
+        "The first three maps place 29 raptors and scorpions alongside nine human fighters. The last six contain all 16 sentries. The Motor Pool marks the shift from wildlife to fortified positions. It brings all three groups together on one map.",
+        {
+          "id": "route",
+          "label": "12 locations",
+          "route": [
+            {
+              "id": "west1",
+              "name": "Crash Site",
+              "counts": [4, 12, 0],
+              "evidence": "A pair of bandits feeds a two-count trigger tied to the Mainframe’s assessment of the kills. Her opening recording describes the loss of her aerial drone. Wind, insects and burning sounds share the map.",
+              "reading": "The crash gives the alliance a cost. A machine that has just lost its own mobility can still count targets and help the person carrying it.",
+              "test": "Approach quietly, then try one shot from cover. Does the Mainframe’s report follow what you actually saw? Do the animals react to you or to someone else first?"
+            },
+            {
+              "id": "west2",
+              "name": "Cliffside",
+              "counts": [3, 14, 0],
+              "evidence": "A trigger starts a bandit’s movement and a spark cue. The same sequence schedules the bridge, ladder and explosion at two seconds. A separate recording warns of an approaching aircraft.",
+              "reading": "A route can be a target. Noticing someone at the crossing before it gives way could make a timed event feel like a decision to cut you off.",
+              "test": "Look toward the crossing on one approach and away on another. Can you still tell who caused the damage? Can you interrupt it?"
+            },
+            {
+              "id": "west3a",
+              "name": "Bombing Run",
+              "counts": [2, 3, 0],
+              "evidence": "One trigger links a radio message to a manta spawn. Two other cues give the Mainframe a small story of her own. She points out an energy source, then insists she deserves the credit.",
+              "reading": "The boast is the useful detail. She wants recognition, and that gives a routine discovery a social consequence.",
+              "test": "Find the energy source, then repeat while ignoring it. Does her second remark follow the discovery, the route or a fixed delay?"
+            },
+            {
+              "id": "west3b",
+              "name": "Sandstone Caves",
+              "counts": [6, 4, 0],
+              "evidence": "A bandit call precedes a falling crate by a second. Its landing links an impact sound and a shake to the crate door and a raptor spawn. The map also places two raptors directly.",
+              "reading": "Sound gives the surprise an author. A threat that arrives in a crate suggests somebody handled and transported it.",
+              "test": "Pause after the shout. Can you follow the crate by ear? Watch whether the released animal chooses a nearby bandit, the player or neither."
+            },
+            {
+              "id": "west4a",
+              "name": "Outpost One",
+              "counts": [8, 6, 0],
+              "evidence": "Four bandits belong to one trap squad. A separate demolition specialist has a mine-laying sequence. A breakable object and a button can both trigger a piano sound. Barn boards, plaster and seven ladders appear in the same outpost.",
+              "reading": "Ordinary possessions and hidden fighting positions occupy the same place. A building can tell you something about its occupants before they show themselves.",
+              "test": "Stop short, approach at walking speed, then rush through. Record the first sound, the first opponent you spot and the first action that differs on replay."
+            },
+            {
+              "id": "west4b",
+              "name": "Outpost Two",
+              "counts": [2, 0, 0],
+              "evidence": "The Mainframe reports that the available weapons cannot penetrate the vehicle’s armor. The map connects a breakable object to falling rock, an impact and a gun-disabling sequence.",
+              "reading": "Two placed bandits can share a substantial encounter with a single machine. A useful ally can identify the constraint and leave the solution to the player.",
+              "test": "Can you infer a way through from the rock, sightlines and vehicle position? Note what you understood before the warning ended."
+            },
+            {
+              "id": "west5b",
+              "name": "Motor Pool",
+              "counts": [9, 6, 3],
+              "evidence": "Bandits, demolition specialists, raptors of two sizes and sentries are all placed here. A bandit has a switch-pulling sequence. The Mainframe’s fuel warning is linked to a vehicle running out of gas. A second warning concerns heavy defenses.",
+              "reading": "This is the best early check for overlapping interests on Icnus. The counts alone cannot establish whether the groups ever meet.",
+              "test": "Wait before intervening. Record the first source and target of damage. Repeat by drawing attention away from the vehicle. Which actors change their priorities?"
+            },
+            {
+              "id": "west6a",
+              "name": "Drawbridge",
+              "counts": [14, 0, 3],
+              "evidence": "This map has no embedded title. Its drawbridge gives it a working name. The Mainframe suggests looking for concealed controls. A switch targets both the bridge sequence and her confirmation. Ten bandits and four demolition specialists are placed here.",
+              "reading": "Her two lines frame a small act of cooperation. She has a theory, the player acts, and she acknowledges the result.",
+              "test": "Try reaching the control before hearing the hint. Does the conversation still make sense? Is the bridge’s new state visible or audible from the switch?"
+            },
+            {
+              "id": "west6b",
+              "name": "Rock Crusher",
+              "counts": [2, 2, 2],
+              "evidence": "The crusher handle initially calls a no-power sound. The generator sequence changes what the handle activates. The powered sequence coordinates a press, loose rocks, machinery noise and a later response from the Mainframe.",
+              "reading": "A failed attempt can teach the player what the colony needs. Power changes both what the machine does and what the player hears.",
+              "test": "Operate the handle before and after restoring power. Could you diagnose the problem with the dialogue muted? When does the voice become useful?"
+            },
+            {
+              "id": "west6c",
+              "name": "Outpost Three",
+              "counts": [5, 0, 4],
+              "evidence": "A tank-shell trigger starts a burst of debris. Two tenths of a second later, it targets parts of a small building and two sentries together. The other two sentries have separate placements.",
+              "reading": "Destroying cover may uncover a worse problem. That is a different kind of surprise from walking into the bandits’ trap.",
+              "test": "Compare a direct hit with leaving the building intact. Does the shell reveal the sentries, activate them or do both? Which cue gives it away?"
+            },
+            {
+              "id": "west6d",
+              "name": "Refinery",
+              "counts": [6, 3, 2],
+              "evidence": "The crane handle initially points to a failed lift. A tank destruction sequence redirects it to a working lift. The sound list includes crane jaws, conveyors, engines, cicadas and a bird. Wood and ladders still appear among the machinery.",
+              "reading": "The frontier survives industrialization here. Machinery changes how the player moves, while familiar materials and wildlife connect the works to the earlier settlements.",
+              "test": "Mark the first machine heard and the first one seen. Try the handle in both states and identify the smallest sound or movement that explains the change."
+            },
+            {
+              "id": "west6e",
+              "name": "Fortress",
+              "counts": [5, 0, 2],
+              "evidence": "An anti-aircraft control schedules three camera cues, an aircraft strike and a crash. The Mainframe detects activity underground, identifies an opening in the defenses and later describes her own plans for the facility.",
+              "reading": "The same instruction can feel helpful and unsettling. Getting inside serves both partners, but the Mainframe has her own purpose once there.",
+              "test": "Note when the destination becomes clear, when you regain control and when you first question her intentions. Could you locate the entrance if you missed her directions?"
+            }
+          ]
+        }
+      ],
+      [
+        "Evidence",
+        "The enemy who needs you",
+        "The truce starts on Ferrin Moon. In Surface Sector 7B (rust7b), the Mainframe offers a way out for both sides and promises to call off her drones. The sequence schedules friendly machines, and a later map (rust7d) contains a portable AI core. At the Icnus crash site she has lost the aerial drone that was part of the plan. She needs transport. You need her knowledge.",
+        {
+          "id": "mainframe",
+          "label": "The Mainframe",
+          "points": [
+            [
+              "She has an ego",
+              "During the bombing run she detects an energy source and claims the credit. Keep a moment of friction like this. It makes her memorable even when the information is mundane."
+            ],
+            [
+              "She knows something you can use",
+              "At Outpost Two she rules out a frontal attack. At the drawbridge she suggests where to look, then confirms success. A good hint leaves the player with an inference or an action."
+            ],
+            [
+              "Her help has a price",
+              "At the fortress she recognizes technology from her past and reveals what she hopes to do inside. Let her give reliable tactical advice while leaving the player uneasy about helping her reach her goal."
+            ]
+          ]
+        }
+      ],
+      [
+        "Evidence",
+        "Who would they fight without you?",
+        "The strongest lead comes from the map immediately after the truce (rust7c). One trigger groups two tube creature spawners with a friendly Rustbit. Another directs two named robots and schedules friendly Rustbits and Xenomes. The map sets up a collision. Only a playtest can tell us which combatants actually choose one another.",
+        {
+          "id": "factions",
+          "label": "Factions",
+          "points": [
+            [
+              "A comparison on Icnus",
+              "The Motor Pool has six bandits, three demolition specialists, six raptors of two sizes and three sentries. Their presence in one file cannot tell us if they share a sightline, pick independent targets or even remain active at the same time."
+            ],
+            [
+              "A test for a living conflict",
+              "Observe the same encounter quietly, then distract one group and withdraw. Record who attacks whom first, what happens to the original target and whether fighting continues after the player leaves. A change in allegiance should also change who can threaten whom."
+            ]
+          ]
+        }
+      ],
+      [
+        "Evidence",
+        "Where the Western comes from",
+        "All twelve maps refer to the same sky. All 17 outdoor light definitions share a warm color and a pitch of −45°. The material choices shift under that light. Cliff textures cover the most map faces on the approach. Plaster and barn boards appear at the outposts. Even the refinery combines wood and industrial fittings.",
+        {
+          "id": "art",
+          "label": "Art & silhouettes",
+          "palette": [
+            ["Cliff", "z_clif1", "#9e714b"],
+            ["Sand", "desert1", "#876949"],
+            ["Plaster", "plaster2", "#887566"],
+            ["Boards", "barnwood", "#55433c"],
+            ["Tank", "tank4", "#605854"],
+            ["Fortress", "rebdark", "#515652"]
+          ],
+          "caption": "Mean RGB values of six unlit surface textures. The samples describe the materials before lighting. They are starting points for comparison, and the final palette remains open.",
+          "points": [
+            [
+              "Large shapes, precise movement",
+              "The raptor model contains 568 triangles and separate takeoff, airborne and landing sequences. The sentry has 472 triangles and distinct deploy, spin and retract sequences. The bandit model combines a shared body with alternative heads, weapons and armor. The numbers describe these models only."
+            ],
+            [
+              "Proposed art test",
+              "Keep broad planes, angular shoulders and distinct equipment profiles. Put finer detail into joints, fabric wear and light catching an edge. Compare a still silhouette and a short movement at encounter distance. Can you identify the threat and predict its next action before it fires?"
+            ]
+          ]
+        }
+      ],
+      [
+        "Evidence",
+        "What you hear around the next bend",
+        "The early maps reference wind, insects, a stream and caves. Outpost One adds a ticking clock and a piano sound connected to both a button and a breakable object. By the refinery, birds and cicadas share the list with an idling crane and moving belts. The sound references establish possibilities. Their balance and reach need a listening pass.",
+        {
+          "id": "sound",
+          "label": "Sound",
+          "points": [
+            [
+              "A design opportunity",
+              "Give each settlement one machine with a recognizable rhythm. Let wind or an animal call occupy the silence when it stops. If someone tampers with it during a fight, the player should have a chance to infer where and why."
+            ]
+          ]
+        }
+      ],
+      [
+        "Proposed",
+        "What should survive modernization?",
+        "The strongest opportunity is a trap with a deliberate opening and an uncertain outcome. Keep the timing that gives an ambush character, then let each participant respond to what they can see, hear and still accomplish.",
+        {
+          "id": "recommendations",
+          "label": "Recommendations",
+          "points": [
+            [
+              "Preserve",
+              "Keep the frontier’s timber and machinery in the same frame, distinctive enemy silhouettes, a companion with private motives and at least one ambush whose timing rewards a second look."
+            ],
+            [
+              "Expand",
+              "Give opponents a reason to fight one another. Let an ally’s change of allegiance alter who controls a route or which threats the player can safely pass. Make those consequences visible before adding more dialogue."
+            ],
+            [
+              "Reconsider",
+              "Test the point at which a scripted action gives way to independent decisions. If the player spots the trap early, an exposed opponent should be able to hesitate, retreat or warn the others. Keep one configurable weapon for the test. Revisit the full arsenal afterward."
+            ],
+            [
+              "Retire only if testing supports it",
+              "Drop a hint that repeats an action the player already completed, or a forced camera cut that leaves the player disoriented. No original feature has been approved for removal."
+            ]
+          ]
+        }
+      ],
+      [
+        "Open",
+        "First playtest and decision",
+        "Start with Outpost One. Save before the suspected trap and try a normal approach, a long pause and an early disturbance. On each pass record the first warning, the first visible opponent, the moment the danger makes sense and one thing that changes. A fixed opening can still be convincing.",
+        {
+          "id": "playtest",
+          "label": "Playtest",
+          "points": [
+            [
+              "Follow the alliance",
+              "Compare the robot door on Ferrin Moon with the encounters right after the truce. Watch whether an ally draws fire or protects the player. At the drawbridge, record when the Mainframe’s information first changes your choice."
+            ],
+            [
+              "Listen and look",
+              "Compare the Motor Pool and Refinery. Mark the first audible landmark, first visible machine and first enemy you can identify by shape alone. Note where you looked if those cues disagreed."
+            ],
+            [
+              "Record the result",
+              "Log the map, approach, first cue, actor, target, player response and outcome. Separate observations repeated across runs from one-off surprises. Agree on a visual cue, a faction interaction and an act of cooperation to carry into the prototype."
+            ]
+          ]
+        }
+      ],
+      [
+        "Evidence",
+        "Sources and limits",
+        "This pass covers the twelve linked Icnus maps in the installed game. It compares entity connections, surface names, model and animation data, unlit texture averages, sound references and the Mainframe recordings. The Ferrin Moon comparisons use rust2b, rust7b, rust7c and rust7d. No live playthrough is included. Interpretations and recommended changes are provisional.",
+        {
+          "id": "sources",
+          "label": "Sources"
+        }
       ]
     ]
   },
@@ -83,6 +369,16 @@
         "Confirmed",
         "The colonial Western",
         "Keep the Western visible at a distance. From a ridge, the player should recognize a town, the working land around it and the wilderness that closes in at the edge. Its dependence on off-world technology gives the place its character."
+      ],
+      [
+        "Memory",
+        "A little blockiness",
+        "The angular look of the original was part of its appeal. The distinctive shapes of the enemies stayed in memory long after the details of the weapons faded."
+      ],
+      [
+        "Proposed",
+        "What to sharpen",
+        "Keep broad planes and the facets that catch the light. Judge finer detail at playing distance, especially on enemy heads, shoulders, armor and moving parts."
       ],
       [
         "Proposed",
@@ -148,6 +444,11 @@
         "Improved enemy intelligence is a core goal. Judge improvements by what players can see, hear and exploit during an encounter."
       ],
       [
+        "Memory",
+        "The changing sides of a fight",
+        "Factions fought one another and a once-hostile intelligence became an ally. The robot and rebel ambushes felt as though someone had planned them for the player. Preserve that impression of intent when deciding which actions to script."
+      ],
+      [
         "Proposed",
         "A sound behind the pump house",
         "A human calls out and watches the nearest exit. A predator moves downwind and waits. A maintenance drone turns its lamp toward the sound, then finishes inspecting the valve if nothing moves. Start with the same noise and three different priorities."
@@ -180,6 +481,11 @@
         "Proposed",
         "The dry crossing",
         "A ridge overlooks a station. Below, a stranded convoy blocks the short road. A pump has fallen silent, and a patrol keeps looking toward the gulch. The player needs to reach the relay and reopen the crossing."
+      ],
+      [
+        "Proposed",
+        "An ally with a stake in the crossing",
+        "A station intelligence that blocked the route earlier needs power to save its records. It can warn the player about the patrol and open a maintenance shutter. If the pump stays offline, it loses the one thing it came to protect. Test whether the player can explain why it helped."
       ],
       [
         "Proposed",

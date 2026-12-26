@@ -95,6 +95,7 @@ function phaseView(id){
 }
 function overview(){
   const m=active;
+  const study=chapters.find(c=>c.milestone===m.id && c.sections.some(s=>s[3]?.route));
   return `<section class="hero" aria-label="Project overview">
     <div class="hero-content"><div class="hero-label">Game design document</div>
       <h1><img src="./assets/title.svg" alt="Gunman Chronicles" width="462" height="131"></h1>
@@ -107,6 +108,7 @@ function overview(){
           <div class="line"><span class="minor">Milestone ${tasks.indexOf(m)+1} of ${tasks.length}</span>${tag(m.status)}</div>
           <h3><a href="#milestones/${m.id}">${esc(m.title)}</a></h3>
           <p>${esc(m.goal)}</p>${meter(m)}${listTasks(m)}
+          ${study?`<a class="study-link" href="#guide/${study.id}">${icon(study.icon)}Read the ${esc(study.title)}</a>`:''}
           <div class="focus-end"><a class="cta" href="#milestones/${m.id}">View milestone</a><button class="text-btn" data-edit="${m.id}">${icon('edit')}Update progress</button></div>
         </div>
       </section>
@@ -115,9 +117,58 @@ function overview(){
     <section class="directory">${subhead('Design guide','Open guide','guide','book')}
     <div class="tiles">${chapters.map(c=>`<a class="tile" href="#guide/${c.id}">${icon(c.icon)}<div><h3>${esc(c.title)}</h3><p>${esc(c.lead)}</p></div></a>`).join('')}</div></section>`;
 }
+const sectionId=s=>s[3]?.id||s[1].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-+$/,'');
+const sectionShare=(chapter,id,title)=>`<button class="plain-tool" data-share="guide/${esc(chapter)}/${esc(id)}" title="Copy section link" aria-label="Copy link to ${esc(title)}">${icon('link')}</button>`;
+function timingStudy({timing,note,compare}){
+  const time=t=>(t/10).toFixed(1)+' s';
+  return `<figure class="timing evidence-box" aria-label="Scheduled delays after the trigger">
+    <div class="cue-row cue-head"><span>Door</span><span>Start</span><span></span><span>Bandit</span></div>
+    ${timing.map(([door,start,end])=>`<div class="cue-row">
+      <strong>${door}</strong><span>${time(start)}</span>
+      <span class="cue-track" aria-hidden="true"><i style="left:${start*10}%;width:${(end-start)*10}%"></i></span>
+      <span>${time(end)}</span></div>`).join('')}
+    <figcaption>${esc(note)}</figcaption>
+    </figure><p>${esc(compare)}</p>`;
+}
+function surveyRoute(route,chapter){
+  const groups=['Fighters','Fauna','Sentries'];
+  const totals=groups.map((_,i)=>route.reduce((n,r)=>n+r.counts[i],0));
+  const peak=Math.max(...route.map(r=>r.counts.reduce((a,b)=>a+b,0)));
+  return `<div class="survey">
+    <div class="survey-key">${groups.map((name,i)=>`<span class="group-${i}"><b>${totals[i]}</b> ${name}</span>`).join('')}</div>
+    <p class="method">Fighters include bandits and demolition specialists. Fauna covers raptors and scorpions of all sizes. Counts include direct placements only. Spawns, aircraft and other actors are excluded.</p>
+    <div class="survey-control"><span>Open a location for notes</span><button type="button" data-expand class="action">Expand all</button></div>
+    <div class="survey-list">
+      ${route.map((r,i)=>`<details id="${esc(r.id)}" class="place">
+        <summary>
+          <span class="num">${String(i+1).padStart(2,'0')}</span><strong>${esc(r.name)}</strong>
+          <span class="place-bar" aria-hidden="true">${r.counts.map((n,j)=>`<i class="group-${j}" style="width:${100*n/peak}%"></i>`).join('')}</span>
+          <span class="place-counts">${r.counts.map((n,j)=>`<span class="group-${j}">${n}<span class="sr"> ${groups[j]}</span></span>`).join('')}</span>
+          ${icon('more')}
+        </summary>
+        <div class="place-note">
+          <div class="line"><span class="minor">Map · ${esc(r.id)}</span>${sectionShare(chapter,r.id,r.name)}</div>
+          <h4>In the files</h4><p>${esc(r.evidence)}</p>
+          <h4>Design reading</h4><p>${esc(r.reading)}</p>
+          <h4>Check in play</h4><p>${esc(r.test)}</p>
+        </div>
+      </details>`).join('')}
+    </div>
+  </div>`;
+}
+function fieldNotes(extra,chapter){
+  if(!extra)return '';
+  if(extra.route)return surveyRoute(extra.route,chapter);
+  if(extra.timing)return timingStudy(extra);
+  const samples=extra.palette?`<figure class="samples evidence-box"><div>
+    ${extra.palette.map(([label,name,rgb])=>`<div title="${esc(name)}"><i style="background:${esc(rgb)}"></i>${esc(label)}<code>${esc(rgb)}</code></div>`).join('')}
+    </div><figcaption>${esc(extra.caption)}</figcaption></figure>`:'';
+  const notes=extra.points?`<dl class="field-notes">${extra.points.map(([label,text])=>`<div><dt>${esc(label)}</dt><dd>${esc(text)}</dd></div>`).join('')}</dl>`:'';
+  return samples+notes;
+}
 function guide(id,section){
   const c=getChapter(id)||chapters[0], m=getTask(c.milestone);
-  const sectionId=s=>s[1].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-+$/,'');
+  const links=c.sections.filter(s=>s[3]?.label);
   return `<div class="pagehead guide-head"><div><span class="kicker">Gunman Chronicles</span><h1>Design guide</h1></div>${tools()}</div>
   <div class="reader">
     <aside><div class="minor">Chapters</div>${chapters.map(ch=>`<a href="#guide/${ch.id}" ${ch===c?'aria-current="page"':''}>${icon(ch.icon)}${esc(ch.title)}</a>`).join('')}
@@ -125,7 +176,10 @@ function guide(id,section){
     </aside>
     <article>
       <div class="chapter"><span class="chapter-mark">${icon(c.icon)}</span><h2>${esc(c.title)}</h2><p>${esc(c.lead)}</p></div>
-      ${c.sections.map(s=>`<section id="${sectionId(s)}" class="passage"><div class="line">${tag(s[0])}<button class="plain-tool" data-share="guide/${c.id}/${sectionId(s)}" title="Copy section link" aria-label="Copy link to ${esc(s[1])}">${icon('link')}</button></div><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></section>`).join('')}
+      ${links.length?`<div role="navigation" class="jump-list" aria-label="In this chapter">${links.map(s=>
+        `<a href="#guide/${c.id}/${sectionId(s)}" ${sectionId(s)===section?'aria-current="location"':''}>${esc(s[3].label)}</a>`).join('')}</div>`:''}
+      ${c.sections.map(s=>`<section id="${sectionId(s)}" class="passage"><div class="line">${tag(s[0])}${sectionShare(c.id,sectionId(s),s[1])}</div><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p>${fieldNotes(s[3],c.id)}
+        ${links.length?`<a class="back-chapter" href="#guide/${c.id}">↑ Chapter index</a>`:''}</section>`).join('')}
       <div class="related">${phases.filter(p=>p.chapters.includes(c.id)).map(p=>`<a href="#phases/${p.id}">${icon('map')}Phase ${phaseNo(p)} · ${esc(p.label)}</a>`).join('')}</div>
       <div class="article-foot"><a class="action" href="#milestones/${m.id}">${icon('flag')}${esc(m.title)}</a>${discussion(c.title,'guide/'+c.id)}</div>
     </article>
@@ -176,7 +230,8 @@ function render(){
   window.scrollTo(0,0);
   const dest = view==='updates' && key ? document.getElementById('u-'+updates.findIndex(x=>x.id===key)) :
     view==='milestones' && key ? document.getElementById('m-'+key) :
-    view==='guide' && section ? $$('.passage').find(x=>x.id===section) : null;
+    view==='guide' && section ? $$('.passage,.place').find(x=>x.id===section) : null;
+  if(dest?.matches('.place'))dest.open=true;
   if(dest)dest.scrollIntoView({block:'start'});
 }
 function filterList(button){
@@ -190,7 +245,12 @@ function buildSearch(){
     text:[p.question,p.label,...p.focus.flat(),p.deliverable,p.exit,...groupTasks(p).map(t=>t.title)].join(' '),url:'phases/'+p.id}));
   chapters.forEach(c=>{
     results.push({title:c.title,text:c.lead,kind:'Chapter',url:'guide/'+c.id});
-    c.sections.forEach(([state,title,text])=>results.push({title,text,kind:c.title+' · '+state,url:'guide/'+c.id+'/'+title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-+$/,'')}));
+    c.sections.forEach(s=>{
+      const [state,title,body,extra]=s;
+      const text=[body,extra?.note,extra?.compare,extra?.caption,...(extra?.points||[]).flat(),...(extra?.palette||[]).flat()].filter(Boolean).join(' ');
+      results.push({title,text,kind:c.title+' · '+state,url:'guide/'+c.id+'/'+sectionId(s)});
+      for(const r of extra?.route||[])results.push({title:r.name,text:[r.evidence,r.reading,r.test].join(' '),kind:c.title+' · '+r.id,url:'guide/'+c.id+'/'+r.id});
+    });
   });
   tasks.forEach(m=>results.push({title:m.title,text:[m.goal,m.test,...m.tasks.map(x=>x[0])].join(' '),kind:'Milestone · '+m.status,url:'milestones/'+m.id}));
   updates.forEach(u=>results.push({title:u.title,text:u.detail,kind:'Update · '+u.type,url:'updates/'+u.id}));
@@ -297,6 +357,18 @@ function openEditor(id){
   editor.scrollTop=0;
 }
 function bind(){
+  const locations=()=>$$('.survey-list .place');
+  const expandLabel=()=>{
+    const button=$('[data-expand]');
+    if(button)button.textContent=locations().every(node=>node.open)?'Collapse all':'Expand all';
+  };
+  document.addEventListener('toggle',e=>{if(e.target.matches('.place'))expandLabel();},true);
+  let folded=[];
+  window.addEventListener('beforeprint',()=>{
+    folded=locations().filter(node=>!node.open);
+    folded.forEach(node=>node.open=true);
+  });
+  window.addEventListener('afterprint',()=>folded.forEach(node=>node.open=false));
   $('#search').onclick=openSearch;
   $('#query').oninput=search;
   $('#query').onkeydown=e=>{
@@ -315,6 +387,11 @@ function bind(){
     const b=e.target.closest('button,a');if(!b)return;
     if(b.hasAttribute('data-close'))b.closest('dialog').close();
     if(b.hasAttribute('data-filter'))filterList(b);
+    if(b.hasAttribute('data-expand')){
+      const places=locations(), expand=places.some(node=>!node.open);
+      places.forEach(node=>node.open=expand);
+      expandLabel();
+    }
     if(b.hasAttribute('data-edit'))openEditor(b.dataset.edit);
     if(b.hasAttribute('data-share'))copyLink(b.dataset.share);
     if(b.hasAttribute('data-print'))window.print();

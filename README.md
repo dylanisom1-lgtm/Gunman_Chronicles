@@ -15,6 +15,8 @@ The first phase with unfinished milestones is current. Early work in a later pha
 
 ## How to read it
 
+- [Icnus field study](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/icnus) includes the [ambush timing](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/icnus/ambushes), [twelve locations](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/icnus/route) and [playtest plan](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/icnus/playtest). Open a location for its evidence, interpretation and a question to test. Each location has a shareable link.
+- **Memory** describes a remembered experience. A location suggested by the project remains a candidate until identified.
 - **Evidence** records a finding and its source. **Confirmed** records a decision. **Proposed** describes an idea to test. **Open** identifies a question to resolve.
 - Each milestone has a checklist and a completion test. Published counts describe checklist items, with no estimate of overall game completion.
 - Search with the magnifying glass, `/` or `Ctrl/Cmd + K`. Section links open the same topic on desktop and mobile.
@@ -30,6 +32,7 @@ The first phase with unfinished milestones is current. Early work in a later pha
 ## Maintain the guide
 
 - Edit [docs/chapters.json](docs/chapters.json) for design decisions. Each section uses the order status, heading and prose. Keep section headings stable when possible because their names form section links.
+- A study section can add a fourth object with a stable ID, a short label and optional notes, timing, colors or locations. Door timings use tenths of a second. Location counts use the order human fighters, raptors and scorpions combined, then sentries. Include only actors placed directly in the map.
 - Edit [docs/progress.json](docs/progress.json) to set the phase, change the roadmap or add dated evidence. Keep IDs stable, put newer entries first and link decisions to their chapter. State which test passed when closing a milestone.
 - Maintain the scope, deliverables, chapter links and milestone IDs in [docs/phases.json](docs/phases.json). Assign each milestone to one phase in roadmap order.
 - GitHub Pages serves the site from `main`. The root entry opens `/docs/` and preserves deep links. Publishing directly from `/docs` also works.

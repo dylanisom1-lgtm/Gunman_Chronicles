@@ -31,6 +31,7 @@
       "tasks": [
         ["Trace the campaign through the map connections", true],
         ["Compare enemy placements and weapon options", true],
+        ["Assess all twelve Icnus maps against the four remembered qualities", true],
         ["Review environmental storytelling and sound in play", false],
         ["Agree on recommendations for the first prototype", false]
       ]
@@ -179,6 +180,24 @@
     }
   ],
   "updates": [
+    {
+      "id": "icnus-study",
+      "date": "2026-12-25",
+      "type": "Research",
+      "title": "Inside the Icnus ambush",
+      "detail": "Four trapdoors and four bandits share a sequence at Outpost One. Explore all twelve maps, compare the Mainframe’s role across the campaign and review the first playtest plan. Live behavior remains unverified.",
+      "milestone": "assessment",
+      "chapter": "icnus"
+    },
+    {
+      "id": "remembered-qualities",
+      "date": "2026-12-25",
+      "type": "Research",
+      "title": "Four memories guide the assessment",
+      "detail": "A sci-fi Western frontier, factions fighting one another, a former enemy as an ally and slightly blocky art stood out. Enemy silhouettes and the timing of ambushes deserve particular attention.",
+      "milestone": "assessment",
+      "chapter": "scope"
+    },
     {
       "id": "campaign-audit",
       "date": "2026-12-25",

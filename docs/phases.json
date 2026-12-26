@@ -11,7 +11,7 @@
       ],
       [
         "Study encounters",
-        "Compare enemy groups, weapon configurations and the choices they offer. Check apparent behavior in play before calling it a rule."
+        "Trace the robot and rebel ambushes. Watch who fights whom, who helps and what changes if the player intervenes. Compare weapon options in those encounters."
       ],
       [
         "Read the landscape",
@@ -25,6 +25,7 @@
       "assessment"
     ],
     "chapters": [
+      "icnus",
       "original",
       "scope",
       "frontier",
@@ -48,7 +49,7 @@
       ],
       [
         "Agree on visual rules",
-        "Compare original concept studies for the settlement, wilderness and equipment. Record decisions about materials, sunlight, color, scale and sound."
+        "Test the angular style in studies of a settlement, wilderness, equipment and enemy silhouettes. Record decisions about materials, sunlight, color, scale, motion and sound."
       ]
     ],
     "deliverable": "An illustrated art direction guide with approved original concepts and practical examples for a new location.",
@@ -59,6 +60,7 @@
     ],
     "chapters": [
       "frontier",
+      "icnus",
       "crossing"
     ]
   },
@@ -118,6 +120,7 @@
       "slice"
     ],
     "chapters": [
+      "icnus",
       "play",
       "ai",
       "crossing",
