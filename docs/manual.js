@@ -201,18 +201,30 @@ function sourceModelsView(c,section,marker){
   </article>`;
 }
 function sourceLevelsView(c,section,marker){
-  const selected=section==='view' && /^[\w-]+(?:~(?:walk|return|person|revisit)~\d+)?(?:~\d+)?$/.test(marker||'')
+  const selected=section==='view' && /^[\w-]+(?:~(?:walk|return|person|revisit|combat|combat-return)~\d+)?(?:~\d+)?$/.test(marker||'')
     ? '#'+marker.replaceAll('~','/') : '';
   return `<article class="source-models source-levels">
     ${studyHeader(c,'')}
     <div class="model-tools">
-      <p>Use <strong>Browse levels</strong> to explore all 72 maps. Choose <strong>Walkthrough</strong> to follow a route.</p>
+      <p>Choose <strong>Play</strong> for this map. Press <strong>I</strong> for invincibility or <strong>Tab</strong> for your loadout.</p>
       <div class="actions">
+        <a class="cta start-game" href="#guide/source-levels/view/city1a~combat~1">Start campaign</a>
         ${document.fullscreenEnabled?'<button class="text-btn" data-level-fullscreen>'+icon('monitor')+'Full screen</button>':''}
-        <a class="text-btn" data-level-tab href="./source-levels/${selected}" target="_blank" rel="noopener">Open in new tab ↗</a>
+        <a class="text-btn" data-level-tab href="./source-levels/?v=2${selected}" target="_blank" rel="noopener">Open in new tab ↗</a>
       </div>
     </div>
-    <iframe id="level-atlas" title="Source Levels · Gunman Chronicles Level Atlas" src="./source-levels/${selected}" allowfullscreen></iframe>
+    <iframe id="level-atlas" title="Source Levels · Gunman Chronicles Level Atlas" src="./source-levels/?v=2${selected}" allow="autoplay" allowfullscreen></iframe>
+    <nav class="game-links" aria-label="Play a scene">
+      <strong>Jump into combat</strong>
+      <a href="#guide/source-levels/view/west4a~combat~16">Outpost ambush</a>
+      <a href="#guide/source-levels/view/city3a~combat~20">Training tank</a>
+      <a href="#guide/source-levels/view/rust6d~combat~3">Tube Queen</a>
+      <a href="#guide/source-levels/view/end1~combat~12">Final battle</a>
+    </nav>
+    <div class="play-notes">
+      <p>Click inside the game to aim and enable sound. Press <strong>G</strong> to ride the opening tram or follow the route, <strong>E</strong> to use a switch, board a tank or continue at an exit, and <strong>M</strong> to mute. Press <strong>P</strong> for the atlas.</p>
+      <p>This browser simulation uses original audio and animations. Combat, vehicle physics and scripted timing can differ from the original game. Each new checkpoint replaces the previous one in this browser.</p>
+    </div>
     <div class="model-notes">${c.sections.map(s=>`<section id="${sectionId(s)}" class="passage">
       <div class="line">${tag(s[0])}${sectionShare(c.id,sectionId(s),s[1])}</div>
       <h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></section>`).join('')}</div>

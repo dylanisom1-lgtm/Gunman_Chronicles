@@ -100,7 +100,7 @@
     "id": "source-levels",
     "icon": "map",
     "title": "Source Levels",
-    "lead": "Explore all 72 maps in 3D, inspect the triggers behind each encounter and follow a suggested route through the campaign.",
+    "lead": "Explore all 72 maps in 3D or play through the campaign with customizable weapons, vehicles, boss fights and original audio.",
     "milestone": "assessment",
     "sections": [
       [
@@ -116,7 +116,7 @@
       [
         "Evidence",
         "Following the player",
-        "Choose Walkthrough to step through the numbered stops. The route is an estimate based on map geometry and event signals. Dashed stretches show uncertain connections. Press P for a silent first-person preview, then G for a guided tour. The preview approximates scripted events and leaves out combat. Copy link saves the current map, route stop or selected entity."
+        "Choose Walkthrough to step through numbered stops. Dashed stretches show uncertain connections. Press P for a first-person preview or K to play the encounter. The guide pauses for threats. Press G to resume. Copy link shares the map and stop. Use Tab to save or load a combat checkpoint in this browser."
       ]
     ]
   },

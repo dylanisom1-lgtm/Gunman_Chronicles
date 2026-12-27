@@ -36,7 +36,7 @@ class World {
   }
   trace(a,b,h=1,exclude=null){
     let hit=1,normal=null,entity=null,inside=false;
-    const ns=this.nodes,objects=this.objects;
+    const ns=h===0?this.scene.clips.points:this.nodes,objects=this.objects;
     const test=(e,start,end)=>{
       const d=delta(end,start);
       function visit(k,l,r,plane,sign){

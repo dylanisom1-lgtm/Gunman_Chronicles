@@ -36,13 +36,13 @@ function motion(e){
   return {at:k=>at(start?1-k:k),duration:Math.max(.04,Math.abs(length)/speed)};
 }
 class Playback {
-  constructor(scene,route,notify=()=>{}){
-    this.scene=scene;this.route=route;this.notify=notify;
+  constructor(scene,route,notify=()=>{},audio=()=>{}){
+    this.scene=scene;this.route=route;this.notify=notify;this.audio=audio;
     const all=this.all=scene.entities;
     this.poses=new Float32Array(Math.ceil(scene.joints/128)*1536);
     for(let i=0;i<scene.joints;i++)this.poses.set(identity,12*i);
     this.t=0;this.queue=[];this.redirect=new Map();this.fired=new Map();this.disabled=new Set();this.contact=new Set();
-    this.objects=new Map();this.actors=new Map();this.moving=new Set();
+    this.objects=new Map();this.actors=new Map();this.moving=new Set();this.soundAt=new Map();
     this.world=new World(scene,this.objects);
     this.zones=all.filter(e=>e.model>0&&/^(trigger_(once|multiple|autosave|teleport|changelevel|hurt|push|tank|gravity)|random_trigger)$/.test(e.c));
     this.controls=all.filter(e=>e.box&&interact.test(e.c));
@@ -65,7 +65,8 @@ class Playback {
       a.react=byAct(a,28)||byAct(a,30)||byAct(a,31)||seq(a,'roarangry')||seq(a,'hiss')||byAct(a,62);
       a.run=byAct(a,4)||byAct(a,3);
       this.actors.set(e.id,a);
-      if(maker||/^hologram_/.test(e.c))this.hide(e,true);
+      if(a.podSlot!=null)this.poses.fill(0,a.podSlot*12,(a.podSlot+a.bind.length)*12);
+      if(maker||e.practice||/^hologram_/.test(e.c))this.hide(e,true);
     }
     for(const e of all)if(/scripted_sequence/.test(e.c)){
       const a=this.actorFor(e);if(!a)continue;
@@ -97,10 +98,15 @@ class Playback {
     if(!key)return null;
     const candidates=[...this.actors.values()].filter(a=>lower(a.e.p.targetname)===key||a.e.c===key||
       a.e.c==='monstermaker'&&(lower(a.e.p.netname)===key||lower(a.e.p.monstertype)===key));
-    const rank=a=>dist(a.pos,e.origin)+(a.hidden?20000:0);
+    const rank=a=>dist(a.pos,e.origin)+(a.hidden?20000:0)+(a.combat?.hp===0?40000:0);
     return candidates.sort((a,b)=>rank(a)-rank(b))[0];
   }
   say(kind,text,e,extra=''){this.notify(kind,text,e,extra);}
+  sound(key,e,voice=false){
+    if(!key||this.t<(this.soundAt.get(key)??-1)+.22)return;
+    if(!voice&&this.body&&e?.pos&&dist(e.pos,this.body.p)>1200)return;
+    this.soundAt.set(key,this.t);this.audio(lower(key),voice);
+  }
   schedule(delay,fn,edge){
     if(this.queue.length>=2048)return;
     const at=this.t+Math.max(0,Number(delay)||0);
@@ -138,6 +144,7 @@ class Playback {
     const a=this.actors.get(e.id),o=this.objects.get(e.id);
     if(a){
       a.hidden=hidden;
+      if(hidden&&a.podSlot!=null)this.poses.fill(0,a.podSlot*12,(a.podSlot+a.bind.length)*12);
       if(hidden)this.poses.fill(0,a.slot*12,(a.slot+a.bind.length)*12);
       else {a.last=-1;this.pose(a);}
     }
@@ -150,7 +157,11 @@ class Playback {
   pose(a){
     const bones=a.model.poseAt(a.seq,this.t-a.start,a.loop),[pitch,yaw,roll]=a.angles;
     const position=transform(a.pos,[roll,pitch,yaw],+a.e.p.spritescale||1);
-    const slot=a.slot;
+    const slot=a.podSlot!=null&&this.fight?.bosses?.phase==='cannon'?a.podSlot:a.slot;
+    if(a.podSlot!=null){
+      const other=slot===a.slot?a.podSlot:a.slot;
+      this.poses.fill(0,12*other,12*(other+bones.length));
+    }
     for(let j=0;j<bones.length;j++)this.poses.set(compose(compose(position,bones[j]),a.bind[j]),12*(slot+j));
     a.last=this.t;
   }
@@ -159,7 +170,7 @@ class Playback {
   }
   script(e){
     const p=e.p,a=this.actorFor(e);
-    if(!a){this.signal(e,.5);return;}
+    if(!a||a.combat?.hp===0){this.signal(e,.5);return;}
     const clip=seq(a,p.m_iszplay),idle=seq(a,p.m_iszidle);
     if(idle)a.idle=idle;
     if(!p.m_iszplay&&!+p.m_fmoveto){this.play(a,a.idle,true);this.signal(e);return;}
@@ -176,6 +187,7 @@ class Playback {
       if(mode>=6&&this.body)a.angles[1]=Math.atan2(this.body.p[1]-a.pos[1],this.body.p[0]-a.pos[0]);
       else if(mode===5&&!p.angles)a.angles[1]=Math.atan2(e.origin[1]-a.pos[1],e.origin[0]-a.pos[0]);
       else if(mode&&p.angles)a.angles=angles(e);
+      if(a.combat&&this.fight)this.fight.bosses.script(a.combat,clip,e);
       a.travel=null;
       this.play(a,clip||idle||a.idle,!clip);
       this.signal(e,0,['On begin','On animation']);
@@ -208,6 +220,7 @@ class Playback {
     if(!!o.open===open)return;
     o.open=open;o.start=this.t;o.from=o.f||0;
     this.moving.add(o);
+    this.sound(door.test(e.c)?'doors/doormove1.wav':'buttons/button3.wav',e);
   }
   advanceObjects(){
     for(const o of this.moving){
@@ -248,18 +261,21 @@ class Playback {
     }
   }
   fire(e,source=null){
-    if(!e||this.disabled.has(e.id))return;
+    if(!e||this.disabled.has(e.id)&&!(source&&this.fight&&/^trigger_(push|hurt)$/.test(e.c))||this.fight&&!this.fight.story.enabled(e))return;
     const {p,c,id}=e,prev=this.fired.get(id),o=this.objects.get(id),a=this.actors.get(id);
     if(prev!==undefined&&c!=='trigger_counter'&&c!=='multisource'&&(oneShot.test(c)||this.t-prev<Math.max(.06,c==='trigger_multiple'?+p.wait||.2:.06)))return;
     this.fired.set(id,this.t);
+    if(this.fight?.story.fire(e,source))return;
     if(c==='trigger_relay'&&flags(e)&1)this.disabled.add(id);
     if(c==='multi_manager'||c==='trigger_relay'){this.signal(e);return;}
     if(c==='monstermaker'){
       if(a){
+        if(a.combat?.hp&&!a.hidden&&this.fight)return;
         a.pos=e.origin.slice();
         const feet=lift(a.pos,22),ground=/chopper|flier/.test(p.monstertype)?{}:this.world.trace(feet,lift(feet,-520),3);
         if(ground.e&&!ground.inside&&ground.n[2]>.5)a.pos=lift(ground.p,-18);
         this.hide(e,false);a.spawn=this.t;
+        if(a.combat)this.fight.foes.reset(a);
         this.react(a,true);
       }
       this.say('encounter',BSP.pretty(p.monstertype)+' appears',e,a?'Spawner activated':'Spawner cue only');
@@ -273,13 +289,15 @@ class Playback {
         this.play(actor,talk,true);
         this.schedule(+p.duration||+p.sentencelength||3,()=>{if(actor.seq===talk)this.play(actor,actor.idle,true);});
       }
-      if(key){this.say('event',actor?.e.title||'Dialogue',e,key.replace(/^!/,''));}
+      if(key){this.say('event',actor?.e.title||'Dialogue',e,key.replace(/^!/,''));this.sound(key,e,true);}
       this.signal(e,c==='scripted_sentence'?+p.duration||0:0);return;
     }
-    if(c==='ambient_generic'||c==='env_sound'||c==='random_speaker')return;
+    if(c==='ambient_generic'||c==='env_sound'||c==='random_speaker'){this.sound(p.message||p.rsnoise,e);return;}
     if(c==='func_wall_toggle'){this.hide(e,!o.hidden);return;}
     if(c==='func_breakable'){
       this.hide(e,true);
+      const type=({0:'glass',1:'crate',2:'metal',3:'metal'})[p.material]||'concrete';
+      this.sound('debris/bust'+type+'1.wav',e);
       this.say('event',p.targetname?BSP.pretty(p.targetname.replace(/(\D)(\d+)/g,'$1 $2'))+' breaks':'Passage opened',e,'Breakable brush');
       this.signal(e);return;
     }
@@ -310,14 +328,17 @@ class Playback {
       this.say('event',c==='env_message'?BSP.pretty(p.message):e.title,e,p.targetname);this.signal(e);return;
     }
     if(a&&e.type==='encounter'){
+      if(a.combat&&this.fight)this.fight.bosses.trigger(a.combat,source);
       this.react(a,true);return;
     }
     if(e.isTrigger||c==='multisource'||c==='env_global'||c==='func_tankcontrols')this.signal(e);
   }
   react(a,force=false){
+    if(a.combat)return;
     if(a.e.type!=='encounter'||a.hidden||a.script||!force&&(a.alert!==undefined||this.scripted.has(a.e.id)))return;
     a.alert=this.t;
     const c=lower(a.e.p.monstertype||a.e.c);
+    if(/raptor/.test(c))this.sound(c.includes('micro')?'rheptor/seeplayer1.wav':'raptor/raptor_seeplayer.wav',a.e);
     if(!/friendly|scientist|human_gunman|human_unarmed|aigirl/.test(c)){
       a.chase=!!a.run&&/raptor|scorpion|rustbit|beak|maggot|critter|xenome/.test(c);
       a.turn=true;
@@ -352,6 +373,10 @@ class Playback {
       if(a.travel)a.pos=lerp(a.travel.from,a.travel.to,clamp((this.t-a.travel.start)/a.travel.duration,0,1));
       const b=this.body,d=dist(a.pos,this.camera?.point||b.p);
       if(d>1900)continue;
+      if(a.combat){
+        if(a.last===undefined||a.last<0||this.t-a.last>(d<850?.024:.07))this.pose(a);
+        continue;
+      }
       if(a.alert===undefined&&!a.script&&a.e.type==='encounter'&&d<460&&!this.scripted.has(a.e.id)){
         const ray=this.world.trace(lift(a.pos,28),b.p,3);
         if(!ray.e){this.react(a);this.say('encounter',a.e.title,a.e,'Nearby encounter');}
@@ -374,12 +399,13 @@ class Playback {
     this.use=null;this.exit=null;
     const seen=new Set();
     for(const e of this.zones){
-      if(this.disabled.has(e.id)||!this.world.touches(e,p,body.h))continue;
+      if(this.disabled.has(e.id)||!this.world.touches(e,p,body.h)||this.fight&&!this.fight.story.enabled(e))continue;
+      if(this.fight&&e.c==='trigger_tank')continue;
       if(e.c==='trigger_gravity'){body.gravity=+e.p.gravity||1;continue;}
       seen.add(e.id);
       if(e.c==='trigger_changelevel'){this.exit=e;continue;}
       if(this.contact.has(e.id)||flags(e)&2&&e.c==='trigger_teleport')continue;
-      if(e.c==='trigger_hurt'){this.say('event','Hazard zone',e,'No player damage');continue;}
+      if(e.c==='trigger_hurt'){this.say('event','Hazard zone',e,this.fight?'Leave the area':'No player damage');continue;}
       if(e.c==='trigger_push'){this.say('event','Push zone',e);continue;}
       if(e.c==='trigger_tank')this.say('event','Tank trigger',e,'Vehicle cue');
       if(this.fired.has(e.id)&&oneShot.test(e.c))continue;
@@ -405,7 +431,7 @@ class Playback {
   }
   tick(dt,body,guided=false){
     this.body=body;this.guided=guided;this.t+=dt;
-    this.advanceObjects();this.touch();
+    this.advanceObjects();if(!this.fight?.story.film)this.touch();
     let budget=192;
     while(budget--&&this.queue.length&&this.queue[0].at<=this.t)this.queue.shift().fn();
     this.advanceActors(dt);

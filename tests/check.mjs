@@ -426,12 +426,64 @@ console.log(phases.length+' phases, '+chapters.length+' chapters, '+milestones.l
   const levelPage=read(asset('index.html'));
   assert(chapters.find(c=>c.id==='source-levels' && c.title==='Source Levels'));
   assert.match(read('manual.js'),/src="\.\/source-levels\//);
-  for(const [,file] of levelPage.matchAll(/(?:src|href)="([\w.-]+)"/g)){
+  for(const [,file] of levelPage.matchAll(/(?:src|href)="([\w.-]+)(?:\?v=\d+)?"/g)){
     assert(existsSync(path(asset(file))),file);
     if(file.endsWith('.js'))new Script(read(asset(file)));
   }
-  for(const file of ['catalog','routes','data'])new Script(read(asset(file+'.js'))).runInNewContext(atlasEnv);
+  for(const file of ['catalog','routes','data','models','equipment','sounds'])new Script(read(asset(file+'.js'))).runInNewContext(atlasEnv);
   const {LIBRARY,WALKTHROUGHS}=atlasEnv.window;
+  const {ATLAS_GAME:game,ATLAS_SOUND:sound}=atlasEnv.window;
+  const playFiles=new Set(),checkedMaps=new Set();
+  function bundle(names){
+    return Buffer.concat(names.map(name=>{
+      assert.match(name,/^(?:hands|impact|motion|sound)\d+(?:-\d+)?\.atlas$/);
+      playFiles.add(name);
+      return readFileSync(path(asset('play/'+name)));
+    }));
+  }
+  function record(files){
+    const bytes=gunzipSync(bundle(files)),end=bytes.readUInt32LE(0)+4;
+    return [JSON.parse(bytes.toString('utf8',4,end)),bytes.subarray(end)];
+  }
+  assert.equal(Object.keys(game.armory).length,8);
+  for(const [name,files] of Object.entries(game.armory)){
+    const [obj,bytes]=record(files);
+    const held=atlasEnv.Studio.decode(obj,name,bytes);
+    assert(held.textures.length && held.sequences.length && held.parts.length);
+    for(const seq of held.sequences)assert(held.poseAt(seq,seq.duration*.55).flat().every(Number.isFinite));
+  }
+  for(const files of Object.values(game.motion)){
+    if(playFiles.has(files[0]))continue;
+    const [rows,bytes]=record(files);
+    assert.equal(bytes.length,0);
+    for(const [name,order,clips] of rows){
+      assert.deepEqual(game.motion[name],files);
+      assert(order.every(n=>n>=0||clips[-1-n]));
+    }
+  }
+  for(const files of Object.values(game.points)){
+    if(playFiles.has(files[0]))continue;
+    const [rows,bytes]=record(files);
+    let length=0;
+    for(const [name,heads,size] of rows){
+      assert.deepEqual(game.points[name],files);checkedMaps.add(name);
+      assert.equal(size%20,0);assert(heads.every(x=>x<size/20));
+      length+=size;
+    }
+    assert.equal(bytes.length,length);
+  }
+  const banks=sound.banks.map(bundle),ends=banks.map(()=>0);
+  assert.equal(sound.index.length,833);
+  for(const [k,at,n,hz,bits] of sound.index){
+    assert.equal(at,ends[k]);ends[k]+=n;
+    assert([8,16].includes(bits)&&[11025,22050,44100].includes(hz));
+    const pcm=gunzipSync(banks[k].subarray(at,at+n));
+    assert(pcm.length>0 && (pcm.length*8)%bits===0);
+  }
+  assert(banks.every((b,k)=>b.length===ends[k]));
+  assert(Object.values(sound.cues).flat().every(id=>sound.index[id]));
+  assert.deepEqual([...playFiles].sort(),readdirSync(path(asset('play/'))).sort());
+  console.log('Checked 8 weapon models, combat animation, hit detection and '+sound.index.length+' audio clips.');
   const resources=new Set();
   function resource(file){
     assert.match(file,/^[\w-]+\.(atlas|webp)$/);
@@ -449,6 +501,7 @@ console.log(phases.length+' phases, '+chapters.length+' chapters, '+milestones.l
   let stops=0,visits=0,faces=0,entities=0;
   assert.equal(LIBRARY.catalog.length,72);
   for(const map of LIBRARY.catalog){
+    assert(checkedMaps.has(map.id),map.id);
     const scene=atlasEnv.BSP.parse(...unpack(map.views));
     assert.equal(scene.entities.length,map.entities,map.id);
     assert.equal(scene.faces.length,map.faces,map.id);

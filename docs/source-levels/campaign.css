@@ -1,0 +1,62 @@
+#personUI #combatMenu>section{width:min(855px,96vw);padding:23px 26px}
+.loadout-grid{display:grid;grid-template-columns:minmax(250px, .94fr) minmax(270px,1.28fr);gap:25px;margin:21px 0}
+.loadout-grid>div{min-width:0}
+#armory{grid-template-columns:1fr;gap:4px;margin:9px 0 0}
+#personUI #armory button{padding:5px 10px;min-height:44px;height:auto}
+#armory em{margin-top:1px}
+#workbench{background:#0d1118b3;border:1px solid #ffffff19;border-radius:11px;padding:18px 19px}
+#workbench h3{font-size:23px;margin:5px 0 18px}
+#configRows>div{margin:12px 0}
+#configRows>div>span{font-size:12px;color:#bcc6d4;display:block;margin-bottom:6px}
+#configRows>div>div{display:flex;gap:4px;flex-wrap:wrap}
+#personUI #configRows button{flex:1;height:auto;min-height:33px;line-height:16px;font-size:12px;padding:4px 8px;white-space:normal}
+#personUI #configRows button[aria-pressed=true]{background:#ffa66121;color:#ffb87e;border-color:#ffa66199}
+#personUI #workbench button[data-fp=defaults]{font-size:12px;color:#d3deec;height:30px}
+#workbench p{margin:14px 0}
+#combatDifficulty{border-top:1px solid #ffffff1f;padding-top:14px}
+#personUI #godMode{margin-left:9px;gap:10px}
+#personUI #godMode[aria-pressed=true]{background:#39dcb826;border-color:#44d5b499;color:#62ffda}
+#godMode kbd{font:11px var(--mono);border:1px solid #ffffff40;border-radius:4px;padding:1px 4px}
+#protection,#objective,#storyCaption,#personUI #filmSkip{position:absolute;box-shadow:0 3px 20px #0002;background:#0a121de6;border:1px solid #ffffff29;border-radius:9px}
+#protection{bottom:103px;left:26px;color:#71ffce;font:700 11px/1.25 var(--mono);padding:5px 10px;letter-spacing:1.6px;text-transform:uppercase}
+#personUI #filmSkip{bottom:24px;right:26px;gap:8px}
+#objective{top:85px;left:50%;transform:translateX(-50%);width:min(470px,60vw);padding:9px 13px 11px;text-align:center;background:#10151de0}
+#personUI #objective small{color:#ffb58c}
+#personUI #objective strong{white-space:normal;font-size:13px;line-height:18px;margin-top:3px}
+#bossTrack{height:6px;background:#ffffff24;margin:6px auto}
+#bossTrack i{display:block;background:linear-gradient(90deg,#eb595b,#ffac63);height:100%;transition:width .18s}
+#storyCaption{left:50%;transform:translateX(-50%);bottom:18%;max-width:min(620px,55vw);width:max-content;text-align:center;background:#0c111bd6;text-shadow:0 1px 4px #000;color:#ffe1ae;font:600 14px/1.55 "Segoe UI",sans-serif;padding:10px 17px}
+.movie :is(#healthPanel,#ammoPanel,#fpRadar,#fpEvents,#fightTouch,#fpUse,#fpTouch,#protection){display:none!important}
+.movie.movieDone #fpUse:not([hidden]){display:flex!important}
+.fighting #ammoPanel{max-width:36vw}
+.fighting #fireMode{letter-spacing:1px;overflow-wrap:anywhere}
+.fighting #fpRadar{bottom:146px}
+#personUI.movie #combatPrompt{display:block;max-width:64%;bottom:25px}
+#personUI.movie #combatPrompt[hidden]{display:none}
+@media(max-width:900px){
+ #objective{top:145px}
+ .fighting #fpEvents:has(.fp-line){max-width:34vw}
+ #personUI:has(#objective:not([hidden])) #fpEvents{display:none}
+ #protection{left:14px}
+}
+@media(max-width:670px){
+ #personUI #combatMenu>section{padding:15px}
+ #personUI #combatMenu h2{font-size:19px}
+ .loadout-grid{grid-template-columns:1fr;margin:14px 0;gap:12px}
+ #armory{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #personUI #armory button{grid-template-columns:21px 1fr;padding:4px 5px;font-size:12px}
+ #armory code{display:none}
+ #workbench{padding:12px}
+ #workbench h3{font-size:19px;margin-bottom:8px}
+ #personUI #godMode{margin-left:0}
+ #combatDifficulty{flex-wrap:wrap}
+ .fighting #ammoPanel{max-width:58vw}
+ #personUI #fireMode{font-size:8px;line-height:11px;max-width:88px}
+ #protection{bottom:83px;left:10px;font-size:9px}
+ #storyCaption{max-width:78vw;font-size:12px;bottom:25%}
+ #personUI #filmSkip{bottom:85px;right:14px}
+ #objective{width:85vw}
+ #personUI #combatPrompt{bottom:105px;max-width:54vw}
+}
+@media(pointer:coarse){.fighting #fpRadar{bottom:auto}}
+@media(max-height:540px){#objective{top:116px;padding:4px 8px}#protection{bottom:80px}}

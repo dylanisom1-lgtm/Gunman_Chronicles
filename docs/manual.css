@@ -485,6 +485,14 @@ main:has(.source-models){padding-top:16px}
 .model-tools .actions{gap:20px}
 .model-tools .text-btn{color:var(--gold)}
 .model-tools .text-btn:hover{color:var(--ink)}
+.source-levels .start-game{min-height:32px;padding:7px 14px}
+.source-levels .game-links{display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap;padding:18px 0 12px;font:600 .96rem var(--sans);height:auto;overflow:visible}
+.source-levels .game-links a{padding:0;color:var(--gold);font:inherit}
+.source-levels .game-links a:hover{text-decoration:underline}
+.source-levels .play-notes{display:grid;grid-template-columns:1fr 1fr;gap:10px 30px;color:var(--muted);font-size:1rem;line-height:1.55}
+.source-levels .play-notes strong{color:var(--ink)}
+@media(max-width:780px){.source-levels .play-notes{grid-template-columns:1fr}.source-levels .model-tools .actions{flex-wrap:wrap;gap:10px 14px}.source-levels .game-links strong{width:100%}}
+@media print{.source-levels .game-links{display:none}}
 :is(#model-studio,#level-atlas){width:100%;height:clamp(530px,calc(100vh - 256px),1000px);height:clamp(530px,calc(100svh - 256px),1000px);display:block;border:1px solid var(--edge);border-radius:8px;background:#f5f5f2;color-scheme:light}
 :is(#model-studio,#level-atlas):fullscreen{height:100%;border:0;border-radius:0}
 .model-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:30px}

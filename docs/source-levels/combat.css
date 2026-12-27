@@ -1,0 +1,101 @@
+/* Play is separate from the scene inspector. Combat controls occupy the edges. */
+#playLevel{border-radius:7px;padding:9px 15px;background:#ffa15b;color:#191510;font-weight:650;gap:7px}
+#playLevel:hover{background:#ffb579}
+@media(max-width:1250px){.header-actions{gap:8px}#playLevel{padding:8px 11px}}
+@media(max-width:1040px){#playLevel span{display:none}#playLevel{padding:8px}.header-actions{gap:4px}}
+@media(max-width:480px){.identity h1{font-size:15px}.identity{gap:4px}.header-actions{gap:0}.identity img{display:none}}
+@media(max-width:375px){.header-actions .separator+.square{display:none}}
+#personUI [data-fp=combat]{background:#ff9a4a29;color:#ffb474}
+#combatHUD,#fireFX,.battle-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#personUI.fighting{background:linear-gradient(180deg,#03071285,transparent 20%,transparent 70%,#030610a1)}
+.fighting .fp-reticle,.fighting #fpHint,.fighting button:is([data-fp=prev],[data-fp=next],[data-fp=replay],[data-fp=fly]){display:none}
+.fighting #fpDock{top:22px;bottom:auto;width:min(348px,calc(100vw - 800px))}
+.fighting .fp-transport{padding:5px 6px 6px 11px}
+#personUI.fighting .fp-transport button{height:38px}
+.fighting #fpEvents{top:89px;bottom:auto;left:26px;right:auto;justify-items:start;max-width:270px}
+.fighting .fp-line{background:#10141dc2;border-left:2px solid var(--cue);padding:7px 12px}
+.fighting #fpRadar{width:134px;height:134px;bottom:134px}
+.fighting #fpUse{top:66%}
+#combatPrompt{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);max-width:calc(100% - 550px);padding:8px 15px;background:#10151dc7;border-radius:7px;font:600 13px/1.5 "Segoe UI",sans-serif;text-align:center;text-shadow:0 1px 3px #000}
+.combat-panel{position:absolute;bottom:25px;background:linear-gradient(122deg,#101720ed,#0d131cce);box-shadow:0 8px 22px #0003;border:1px solid #fff3;backdrop-filter:blur(9px)}
+#healthPanel{left:26px;border-radius:11px;padding:9px 15px 11px;display:grid;gap:4px}
+.vital{display:grid;grid-template-columns:20px 52px 102px;gap:9px;align-items:center;color:#69edbe}
+.vital.shield{color:#7ec6fc}
+.low .vital:not(.shield){color:#ff715e}
+.vital svg{width:18px;fill:currentColor}
+.vital b,#ammoPanel b{font:700 25px/1.1 var(--mono);letter-spacing:-1px;color:#fff}
+#personUI .vital small{color:inherit;font-size:9px;font-weight:700}
+.meter{height:5px;background:#ffffff24;overflow:hidden;mask-image:repeating-linear-gradient(90deg,#000 0 8.5%,transparent 8.5% 10%)}
+.meter i{display:block;height:100%;background:currentColor;transition:width .18s}
+#personUI #ammoPanel{right:26px;min-width:232px;border-radius:11px;padding:14px 18px;height:auto;text-align:left;overflow:hidden;gap:22px;justify-content:space-between}
+#personUI #ammoPanel:hover{background:#111723f5}
+#ammoPanel .rounds{display:flex;align-items:baseline;gap:7px;padding-left:15px;border-left:1px solid #fff4;color:#c4ccd6;font:600 15px var(--mono)}
+#ammoPanel .rounds b{font-size:34px}
+#ammoPanel.empty .rounds b{color:#ff7455}
+#loadProgress{height:3px;background:#ffac5f;position:absolute;bottom:0;left:0;width:100%;transform-origin:left center}
+.battle-overlay{display:grid;place-items:center;background:#080d17a1;backdrop-filter:blur(5px);pointer-events:auto;z-index:12;padding:12px}
+.battle-overlay>div,.battle-overlay>section{background:#151a21f7;border:1px solid #fff2;border-radius:16px;box-shadow:0 14px 44px #0006;padding:24px;color:#e8edf6;max-height:100%;overflow:auto;min-height:0}
+.battle-overlay>div{text-align:center}
+.battle-overlay h2{font-size:24px;margin-top:4px}
+.battle-overlay p{font:13px/1.6 "Segoe UI",sans-serif;color:#b3bfce;margin:9px 0}
+.battle-overlay p b{color:white}
+.battle-overlay>section{width:min(615px,96vw)}
+.battle-title,.battle-actions{display:flex;justify-content:space-between;gap:7px;align-items:center}
+.battle-actions{flex-wrap:wrap;padding-top:12px;border-top:1px solid #fff2;margin-top:14px}
+#personUI .battle-overlay button{background:#ffffff0d;border:1px solid #ffffff1d;padding:0 10px}
+#personUI .battle-overlay .resume-combat,#personUI [data-fp=respawn]{background:#ffa35c;color:#241a13}
+#armory{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:19px 0}
+#personUI #armory button{text-align:left;display:grid;grid-template-columns:24px 1fr auto;gap:9px;min-height:55px}
+#personUI #armory button.chosen{background:#ffa25c1c;border-color:#ffa25c7c;color:#ffae6f}
+#armory em{font-size:11px;color:#b6c0d0;display:block;margin-top:3px;font-style:normal}
+#armory kbd{background:#080c1399;padding:6px;text-align:center;border-radius:5px}
+#armory code{color:#abb5c4}
+#combatDifficulty{display:flex;align-items:center;gap:6px;margin-bottom:16px}
+#combatDifficulty span{margin-right:auto;color:#bec7d5;font-size:13px}
+#personUI #combatDifficulty button{height:29px;font-size:12px;padding:0 8px}
+#personUI #combatDifficulty button[aria-pressed=true]{background:#ffa25c1c;border-color:#ffa25c7c;color:#ffae6f}
+#fightTouch{display:none}
+@media(max-width:1220px){
+  #personUI.fighting .fp-switches span{display:none}
+  .fighting #fpDock{width:min(322px,calc(100% - 628px))}
+  .fighting .fp-area{max-width:280px}
+}
+@media(max-width:900px){
+  .fighting #fpDock{top:78px;width:min(320px,80vw)}
+  .fighting #fpEvents{top:150px;left:14px}
+  .fighting #fpRadar{left:15px;width:102px;height:102px;bottom:116px}
+  #combatPrompt{bottom:116px;max-width:64%;width:max-content}
+  #healthPanel{left:14px}#personUI #ammoPanel{right:14px}
+}
+@media(pointer:coarse){
+  #combatPrompt{display:none}
+  .fighting #fpRadar{top:148px;left:12px;bottom:auto;width:92px;height:92px}
+  .fighting #fpEvents{right:12px;left:auto;justify-items:end;top:149px}
+  .fighting #fpTouch{bottom:105px;right:16px}
+  #fightTouch{position:absolute;display:flex;align-items:center;gap:7px;bottom:205px;right:16px}
+  #personUI #fightTouch button{background:#171c25c9;border-radius:100%;border:1px solid #ffffff6b;width:44px;height:44px}
+  #personUI #triggerButton{width:64px!important;height:64px!important;background:#ed8d3ca3!important}
+  #triggerButton svg.icon{width:29px;height:29px}
+}
+@media(max-width:620px){
+  #combatDifficulty{flex-wrap:wrap}#combatDifficulty span{width:100%}
+  .fighting #fpEvents{max-width:calc(100% - 126px)}
+  .vital{grid-template-columns:14px 33px 62px;gap:5px}.vital svg{width:12px}.vital b{font-size:18px}
+  #healthPanel{padding:8px;bottom:14px;left:10px}
+  #personUI #ammoPanel{gap:6px;min-width:auto;padding:11px 8px;bottom:14px;right:10px}
+  #ammoPanel .rounds{gap:3px;padding-left:6px;font-size:11px}
+  #ammoPanel .rounds b{font-size:21px}
+  .battle-overlay>section{padding:16px}.battle-overlay h2{font-size:20px}
+  #armory code{display:none}#armory em{white-space:normal}
+  #personUI #armory button{font-size:12px;gap:4px;padding:0 4px;grid-template-columns:20px 1fr}
+  #combatPrompt{font-size:11px;max-width:55%;bottom:100px}
+}
+@media(max-height:560px){
+  .fighting #fpDock{top:68px}
+  .fighting #fpEvents{display:none}
+  #personUI #ammoPanel,#healthPanel{bottom:8px}
+  .fighting #fpRadar{display:none}
+  #combatPrompt{bottom:86px}
+  .fighting #fpTouch{bottom:91px}
+  #fightTouch{bottom:164px}
+}

@@ -12,6 +12,7 @@ function runAction(action){
     change.catch(()=>toast('Full screen is unavailable in this browser.'));return;
   }
   if(state.loading||!state.level)return;
+  if(action==='combat'){person.enter({combat:true});return;}
   if(action==='person'){person.enter();return;}
   if(action.startsWith('walk')){walkAction(action);return;}
   switch(action){
@@ -187,6 +188,7 @@ window.addEventListener('keydown',ev=>{
   if(key==='w'||walk.enabled&&['[',']'].includes(key)){
     ev.preventDefault();if(!ev.repeat||key!=='w')runAction(key==='w'?'walk':key==='['?'walkPrev':'walkNext');return;
   }
+  if(key==='k'){ev.preventDefault();if(!ev.repeat)runAction('combat');return;}
   if(key==='escape'&&!$('bands').hidden){showBands(false);return;}
   const action={'/':'search','?':'controls',b:'sidebar',f:'fit',l:'levels',q:'rotateLeft',e:'rotateRight','+':'zoomIn','=':'zoomIn','-':'zoomOut',escape:'clear'}[key];
   if(action){ev.preventDefault();runAction(action);return;}

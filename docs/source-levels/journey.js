@@ -121,6 +121,7 @@ class Journey{
       for(const id of s.ids){
         const e=sim.all[id];
         if(!e||sim.fired.has(id)||s.kind==='start')continue;
+        if(sim.fight&&(/^trigger_tank/.test(e.c)||e.c==='vehicle_tank'))continue;
         if(s.kind==='encounter'){const a=sim.actors.get(id);if(a&&!a.hidden)sim.react(a);continue;}
         if(['use','track','camera','target','lift','teleport','event','save'].includes(s.kind))sim.fire(e);
       }
@@ -146,6 +147,10 @@ class Journey{
   }
   advance(dt,keys){
     const b=this.body,w=this.sim.world;
+    const g=this.sim.fight;
+    if(g?.story.film){g.story.run(dt,keys);return;}
+    if(g&&this.sim.camera){this.sim.tick(dt,b,false);return;}
+    if(g?.bosses.lure){this.sim.tick(dt,b,true);return;}
     this.manual=Math.max(0,this.manual-dt);
     if(this.guided){
       const prev=this.progress;
@@ -180,6 +185,8 @@ class Journey{
       if(this.watchAt&&this.progress>=this.watchAt){this.hold=2.8;this.watchAt=0;}
       if(this.hold<=0&&this.progress>=this.at[this.next])this.arrive(this.next);
       if(!this.manual)this.lookAtStep(1-Math.exp(-dt*5.3));
+    }else if(g?.vehicle.active){
+      g.vehicle.drive(dt,keys);
     }else{
       w.move(b,keys,dt);
     }

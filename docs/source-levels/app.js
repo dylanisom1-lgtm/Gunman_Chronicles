@@ -222,7 +222,8 @@ function route(){
   if(person.active)person.leave();
   const [key,target,n,entity]=location.hash.slice(1).split('/');
   const id=LIBRARY.catalog.some(m=>m.id===key)?key:LIBRARY.catalog.find(m=>m.id==='mayan6')?.id||LIBRARY.start;
-  const visit=['walk','return','person','revisit'].includes(target)?{key:id+(['return','revisit'].includes(target)?'-return':''),step:(parseInt(n,10)||1)-1,person:['person','revisit'].includes(target)}:false;
+  const combat=target==='combat'||target==='combat-return';
+  const visit=combat||['walk','return','person','revisit'].includes(target)?{key:id+(['return','revisit','combat-return'].includes(target)?'-return':''),step:(parseInt(n,10)||1)-1,person:combat||['person','revisit'].includes(target),combat}:false;
   const chosen=visit?entity:target;
   if(state.level?.record.id===id&&!state.loading){
     clearSelection();mountWalk(visit);showTab(state.tab);

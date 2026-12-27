@@ -68,9 +68,9 @@ function decode(obj,file,bytes) {
     return bones;
   }
   let offset=0;
-  const textures=obj.texture.map(([w,h,masked],k)=>{
+  const textures=obj.texture.map(([w,h,masked,chrome],k)=>{
     const at=offset;offset+=w*h+768;
-    return {key:file+'#'+k,w,h,masked:!!masked,index:bytes.subarray(at,at+w*h),palette:bytes.subarray(at+w*h,offset)};
+    return {key:file+'#'+k,w,h,masked:!!masked,chrome:!!chrome,index:bytes.subarray(at,at+w*h),palette:bytes.subarray(at+w*h,offset)};
   });
   const parts=obj.parts.map(([base,groups])=>({base,variants:groups.map(group=>
     group.map(([start,len,indices,skins])=>({
@@ -78,7 +78,7 @@ function decode(obj,file,bytes) {
       indices,skins:skins.map(id=>textures[id])
     }))
   )}));
-  return {file,parts,textures,sequences,poseAt,bones:poseAt(sequences[0])};
+  return {file,parts,textures,sequences,poseAt,attachments:obj.attachments||[],bones:poseAt(sequences[0])};
 }
 function meshes(model,e){
   const out=[];

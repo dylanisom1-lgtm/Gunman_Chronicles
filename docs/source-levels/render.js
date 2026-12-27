@@ -135,16 +135,20 @@ function buffersFor(scene,table,models){
   scene.rigs=[];
   for(const type of ['props','actors','spawns']){
     segment(type,()=>{
-      for(const e of scene.entities){
+      for(const e of type==='spawns'?scene.entities.concat(scene.practice||[]):scene.entities){
         const model=models.get(Studio.fileFor(e));
-        if(!model||!e.pos||type!==(e.c==='monstermaker'?'spawns':['encounter','pickup'].includes(e.type)?'actors':'props'))continue;
+        const kata=e.c==='monster_endboss'&&type==='spawns';
+        if(!model||!e.pos||!kata&&type!==(e.c==='monstermaker'||e.practice?'spawns':['encounter','pickup'].includes(e.type)?'actors':'props'))continue;
         const m=Studio.placement(e),ground=sample(e.pos),styles=slots(ground?.style);
         e.groundLight=ground;
         if(type!=='spawns')e.preview=model.file;
         const slot=scene.joints;
         scene.joints+=model.bones.length;
-        scene.rigs.push({e,slot,model,bind:model.bones.map(b=>Studio.inverse(Studio.compose(m,b)))});
-        for(const {mesh,texture:t} of Studio.meshes(model,e)){
+        // The second torso includes the Kata pod. Only the live combat
+        // pass draws it and only until the tank has disabled the cannon.
+        if(kata)scene.rigs.find(r=>r.e===e).podSlot=slot;
+        else scene.rigs.push({e,slot,model,bind:model.bones.map(b=>Studio.inverse(Studio.compose(m,b)))});
+        for(const {mesh,texture:t} of Studio.meshes(model,kata?{p:{...e.p,body:1}}:e)){
           const base=vertices.length/stride;
           for(const v of mesh.verts){
             const p=Studio.apply(m,...v.pos),n=Studio.apply(m,...v.normal,0);

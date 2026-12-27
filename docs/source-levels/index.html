@@ -6,16 +6,19 @@
 <meta name="theme-color" content="#14161a">
 <title>Gunman Chronicles · Level Atlas</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="atlas.css">
-<link rel="stylesheet" href="panels.css">
-<link rel="stylesheet" href="walk.css">
-<link rel="stylesheet" href="lighting.css">
-<link rel="stylesheet" href="first-person.css">
+<link rel="stylesheet" href="atlas.css?v=2">
+<link rel="stylesheet" href="panels.css?v=2">
+<link rel="stylesheet" href="walk.css?v=2">
+<link rel="stylesheet" href="lighting.css?v=2">
+<link rel="stylesheet" href="first-person.css?v=2">
+<link rel="stylesheet" href="combat.css?v=2">
+<link rel="stylesheet" href="campaign.css?v=2">
 </head>
 <body>
 <header>
   <div class="identity"><img src="mark.svg" alt="" width="36" height="36"><h1>Gunman Chronicles</h1><span>Level Atlas</span></div>
   <div class="header-actions">
+    <button id="playLevel" data-action="combat" title="Play this level (K)" aria-label="Play level"><i data-icon="crosshair"></i><span>Play</span></button>
     <button data-action="walk" id="walkToggle" aria-pressed="false" title="Toggle walkthrough (W)" aria-label="Walkthrough"><i data-icon="route"></i><span>Walkthrough</span></button>
     <button data-action="lighting" id="lightingToggle" class="plain" aria-expanded="false" aria-controls="lightingPanel" title="Lighting (D)" aria-label="Lighting"><i data-icon="sun"></i><span>Lighting</span></button>
     <button data-action="search" id="openSearch" title="Find an entity (/)"><i data-icon="search"></i><span>Search entities</span><kbd>/</kbd></button>
@@ -161,11 +164,60 @@
     <div id="hover" hidden></div>
     <div id="floatingMessage" role="status" hidden></div>
     <div id="personUI" hidden>
+      <div id="combatHUD" hidden>
+        <canvas id="fireFX"></canvas>
+          <div id="objective" hidden><small id="bossTitle"></small><div id="bossTrack"><i></i></div><strong id="bossGoal"></strong></div>
+          <div id="storyCaption" hidden></div>
+          <button id="filmSkip" data-fp="skip" hidden>Skip scene <kbd>Enter</kbd></button>
+          <div id="protection" hidden>Invincible · I</div>
+        <div id="healthPanel" class="combat-panel">
+          <div class="vital"><svg viewBox="0 0 24 24"><path d="M8 2h8v6h6v8h-6v6H8v-6H2V8h6z"/></svg><b id="hitPoints">100</b><div><small>Health</small><div class="meter"><i id="healthBar"></i></div></div></div>
+          <div class="vital shield"><svg viewBox="0 0 24 24"><path d="M3 5 12 2 21 5V11Q21 18 12 22Q3 18 3 11Z"/></svg><b id="armorPoints">50</b><div><small>Armor</small><div class="meter"><i id="armorBar"></i></div></div></div>
+        </div>
+        <button id="ammoPanel" class="combat-panel" data-fp="loadout" title="Weapons and controls (Tab)">
+          <span><small id="fireMode"></small><strong id="weaponName"></strong></span>
+          <span class="rounds"><b id="rounds"></b><span id="reserve"></span></span>
+          <i id="loadProgress"></i>
+        </button>
+        <div id="combatPrompt"></div>
+        <div id="fightTouch"><button id="triggerButton" aria-label="Fire"><i data-icon="crosshair"></i></button><button data-fp="reload">R</button><button data-fp="mode">Q</button></div>
+        <div id="playerDown" class="battle-overlay" hidden><div><small>Run interrupted</small><h2>Downed</h2><p id="cause"></p><button data-fp="respawn">Retry checkpoint <kbd>X</kbd></button><button data-fp="quit">Atlas</button></div></div>
+        <div id="combatMenu" class="battle-overlay" hidden>
+          <section>
+            <div class="battle-title"><div><small id="runStats"></small><h2>Combat paused</h2></div><button class="resume-combat" data-fp="unpause">Resume <kbd>Tab</kbd></button></div>
+              <div class="loadout-grid">
+                <div><small>Loadout</small><div id="armory"></div></div>
+                <div id="workbench">
+                  <small>Weapon customization</small><h3 id="benchName"></h3>
+                  <div id="configRows"></div><p id="weaponTips"></p>
+                  <button data-fp="defaults">Restore weapon defaults</button>
+                </div>
+              </div>
+            <div id="combatDifficulty" role="group" aria-label="Incoming damage">
+              <span>Incoming damage</span>
+              <button data-fp="difficulty" data-slot="0">Light</button>
+              <button data-fp="difficulty" data-slot="1">Standard</button>
+              <button data-fp="difficulty" data-slot="2">Heavy</button>
+                <button id="godMode" data-fp="god" aria-pressed="false">Invincible <kbd>I</kbd></button>
+            </div>
+            <p><b>WASD</b> Move &nbsp; <b>Shift</b> Run &nbsp; <b>Space</b> Jump &nbsp; <b>C</b> Crouch &nbsp; <b>E</b> Use or exit &nbsp; <b>F</b> Light</p>
+            <p><b>Left click / Z</b> Fire &nbsp; <b>Right click / Q</b> Change mode &nbsp; <b>R</b> Reload &nbsp; <b>1–8 / Wheel</b> Switch weapons</p>
+            <p><b>G</b> Follow route until contact &nbsp; <b>X</b> Retry checkpoint &nbsp; <b>P</b> Return to atlas</p>
+              <p><b>B</b> Customize &nbsp; <b>I</b> Invincibility &nbsp; <b>E</b> Board a tank or gun &nbsp; <b>Space</b> Exit &nbsp; <b>C</b> Machine guns</p>
+            <div class="battle-actions">
+              <button data-fp="save">Save checkpoint</button><button id="savedRun" data-fp="resume" hidden></button>
+              <button data-fp="campaign">Start campaign</button><button data-fp="quit">Atlas</button>
+            </div>
+          </section>
+        </div>
+      </div>
       <div class="fp-head">
         <div class="fp-area"><button data-fp="exit" title="Return to atlas (P)"><i data-icon="arrow-left"></i>Atlas</button>
           <div><small id="fpMap"></small><strong id="fpTitle"></strong></div>
         </div>
         <div class="fp-switches">
+          <button data-fp="combat" title="Toggle combat (K)" aria-label="Toggle combat"><i data-icon="crosshair"></i><span>Combat</span></button>
+          <button data-fp="sound" aria-pressed="true" title="Toggle audio (M)" aria-label="Sound"><i data-icon="activity"></i><span>Sound</span></button>
           <button data-fp="lamp" aria-pressed="false" title="Toggle personal light (F)" aria-label="Light"><i data-icon="sun"></i><span>Light</span></button>
           <button data-fp="fly" aria-pressed="false" title="Free flight through walls (V)" aria-label="Fly"><i data-icon="move-3d"></i><span>Fly</span></button>
           <button data-fp="help" aria-expanded="false" title="Controls and playback details (H)" aria-label="Controls"><i data-icon="keyboard"></i><span>Controls</span></button>
@@ -178,10 +230,10 @@
           <dt>Run / crouch</dt><dd>Shift / C</dd><dt>Jump or climb</dt><dd>Space</dd>
           <dt>Use or open</dt><dd>E</dd><dt>Guide me / stop</dt><dd>G</dd>
           <dt>Replay / skip</dt><dd>R / [ ]</dd><dt>Fly / rise / descend</dt><dd>V / Space / C</dd>
-          <dt>Flashlight</dt><dd>F</dd><dt>Hide interface</dt><dd>U</dd><dt>Return to atlas</dt><dd>P</dd>
+          <dt>Light / sound</dt><dd>F / M</dd><dt>Hide interface</dt><dd>U</dd><dt>Return to atlas</dt><dd>P</dd>
         </dl>
         <p>The guide follows the estimated route, with cuts across uncertain gaps. Move to take control. Choose a stop to restart just before it.</p>
-        <p>Map signals and character animations approximate each scene. This silent preview omits combat and dialogue audio.</p>
+        <p>Scene previews use map signals, original voices and character animations. Press <b>K</b> to switch to combat at this stop. Combat uses its own enemy AI, damage and browser checkpoints.</p>
         <button data-fp="help">Resume</button>
       </div>
       <div class="fp-reticle"></div>
@@ -234,6 +286,7 @@
       <tr><td>Browse levels / Find entity</td><td>L / forward slash</td></tr>
       <tr><td>Toggle walkthrough</td><td>W</td></tr>
       <tr><td>Walk through the level in first person</td><td>P</td></tr>
+      <tr><td>Play the level with combat</td><td>K</td></tr>
       <tr><td>Lighting controls</td><td>D</td></tr>
       <tr><td>Previous / next stop</td><td>[ and ]</td></tr>
       <tr><td>Toggle sidebar / Close selection</td><td>B / Escape</td></tr>
@@ -252,15 +305,17 @@
     <p>Trigger zones show physical volumes. Point triggers such as relays are in Logic &amp; paths. Transitions have their own layer. Choose All trigger records under Entities to inspect all three together. Encounters include actors, spawners, mounted guns and mines.</p>
     <p>The Guide lists starts, transitions and event setups. Select a trigger to see its volume and follow named links. A line marks a reference, not a walking route. Cue times are relative to the activation of each controller. Conditions, redirects, delays and game code can change what happens.</p>
     <h3>What the files contain</h3>
-    <p>The atlas reconstructs compiled surfaces, brush models and entity records. Original editor brushes and construction history are unavailable. Some models are inferred from the entity class. The first-person preview approximates movement and event timing. Audio cues appear as text.</p>
+    <p>The atlas reconstructs compiled surfaces, brush models and entity records. The engine’s original editing brushes and construction history are absent. Studio models are static previews and sample nearby floor lighting where available. Where the map supplies no filename, some models are inferred from the class. Play uses original audio and animation with browser simulations for combat, physics and scripted events. Some sequences, vehicle controls and enemy behavior differ from the original.</p>
     <p>Use the map browser for the full collection. The arrow buttons follow catalog order. Follow the blue transitions for actual level connections, including branches and return trips.</p>
   </div>
 </dialog>
-<script src="icons.js"></script><script src="data.js"></script><script src="models.js"></script><script src="lighting.js"></script><script src="render.js"></script>
-<script src="catalog.js"></script><script src="load.js"></script><script src="app.js"></script>
-<script src="routes.js"></script><script src="inspect.js"></script><script src="walkthrough.js"></script>
-<script src="hulls.js"></script><script src="playback.js"></script><script src="journey.js"></script>
-<script src="first-person.js"></script>
-<script src="markers.js"></script><script src="light-controls.js"></script><script src="controls.js"></script>
+<script src="icons.js?v=2"></script><script src="data.js?v=2"></script><script src="models.js?v=2"></script><script src="lighting.js?v=2"></script><script src="render.js?v=2"></script>
+<script src="catalog.js?v=2"></script><script src="equipment.js?v=2"></script><script src="load.js?v=2"></script><script src="app.js?v=2"></script>
+<script src="routes.js?v=2"></script><script src="inspect.js?v=2"></script><script src="walkthrough.js?v=2"></script>
+<script src="sounds.js?v=2"></script><script src="audio.js?v=2"></script>
+<script src="hulls.js?v=2"></script><script src="playback.js?v=2"></script><script src="journey.js?v=2"></script>
+<script src="workbench.js?v=2"></script><script src="vehicles.js?v=2"></script><script src="campaign.js?v=2"></script><script src="bosses.js?v=2"></script>
+<script src="enemies.js?v=2"></script><script src="combat.js?v=2"></script><script src="arms.js?v=2"></script><script src="combat-ui.js?v=2"></script><script src="first-person.js?v=2"></script>
+<script src="markers.js?v=2"></script><script src="light-controls.js?v=2"></script><script src="controls.js?v=2"></script>
 </body>
 </html>
