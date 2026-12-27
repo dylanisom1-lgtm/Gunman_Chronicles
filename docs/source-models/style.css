@@ -5,7 +5,7 @@
   -webkit-font-smoothing:antialiased;font-synthesis:none;
 }
 *{box-sizing:border-box}
-/* The catalog works before the user grants access to geometry. */
+/* Keep the record and map references available while the 3D model loads. */
 body:not(.catalog) #catalogCard,.catalog :is(#identity,#tools,#axes,#emptyStage,#blendBar,.guide,#player,#tabs,#reset,#stage>canvas){display:none!important}
 .catalog #stage{background:radial-gradient(ellipse at 50% 37%,#fafaf7 0%,#efefeb 70%,#e8e9e4)}
 #catalogCard{display:flex;height:100%;padding:18px;overflow:auto;text-align:center;background-image:radial-gradient(#5662561a .8px,transparent 1px);background-size:16px 16px}
@@ -19,10 +19,13 @@ body:not(.catalog) #catalogCard,.catalog :is(#identity,#tools,#axes,#emptyStage,
 #recordStats>div+div{border-left:1px solid #cbcdc8}
 #recordStats dd{font:600 20px/1.3 var(--mono);margin:0}
 #recordStats dt{color:#5d6361;font-size:12px}
-#choose{min-height:42px;font-size:14px;padding-inline:20px}
-#catalogCard .howto,#catalogCard .privacy{font-size:13px;line-height:1.5;color:#464d4b;margin-top:15px}
-#catalogCard .privacy{font-size:12px;color:#5d6361;margin-top:4px}
-#catalogCard .link{font-size:inherit;color:#ab3b0b}
+#retry{min-height:40px;font-size:14px;padding-inline:20px;margin-top:12px}
+#loadingModel{font-size:14px;line-height:1.5;color:#464d4b}
+#catalogCard:has(#retry[hidden]) #loadingModel::before{content:"";display:inline-block;vertical-align:-3px;width:14px;height:14px;border-radius:50%;border:2px solid #c9ccc5;border-top-color:var(--orange);margin-right:9px}
+@media(prefers-reduced-motion:no-preference){
+  #loadingModel::before{animation:loading .8s linear infinite}
+}
+@keyframes loading{to{transform:rotate(1turn)}}
 .catalog #notice{top:16px}
 .asset .glyph{display:grid;place-items:center;color:#787d78}
 .asset.active .glyph{background:#f8dfca;color:#bb460f}
@@ -37,7 +40,7 @@ body:not(.catalog) #catalogCard,.catalog :is(#identity,#tools,#axes,#emptyStage,
   header .slash,header .product{display:none}
 }
 @media(max-width:490px){
-  #folder span,.brand strong{display:none}
+  #returnGuide span,.brand strong{display:none}
   header .brand strong{display:block;font-size:14px}
   #catalogCard{padding-inline:10px}
 }
@@ -116,7 +119,10 @@ select{appearance:none;width:100%;height:100%;padding:0 27px 1px 11px;font-weigh
 .asset.active{background:#fff0e6;border-color:#ffd0b4}
 .asset .open{min-width:0;flex:1;padding:8px 6px 8px 9px;justify-content:start;gap:12px;text-align:left}
 .asset img,.thumb{display:block;width:50px;height:50px;object-fit:contain;flex:none;border-radius:6px;background:linear-gradient(140deg,#f3f3f2,#e6e7e7);padding:2px}
-.asset.active img{background:#f6dfce}
+.asset.active :is(img,.sheet){background:#f6dfce}
+.asset .sheet{display:grid;place-items:center}
+.asset .sheet i{height:100%;aspect-ratio:1;background-size:500% 500%;background-repeat:no-repeat}
+.tiles .asset .sheet{width:100%;height:88px}
 .asset .label{min-width:0;display:flex;flex-direction:column;gap:3px}
 .label b,.label small,.cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
 .label b{font-size:13.5px;letter-spacing:-.15px;font-weight:600}
@@ -354,7 +360,7 @@ dialog::backdrop{background:#161b2070;backdrop-filter:blur(2px)}
 .keys b{font-weight:550;color:#64686c}
 @media(min-width:1650px){
   :root{--pad:24px;--head:68px}
-  .asset img{width:57px;height:57px}
+  .asset img,.asset .thumb{width:57px;height:57px}
   .partline{padding:13px 0}
   .thumb{width:54px;height:54px}
   #player{padding:21px 30px 23px}
@@ -448,7 +454,7 @@ dialog::backdrop{background:#161b2070;backdrop-filter:blur(2px)}
   .thumb{height:38px;width:38px}
   .trackrow{margin-top:9px}
   #player{padding-top:11px;padding-bottom:12px}
-  .asset img{width:44px;height:44px}
+  .asset img,.asset .thumb{width:44px;height:44px}
 }
 @media(max-height:520px){
   #player{display:flex;align-items:center;gap:20px}

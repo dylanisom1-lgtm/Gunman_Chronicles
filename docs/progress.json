@@ -193,6 +193,15 @@
   ],
   "updates": [
     {
+      "id": "source-models-web",
+      "date": "2026-12-27",
+      "type": "Research",
+      "title": "Explore all 299 models in the browser",
+      "detail": "The guide now loads the selected 3D model with its textures, rig and animation sequences. Browse 155 animated models and 144 models with static poses. No game installation is required.",
+      "milestone": "assessment",
+      "chapter": "source-models"
+    },
+    {
       "id": "source-models",
       "date": "2026-12-27",
       "type": "Research",

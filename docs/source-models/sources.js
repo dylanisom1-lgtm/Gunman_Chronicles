@@ -1,9 +1,36 @@
-// Only names from the catalog can open a file through the folder picker.
-// File objects and directory handles live in this tab and are never persisted.
+// The guide requests only published project IDs. The separate file picker
+// reads a local folder in this tab and never uploads its contents.
 (function(root){
 'use strict';
 const {models,maps}=root.Library;
 const extras={player:'playert.mdl',w_gauss:'w_gausst.mdl',w_grenade:'w_grenadet.mdl'};
+function guide(){
+  const byId=new Map(models.map(x=>[x.id,x]));
+  return {
+    hosted:true,models,banks:new Map(Object.entries(extras)),
+    async getModel(id,signal){
+      const entry=byId.get(id);
+      if(!entry)throw Error('Unknown model.');
+      const response=await fetch('./projects/'+encodeURIComponent(id)+'.zip',{
+        mode:'same-origin',credentials:'omit',redirect:'error',signal
+      });
+      if(!response.ok)throw Error('Model download failed ('+response.status+').');
+      const bytes=new Uint8Array(await response.arrayBuffer());
+      if(signal?.aborted)throw signal.reason;
+      const files=await Binary.unzip(bytes);
+      if(signal?.aborted)throw signal.reason;
+      const {model}=Project.reconstruct(files);
+      if(model.internal!==entry.file||model.sequences.length!==entry.seqs||
+         model.textures.length!==entry.textures||model.bones.length!==entry.bones)
+        throw Error('Model data differs from the catalog. Refresh the guide.');
+      if(files['bank.json']){
+        const list=JSON.parse(Binary.text(files['bank.json']));
+        model.extraTextures=list.map(t=>Project.readBMP(t,files['bank/'+t.id+'.bmp']));
+      }
+      return model;
+    }
+  };
+}
 const known=new Set([...models.flatMap(x=>[x.file,x.side]),...Object.values(extras)].filter(Boolean).map(n=>n.toLowerCase()));
 const subdirs=new Set();
 for(const path of known){
@@ -51,14 +78,15 @@ function library(entries){
     if(file.size>64*1024*1024)throw Error(name+' exceeds the 64 MB file limit.');
     return new Uint8Array(await file.arrayBuffer());
   }
+  function getBytes(id){
+    const item=byId.get(id);
+    if(!item)throw Error('Model unavailable in this folder.');
+    return Promise.all([read(item.file),item.side?read(item.side):null]);
+  }
   return {
-    models:included,banks,missing,
+    hosted:false,models:included,banks,missing,getBytes,
     readBank:id=>read(banks.get(id)),
-    getBytes(id){
-      const item=byId.get(id);
-      if(!item)throw Error('Model unavailable in this folder.');
-      return Promise.all([read(item.file),item.side?read(item.side):null]);
-    }
+    getModel:async id=>Studio.read(...await getBytes(id))
   };
 }
 function references(){
@@ -68,5 +96,5 @@ function references(){
   }
   return rows.map(row=>row.map(s=>'"'+String(s).replace(/"/g,'""')+'"').join(',')).join('\r\n')+'\r\n';
 }
-root.Sources={fromFiles,fromDirectory,references};
+root.Sources={guide,fromFiles,fromDirectory,references};
 })(window);

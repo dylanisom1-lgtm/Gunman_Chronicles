@@ -1,5 +1,5 @@
-// One independent GLB per installed model. Only the completed ZIP entries
-// or the current folder write are retained between models.
+// One independent GLB per library model. Keep the download queue small and
+// write files in catalog order even if network requests finish out of order.
 (function(root){
 'use strict';
 function paths(models){
@@ -30,16 +30,22 @@ async function writeFile(dir,name,bytes){
     await stream.abort().catch(()=>{});throw err;
   }
 }
-async function run({models,getBytes,folder=null,alternates=true,motion=false,signal,progress}){
+async function run({models,getModel,folder=null,alternates=true,motion=false,signal,progress}){
   const names=paths(models),zip=folder?null:new Binary.ZipWriter();
-  let size=0,done=0;
+  let size=0,done=0,next=0;
+  const queue=[];
   for(const [i,item] of models.entries()){
     if(signal.aborted)break;
     progress({done,name:names[i],size});
     try{
-      const source=await getBytes(item.id);
+      while(next<models.length&&queue.length<4){
+        const id=models[next++].id;
+        queue.push(getModel(id,signal).then(model=>({model}),error=>({error})));
+      }
+      const {model,error}=await queue.shift();
       if(signal.aborted)break;
-      const model=Studio.read(...source),state=Studio.defaults(model);
+      if(error)throw error;
+      const state=Studio.defaults(model);
       state.motion=motion;
       const bytes=exportGLB(model,state,item.name,'all',{alternates});
       if(folder)await writeFile(folder,names[i],bytes);

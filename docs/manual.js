@@ -187,13 +187,13 @@ function sourceModelsView(c,section,marker){
   return `<article class="source-models">
     ${studyHeader(c,'')}
     <div class="model-tools">
-      <p>Browse the catalog or open <strong>rewolf/models</strong> for 3D. Your files stay on this device.</p>
+      <p>Choose any of 299 models. Drag to orbit, scroll to zoom and press <strong>Space</strong> to pause or play.</p>
       <div class="actions">
         ${document.fullscreenEnabled?'<button class="text-btn" data-model-fullscreen>'+icon('monitor')+'Full screen</button>':''}
-        <a class="text-btn" data-model-tab href="./source-models/${selected}" target="_blank" rel="noopener">Open in new tab ↗</a>
+        <a class="text-btn" data-model-tab href="./source-models/?v=2${selected}" target="_blank" rel="noopener">Open in new tab ↗</a>
       </div>
     </div>
-    <iframe id="model-studio" title="Source Models · Model Studio" src="./source-models/${selected}" allowfullscreen></iframe>
+    <iframe id="model-studio" title="Source Models · Model Studio" src="./source-models/?v=2${selected}" allowfullscreen></iframe>
     <div class="model-notes">${c.sections.map(s=>`<section id="${sectionId(s)}" class="passage">
       <div class="line">${tag(s[0])}${sectionShare(c.id,sectionId(s),s[1])}</div>
       <h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></section>`).join('')}</div>

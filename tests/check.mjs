@@ -375,13 +375,14 @@ assert(phases[0].chapters.includes(source.id)&&phases[1].chapters.includes(sourc
 assert(updates.some(u=>u.chapter===source.id));
 const viewer=read('source-models/index.html');
 assert.match(read('manual.js'),/src="\.\/source-models\//);
-assert(viewer.includes("connect-src 'none'")&&viewer.includes('webkitdirectory'));
-for(const [,asset] of viewer.matchAll(/(?:src|href)="([^"]+)"/g)){
+assert(viewer.includes("connect-src 'self'")&&viewer.includes('webkitdirectory'));
+for(const [,url] of viewer.matchAll(/(?:src|href)="([^"]+)"/g)){
+  const asset=url.split('?')[0];
   assert.match(asset,/^[\w.-]+$/);
   assert(existsSync(path('source-models/'+asset)),asset);
   if(asset.endsWith('.js'))new Script(read('source-models/'+asset));
 }
-for(const name of readdirSync(path('source-models/')))assert.match(name,/\.(js|html|css|svg|txt)$/);
+for(const name of readdirSync(path('source-models/')))assert.match(name,/^projects$|\.(js|html|css|svg|txt)$/);
 const studio={window:{}};
 for(const file of ['catalog','sources'])new Script(read('source-models/'+file+'.js')).runInNewContext(studio);
 const {Library,Sources}=studio.window;
@@ -409,6 +410,10 @@ assert.throws(()=>Sources.fromFiles([mockFile('w_crowbar.mdl')]),/w_crowbart\.md
 assert.throws(()=>Sources.fromFiles([mockFile('other/bandit.mdl')]),/No matching models/);
 assert.equal(Sources.fromFiles([mockFile('BANDIT.MDL')]).models.length,1);
 assert.match(Sources.references(),/gunmantrooper\.mdl/);
+const published=readdirSync(path('source-models/projects/'));
+const packages=Array.from(models,m=>m.id+'.zip');
+const sheets=Array.from({length:Math.ceil(models.length/25)},(_,i)=>'preview-'+i+'.webp');
+assert.deepEqual(published.sort(),[...packages,...sheets].sort());
 console.log('Source Models catalog, viewer files and folder selection checked.');
 for (const file of ['manual.css','index.html','assets/title.svg','assets/badge.svg','assets/frontier.webp']) assert(existsSync(path(file)),file);
 console.log(phases.length+' phases, '+chapters.length+' chapters, '+milestones.length+' milestones and '+updates.length+' updates checked.');

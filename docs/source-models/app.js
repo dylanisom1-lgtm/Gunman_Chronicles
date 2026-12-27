@@ -15,7 +15,8 @@ for(const e of $$('[data-i]')){
   if(e.title)e.setAttribute('aria-label',e.title);
 }
 const {models:catalog,maps}=Library;
-let models=catalog,source=null;
+let models=catalog,source=Sources.guide(),loading;
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const typeIcons={Character:'UserRound',Creature:'Bone',Weapon:'Crosshair',Machine:'Settings',Vehicle:'Orbit',Item:'Package',Prop:'Box',Debris:'Shapes'};
 const panel=$('#panel'),results=$('#results'),modal=$('#dialog');
 const viewer=new Viewer($('#stage'),pick);
@@ -99,7 +100,8 @@ function thumbnail(model,obj){
   camera.fit(scene,160,160,.88);
   return URL.createObjectURL(new Blob([B.png(160,160,R.raster(scene,camera))],{type:'image/png'}));
 }
-// Decode thumbnails only for visible records, from the selected directory.
+// Load a small preview sheet for nearby rows. The project's mesh and
+// animation data are fetched only when the model is opened or exported.
 const previews=new IntersectionObserver(entries=>{
   for(const {isIntersecting,target} of entries){
     if(!isIntersecting||!target.isConnected)continue;
@@ -110,9 +112,15 @@ const previews=new IntersectionObserver(entries=>{
 },{root:results,rootMargin:'120px'});
 async function preview(el,obj,folder){
   try{
-    const bytes=await folder.getBytes(obj.id);
+    if(folder.hosted){
+      const index=catalog.indexOf(obj),tile=document.createElement('i');
+      tile.style.backgroundImage='url("projects/preview-'+Math.floor(index/25)+'.webp")';
+      tile.style.backgroundPosition=(index%5)*25+'% '+(Math.floor(index/5)%5)*25+'%';
+      el.className='thumb sheet';el.replaceChildren(tile);return;
+    }
+    const model=await folder.getModel(obj.id);
     if(!el.isConnected||source!==folder)return;
-    obj.thumbnail=thumbnail(S.read(...bytes),obj);
+    obj.thumbnail=thumbnail(model,obj);
     const img=new Image();img.alt='';img.src=obj.thumbnail;el.replaceWith(img);
   }catch{
     // Keep the category icon. Opening the model reports the specific error.
@@ -120,8 +128,12 @@ async function preview(el,obj,folder){
 }
 function record(obj){
   item=obj;m=null;s=null;
+  viewer.model=null;
   clearURLs();closeDrawer();document.body.classList.remove('expanded');
   document.body.classList.add('catalog');
+  $('#notice').hidden=true;
+  $('#retry').hidden=true;
+  $('#loadingModel').textContent='Loading 3D model…';
   $('#export').disabled=true;
   $('#recordType').textContent=obj.type+'  /  '+(catalog.indexOf(obj)+1).toString().padStart(3,'0');
   $('#recordName').textContent=obj.name;
@@ -150,12 +162,13 @@ async function mount(folder){
     delete obj.thumbnail;snapshot.delete(obj.id);
   }
   source=folder;models=folder.models;
-  $('#sourceStatus').textContent=models.length+' of '+catalog.length+' models';
+  $('#sourceStatus').textContent=folder.hosted?'Field guide':models.length+' local models';
+  $('#returnGuide').hidden=folder.hosted;
   typeOptions();resetFilters();closeDrawer();playing(false);
-  record(target);
+  item=m=s=null;
   await load(target);
   revealSelection();
-  if(!m)return;
+  if(!m||folder.hosted)return;
   const suffix=folder.missing?' Missing '+folder.missing.side+'.':'';
   notice(models.length+' of '+catalog.length+' models available.'+suffix);
 }
@@ -170,15 +183,13 @@ async function chooseFolder(){
     else if(err.name!=='AbortError')fail(err);
   }
 }
-$('#choose').onclick=$('#folder').onclick=chooseFolder;
+$('#returnGuide').onclick=()=>mount(Sources.guide());
+$('#retry').onclick=()=>load(item);
 $('#directory').onchange=async e=>{
   const input=e.target;
   try{if(input.files.length)await mount(Sources.fromFiles(input.files));}
   catch(err){fail(err);}
   finally{input.value='';}
-};
-$('#oneFile').onclick=()=>{
-  const input=$('#file');input.accept='.mdl';input.multiple=true;input.click();
 };
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-references]'))save('Gunman-level-references.csv',Sources.references(),'text/csv;charset=utf-8');
@@ -193,19 +204,25 @@ function copyState(state){
 async function load(obj,reset=false){
   if(!obj||(!reset&&item===obj&&m))return;
   const transaction=++requested;playing(false);
+  loading?.abort();
+  loading=new AbortController();
   try{
-    if(!obj.model&&!source){
-      if(item&&s)snapshot.set(item.id,copyState(s));
-      record(obj);return;
-    }
-    const model=obj.model||(obj===item&&m?m:S.read(...await source.getBytes(obj.id)));
+    if(item&&s&&!reset)snapshot.set(item.id,copyState(s));
+    const current=obj.model||(obj===item&&m);
+    if(!current)record(obj);
+    const model=current||await source.getModel(obj.id,loading.signal);
     if(transaction!==requested)return;
     const initial=obj.state||S.defaults(model);
     if(!initial.variants.length||!model.bones.length||!model.skins.length)throw Error('This file contains no drawable geometry');
-    if(item&&s&&!reset)snapshot.set(item.id,copyState(s));
     if(reset)snapshot.delete(obj.id);
     clearURLs();item=obj;m=model;original=initial;
     s=copyState(snapshot.get(obj.id)||original);
+    const startMotion=source.hosted&&!obj.model&&!reset&&!snapshot.has(obj.id)&&!reducedMotion.matches;
+    if(startMotion&&m.sequences[s.seq]?.frames===1){
+      const first=m.sequences.findIndex(q=>q.frames>1&&/^idle/i.test(q.name));
+      const moving=first>=0?first:m.sequences.findIndex(q=>q.frames>1);
+      if(moving>=0)s.seq=moving;
+    }
     document.body.classList.remove('catalog');
     $('#export').disabled=false;
     $('#panelTitle').textContent='Inspector';
@@ -218,8 +235,16 @@ async function load(obj,reset=false){
     selectRow();
     viewer.load(m,s,item);syncButtons();updateSequences();inspect(true);
     $('#notice').hidden=true;
+    if(startMotion)playing(true);
     if(reset)notice('Model and view reset');
-  }catch(e){if(transaction===requested)fail(e);}
+  }catch(e){
+    if(transaction!==requested)return;
+    if(!obj.model){
+      record(obj);
+      $('#loadingModel').textContent=source.hosted?'Could not open this model. Check your connection and try again.':e.message;
+      $('#retry').hidden=false;
+    }else fail(e);
+  }
 }
 function setMode(){
   const mode=$('#mode').value;viewer.opts.mode=mode;
@@ -409,7 +434,7 @@ function textures(){
     <div class="texture-grid">${m.textures.map(t=>`<button class="texture${s.overrides[t.id]?' edit':''}" data-texture="${t.id}">
     <img alt="" src="${imageURL(t.id)}"><b class="cut">${esc(t.name)}</b><small>${t.w} × ${t.h}${s.overrides[t.id]?' · Edited':''}</small></button>`).join('')}</div>
     ${skinRow()}</div><div class="block"><button class="button" id="pack">${icon('Download')}Texture pack</button></div>
-    ${bank?`<div class="block">${head('Separate texture bank')}<p class="meta">This model uses its embedded textures. The installation also includes a separate set.</p>
+    ${bank?`<div class="block">${head('Separate texture bank')}<p class="meta">This model uses its embedded textures. You can also inspect the separate set.</p>
     <button class="link" style="margin-top:8px" id="bank">${icon('Images')}Browse ${esc(bank)}</button></div>`:''}`;
 }
 function rig(){
@@ -542,9 +567,9 @@ function texturePack(set=m.textures.map(t=>texture(t.id)),name=baseName()){
   save(name+'-textures.zip',B.zip(files),'application/zip');
 }
 async function bankDialog(){
-  const id=item.id,bank=source.banks.get(id),data=await source.readBank(id);
-  if(item.id!==id)return;
-  const tex=S.materialTable(S.reader(data)).textures;
+  const id=item.id,bank=source.banks.get(id);
+  const tex=m.extraTextures||S.materialTable(S.reader(await source.readBank(id))).textures;
+  if(item?.id!==id)return;
   const url=t=>{
     const key='bank'+t.id;
     if(!texURLs.has(key))texURLs.set(key,URL.createObjectURL(new Blob([B.png(t.w,t.h,R.rgba(t))],{type:'image/png'})));
@@ -621,8 +646,8 @@ function closeDialog(){if(batchController)cancelBatch();else modal.close();}
 function batchPage(){
   const picker=typeof window.showDirectoryPicker==='function';
   return `<section id="batchPage" hidden>
-    <h3 class="batch-title">${icon('Boxes')}Export ${models.length} folder model${models.length===1?'':'s'}</h3>
-    <p>Each GLB includes the original model, embedded textures, skeleton and all animation tracks. The batch uses the selected folder and ignores filters, imports and edits.</p>
+    <h3 class="batch-title">${icon('Boxes')}Export ${models.length} ${source.hosted?'guide':'local'} model${models.length===1?'':'s'}</h3>
+    <p>Each GLB includes the model’s textures, skeleton and all animation tracks. The batch ignores filters, imports and edits. ${source.hosted?'The full collection downloads about 28 MB of source data.':''}</p>
     <div class="batch-settings">${toggle('Include alternate parts and skins','alternates',true)}
     <small>Additional scenes share the same rig. Turn this off for editors that display all scenes at once.</small>
     ${toggle('Apply linear movement','travel',false)}
@@ -660,7 +685,7 @@ async function startBatch(toFolder){
       </div><p>${folder?'Saving individual GLBs in '+esc(folder.name)+'. Stopping keeps completed files.':'Preparing one ZIP on this device. Keep this tab open until the download starts.'}</p>
       <div class="row"><span class="spacer"></span><button class="button" id="cancelBatch">Cancel</button></div>`);
     $('#cancelBatch').onclick=cancelBatch;
-    const result=await Batch.run({models,getBytes:source.getBytes,folder,alternates,motion,signal:controller.signal,progress({done,name,size}){
+    const result=await Batch.run({models,getModel:source.getModel,folder,alternates,motion,signal:controller.signal,progress({done,name,size}){
       completed=done;
       $('#batchCount').textContent=done+' of '+count+' models';
       $('#batchBar').value=done;$('#batchPercent').textContent=Math.floor(100*done/count)+'%';
@@ -756,8 +781,6 @@ $('#export').onclick=()=>{
   }
   $('#currentExport').onclick=()=>switchScope('current');
   $('#referenceExport').onclick=()=>switchScope('reference');
-  $('#batchExport').disabled=!source;
-  if(!source)$('#batchExport').title='Open a models folder to enable batch export';
   $('#batchExport').onclick=()=>switchScope('batch');
   setupReference();
   $('#batchZip').onclick=()=>startBatch(false);
@@ -788,11 +811,13 @@ $('#export').onclick=()=>{
   };
 };
 function importDialog(){
-  dialog('Import model',`<p>Open a project ZIP to reconstruct the model from its meshes, rig, animation channels and indexed textures.</p>
+  dialog('Import model',`<p>The guide includes all 299 models. You can also open your own files on this device.</p>
     ${choice('zip','FileArchive','Reconstruct project','Choose an exported project ZIP, including any edits.')}
     ${choice('mdl','FileBox','Open Studio MDL','Select a version 10 MDL. Include the T.mdl file if textures are stored separately.')}
+    ${choice('folder','FolderOpen','Open local folder','Switch to models from your own installation. Choose Guide models to return. Save edits before switching.')}
     <p>You can also drop files into the workspace. Imports stay in this tab until you reload.</p>`);
   for(const el of $$('[data-choice]'))el.onclick=()=>{
+    if(el.dataset.choice==='folder'){modal.close();chooseFolder();return;}
     const input=$('#file');input.accept='.'+el.dataset.choice;input.multiple=el.dataset.choice==='mdl';input.click();
   };
 }
@@ -830,11 +855,11 @@ function openRaw(names){
 $('#file').onchange=e=>{importFiles(Array.from(e.target.files));e.target.value='';};
 window.addEventListener('dragover',e=>e.preventDefault());
 window.addEventListener('drop',e=>{e.preventDefault();if(!batchController)importFiles(e.dataTransfer.files);});
-$('#help').onclick=()=>dialog('Model Studio',`<p>Browse ${catalog.length} records. To see the models in 3D, choose Open folder and select Gunman, rewolf or its models folder. You can also import a single MDL and its companion texture file. Files stay on your device. Save your edits before leaving the chapter.</p>
+$('#help').onclick=()=>dialog('Model Studio',`<p>Select any of the ${catalog.length} models to open it here. Use the animation menu below the model to choose a sequence. Single-frame poses have no playback. Import lets you open your own MDL, project ZIP or folder on this device. Save edits before leaving the chapter.</p>
   <h3>Take a model apart</h3><p>Use the exploded view slider, or click a part to reveal its meshes. Use the eye to hide a mesh or the focus icon to isolate it. Reassemble restores visibility. A part’s second line selects its variant.</p>
   <h3>Rebuild and export</h3><p>Choose Export and Editable project. Edit the components described in the ZIP, then import the ZIP. Download a rebuilt MDL or a rigged GLB. Changes stay in memory until you reload.</p>
   <h3>Reference ZIP</h3><p>Choose Export → Reference ZIP for a single model and animation. Select the clip by its sequence number. The package contains a rigged SK_ GLB and an Unreal Engine 5 import guide.</p>
-  <h3>Batch export</h3><p>Open a folder, then choose Export → Batch export to save the available models as individual GLBs. Download one ZIP or choose a folder where supported. Scene zero is the default assembly.</p>
+  <h3>Batch export</h3><p>Choose Export → Batch export to save all models in the active library as individual GLBs. Download one ZIP or choose a folder where supported. Scene zero is the default assembly.</p>
   <h3>Controls</h3><div class="keys">
   ${[['Drag / Shift + drag','Orbit / pan'],['Wheel / pinch','Zoom'],['Space','Play or pause'],['← / →','Step one frame'],['B / G','Skeleton / grid'],['F / M','Frame / expand'],['L / T','Loop / camera tracking'],['/','Find a model'],['Esc','Close or clear selection']].map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join('')}</div>
   <h3>Level analysis</h3><p>All ${maps.length} maps are indexed by direct filename and inferred class matches. A spawner counts as one record. Some models are loaded dynamically and have no match.</p>

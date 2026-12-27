@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Source Models · Gunman Chronicles</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body class="catalog">
 <header>
-  <div class="brand"><img src="mark.svg" alt=""><strong>Model Studio</strong><span class="slash">/</span><span class="product" id="sourceStatus">Reference catalog</span></div>
+  <div class="brand"><img src="mark.svg" alt=""><strong>Model Studio</strong><span class="slash">/</span><span class="product" id="sourceStatus">Field guide</span></div>
   <div class="actions">
     <button id="help" class="icon" data-i="CircleHelp" title="Guide and keyboard shortcuts (?)"></button>
     <span class="divider"></span>
-    <button id="folder" class="button" data-i="FolderOpen" title="Open models folder"><span>Open folder</span></button>
+    <button id="returnGuide" class="button" data-i="Boxes" title="Return to field guide models" hidden><span>Guide models</span></button>
     <button id="import" class="button" data-i="FileInput" title="Import an MDL or project ZIP"><span>Import</span></button>
     <button id="export" class="button orange" data-i="Download" title="Export model" disabled><span>Export</span><i data-i="ChevronDown"></i></button>
   </div>
@@ -54,16 +54,15 @@
       <div class="guide"><span data-i="Orbit">Orbit</span><span data-i="Hand">Pan</span><span data-i="Mouse">Zoom</span></div>
       <div id="emptyStage"><p>No visible meshes</p><button class="button" id="showAll">Restore assembly</button></div>
       <div id="blendBar" class="toolbar" hidden></div>
-      <section id="catalogCard" aria-label="Model record">
+      <section id="catalogCard" aria-label="Model record" aria-live="polite">
         <div>
           <img class="assembly" src="assembly.svg" alt="">
           <p id="recordType"></p>
           <h1 id="recordName"></h1>
           <p id="recordFile"></p>
           <dl id="recordStats"></dl>
-          <button id="choose" class="button orange" data-i="FolderOpen">Open models folder</button>
-          <p class="howto">Choose <strong>rewolf/models</strong> to view in 3D or <button class="link" id="oneFile">open an MDL</button>.</p>
-          <p class="privacy">Files stay on your device.</p>
+          <p id="loadingModel" role="status">Loading 3D model…</p>
+          <button id="retry" class="button orange" data-i="RefreshCw" hidden>Try again</button>
         </div>
       </section>
       <div id="notice" role="status" hidden></div>
@@ -106,6 +105,6 @@
 <input type="file" id="replace" hidden accept=".png,.jpg,.jpeg,.bmp,.webp">
 <script src="icons.js"></script><script src="studio.js"></script><script src="scene.js"></script>
 <script src="binary.js"></script><script src="project.js"></script><script src="glb.js"></script>
-<script src="reference.js"></script><script src="batch.js"></script><script src="viewer.js"></script>
-<script src="catalog.js"></script><script src="sources.js"></script><script src="app.js"></script>
+<script src="reference.js"></script><script src="batch.js?v=2"></script><script src="viewer.js"></script>
+<script src="catalog.js"></script><script src="sources.js?v=2"></script><script src="app.js?v=2"></script>
 </body></html>

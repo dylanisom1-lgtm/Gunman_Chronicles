@@ -2,7 +2,7 @@
 
 [Open the field manual](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/) · [Design guide](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide) · [Milestones](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#milestones) · [Updates](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#updates)
 
-An independent fan project exploring the colonial sci-fi Western identity of Gunman Chronicles. This repository hosts a design document, a progress record and illustrated comparisons. The six reference screenshots show the original game. The new images and cover are AI-generated concept art. No playable build, extracted art, audio or level files are included.
+An independent fan project exploring the colonial sci-fi Western identity of Gunman Chronicles. This repository hosts the design document, progress record, illustrated comparisons and an interactive collection of 299 source models. The six reference screenshots and the model collection show the original game. The new illustrations and cover are AI-generated concept art. The playable build, audio and level files stay private.
 
 ## Project phases
 
@@ -15,7 +15,7 @@ The first phase with unfinished milestones is current. Early work in a later pha
 
 ## How to read it
 
-[Source Models](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/source-models) lists 299 models and their references across 72 maps. **Copy link** shares the selected record, such as the [Gunman Trooper](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/source-models/view/gunmantrooper). Choose **Open models folder** and select `rewolf/models` from your installation to view them in 3D. You can also import one MDL and its optional texture companion or reopen an editable project ZIP. Use **Export → Reference ZIP** for a single animation or **Export → Batch export** for a GLB per folder model. Save your work before navigating away. The viewer reads files in your browser and discards access when the page closes.
+[Source Models](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/source-models) opens directly in 3D with no game installation. Choose a model, select a sequence and use the timeline to inspect a pose. **Copy link** shares the selected model, such as the [Gunman Trooper](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/source-models/view/gunmantrooper). Use **Export → Reference ZIP** for a single animation or **Export → Batch export** for all 299 GLBs. **Import** also opens a personal MDL, project ZIP or local models folder. Those files and any edits stay in the tab. Save your work before navigating away.
 
 The [unified AI architecture · AI-01](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/architecture) defines how actors learn, share, decide and act. Open the [system diagram](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/architecture/owners) or [change a decision](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/architecture/trace/bridge-110). **Copy this case** preserves the selected example and its three conditions.
 
@@ -44,7 +44,7 @@ The [faction warfare study](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/
 
 ## Maintain the guide
 
-- [Model Studio](docs/source-models/) runs in the Source Models chapter. Its [catalog](docs/source-models/catalog.js) contains names, counts and aggregate level references. Keep all geometry, animations, texture banks, preview images and exports out of the repository. Run the guide checks with synthetic file entries. To exercise the renderer locally, open the preview and select your own installation.
+- [Model Studio](docs/source-models/) loads a compressed Studio project for the selected catalog ID. The [projects directory](docs/source-models/projects/) contains one ZIP per entry and 12 preview sheets. Each sheet holds 25 previews in [catalog](docs/source-models/catalog.js) order, left to right in five rows. Keep IDs stable for shared links. Run `node tests/models.mjs` with Node 22 or newer to reconstruct and check the published collection.
 
 - AI-01 uses the `architecture` chapter of [docs/chapters.json](docs/chapters.json) and the decision examples in [docs/architecture.js](docs/architecture.js). Keep example IDs and the order of each example’s three flags stable. Shared URLs encode checked as 1 and unchecked as 0. Keep acceptance test IDs stable as well. Update the version, examples, automated checks and progress log together when a rule changes. Keep evidence from a playable build separate from the examples.
 
@@ -60,4 +60,4 @@ The [faction warfare study](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/
 - Maintain the scope, deliverables, chapter links and milestone IDs in [docs/phases.json](docs/phases.json). Assign each milestone to one phase in roadmap order.
 - GitHub Pages serves the site from `main`. The root entry opens `/docs/` and preserves deep links. Publishing directly from `/docs` also works.
 - For a local preview, run `python -m http.server 8000 --bind 127.0.0.1 --directory docs` at the repository root. Visit [the local preview](http://127.0.0.1:8000/). Run `node tests/check.mjs` with Node 18 or later to check the record and links.
-- All committed files and issue comments are public. Keep installation files, licensed assets, keys, account information and machine-specific details outside this repository.
+- All committed files and issue comments are public. The published reference collection is limited to the Source Models projects and their previews. Keep installation files, other licensed assets, keys, account information and machine-specific details outside this repository.
