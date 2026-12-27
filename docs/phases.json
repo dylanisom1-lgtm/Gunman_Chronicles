@@ -28,6 +28,7 @@
       "icnus",
       "choreography",
       "original",
+      "source-models",
       "scope",
       "outpost",
       "alliance",
@@ -65,6 +66,7 @@
     "chapters": [
       "frontier",
       "concepts",
+      "source-models",
       "icnus",
       "crossing"
     ]

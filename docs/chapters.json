@@ -73,6 +73,30 @@
     ]
   },
   {
+    "id": "source-models",
+    "icon": "cube",
+    "title": "Source Models",
+    "lead": "Browse 299 models and their level references. Open local files to study movement, textures and bone structure in 3D.",
+    "milestone": "assessment",
+    "sections": [
+      [
+        "Evidence",
+        "Reading the catalog",
+        "The index covers 299 models and 1,651 animation sequences. Select a character, creature, weapon or prop to see its bone, texture and sequence counts. The Levels panel checks 72 maps. A direct match names the file. An inferred match comes from the entity class and can vary in play."
+      ],
+      [
+        "Confirmed",
+        "Opening the original models",
+        "Choose the rewolf/models folder from your installation or import one Studio MDL. Include its companion T.mdl if it stores textures separately. Drag to orbit, scroll to zoom and press Space to play. Open Rig to inspect the skeleton or Parts to isolate a mesh."
+      ],
+      [
+        "Confirmed",
+        "Saving a reference",
+        "Use Export → Reference ZIP to save one model with a chosen animation. For the whole collection, open the models folder and choose Export → Batch export. Each GLB includes the model’s textures, rig and animation tracks. Keep reference files private and build new artwork for the remake."
+      ]
+    ]
+  },
+  {
     "id": "icnus",
     "icon": "map",
     "title": "Icnus field study",

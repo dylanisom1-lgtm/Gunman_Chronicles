@@ -15,6 +15,8 @@ The first phase with unfinished milestones is current. Early work in a later pha
 
 ## How to read it
 
+[Source Models](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/source-models) lists 299 models and their references across 72 maps. **Copy link** shares the selected record, such as the [Gunman Trooper](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/source-models/view/gunmantrooper). Choose **Open models folder** and select `rewolf/models` from your installation to view them in 3D. You can also import one MDL and its optional texture companion or reopen an editable project ZIP. Use **Export → Reference ZIP** for a single animation or **Export → Batch export** for a GLB per folder model. Save your work before navigating away. The viewer reads files in your browser and discards access when the page closes.
+
 The [unified AI architecture · AI-01](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/architecture) defines how actors learn, share, decide and act. Open the [system diagram](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/architecture/owners) or [change a decision](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/architecture/trace/bridge-110). **Copy this case** preserves the selected example and its three conditions.
 
 [Signal Bend · build 01](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/architecture/signal-bend) records the first two-bandit Unreal experiment. Compare the interrupted warning with a completed call and a quiet reversal. The build stays private. The [full acceptance plan](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/architecture/tests) includes the wider squad, factions and Mainframe.
@@ -41,6 +43,8 @@ The [faction warfare study](https://dylanisom1-lgtm.github.io/Gunman_Chronicles/
 4. Commit to `main` with repository write access, or submit a pull request. Pages publishes the committed changes to all devices. Reload the site after deployment to see them.
 
 ## Maintain the guide
+
+- [Model Studio](docs/source-models/) runs in the Source Models chapter. Its [catalog](docs/source-models/catalog.js) contains names, counts and aggregate level references. Keep all geometry, animations, texture banks, preview images and exports out of the repository. Run the guide checks with synthetic file entries. To exercise the renderer locally, open the preview and select your own installation.
 
 - AI-01 uses the `architecture` chapter of [docs/chapters.json](docs/chapters.json) and the decision examples in [docs/architecture.js](docs/architecture.js). Keep example IDs and the order of each example’s three flags stable. Shared URLs encode checked as 1 and unchecked as 0. Keep acceptance test IDs stable as well. Update the version, examples, automated checks and progress log together when a rule changes. Keep evidence from a playable build separate from the examples.
 

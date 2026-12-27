@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 168" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <path id="deck" d="M-62 0 0-30 62 0 0 30Z"/>
+    <g id="layer">
+      <path fill="#d9d9d0" d="M-62 0v10l62 30 62-30V0L0 30Z"/>
+      <path fill="#f6f6f1" d="M-62 0v10l62 30V30Z"/>
+      <use href="#deck" fill="#ffffff"/>
+      <path d="M0 30v10"/>
+    </g>
+    <path id="cross" d="M-5 0H5M0-5V5"/>
+  </defs>
+  <g stroke="#90928d" stroke-width=".75" opacity=".6">
+    <circle cx="150" cy="84" r="76" stroke-dasharray="1 4"/>
+    <path d="M5 84h290M150 2v164M20 148 280 20M20 20l260 128" stroke-dasharray="3 5"/>
+    <use href="#cross" x="30" y="84"/><use href="#cross" x="270" y="84"/>
+    <path d="M78 29H59v108h19M55 29h8M55 137h8"/>
+  </g>
+  <g stroke="#555b59" stroke-width="1.4">
+    <use href="#layer" x="150" y="116"/>
+    <path d="M88 46v70M212 46v70M150 72v74" stroke-dasharray="2 4" stroke-width="1"/>
+    <g transform="translate(150 80)" stroke="#b74b17">
+      <path d="M-62 0v10l62 30 62-30V0L0 30Z" fill="#d1521d"/>
+      <path d="M-62 0v10l62 30V30Z" fill="#ff9151"/>
+      <use href="#deck" fill="#ffb67f"/>
+      <path d="M0 30v10"/>
+    </g>
+    <use href="#layer" x="150" y="43"/>
+    <g stroke-width=".85" opacity=".7">
+      <path d="m109 33 62 30m-41-40 61 30M109 53l61-30m-41 40 62-30"/>
+      <path d="m174 31 22-14h55M207 83h31l14-14h23M180 139h67"/>
+    </g>
+    <g fill="#e96022" stroke="#fff">
+      <circle cx="174" cy="31" r="3.5"/><circle cx="207" cy="83" r="3.5"/><circle cx="180" cy="139" r="3.5"/>
+    </g>
+  </g>
+</svg>

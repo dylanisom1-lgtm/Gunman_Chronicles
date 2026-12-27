@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync, existsSync} from 'node:fs';
+import {readFileSync, existsSync, readdirSync} from 'node:fs';
 import {Script} from 'node:vm';
 const path = name => new URL('../docs/'+name, import.meta.url);
 const read = name => readFileSync(path(name),'utf8');
@@ -369,5 +369,46 @@ for (const u of updates) {
   assert.equal(new Date(u.date).toISOString().slice(0,10),u.date);
 }
 new Script(read('manual.js'));
+const source=chapters.find(c=>c.id==='source-models');
+assert.equal(source.title,'Source Models');
+assert(phases[0].chapters.includes(source.id)&&phases[1].chapters.includes(source.id));
+assert(updates.some(u=>u.chapter===source.id));
+const viewer=read('source-models/index.html');
+assert.match(read('manual.js'),/src="\.\/source-models\//);
+assert(viewer.includes("connect-src 'none'")&&viewer.includes('webkitdirectory'));
+for(const [,asset] of viewer.matchAll(/(?:src|href)="([^"]+)"/g)){
+  assert.match(asset,/^[\w.-]+$/);
+  assert(existsSync(path('source-models/'+asset)),asset);
+  if(asset.endsWith('.js'))new Script(read('source-models/'+asset));
+}
+for(const name of readdirSync(path('source-models/')))assert.match(name,/\.(js|html|css|svg|txt)$/);
+const studio={window:{}};
+for(const file of ['catalog','sources'])new Script(read('source-models/'+file+'.js')).runInNewContext(studio);
+const {Library,Sources}=studio.window;
+assert.deepEqual(Object.keys(Library),['models','maps']);
+const {models,maps}=Library;
+assert.equal(new Set(models.map(m=>m.id)).size,299);
+assert.equal(new Set(models.map(m=>m.file.toLowerCase())).size,299);
+assert.equal(models.reduce((count,m)=>count+m.seqs,0),1651);
+assert.equal(models.reduce((count,m)=>count+m.textures,0),893);
+assert.equal(maps.length,72);
+for(const m of models){
+  assert.match(m.file,/^[\w/-]+\.mdl$/i);
+  assert(m.name&&m.type&&m.bones>0);
+  for(const [key,refs] of Object.entries(m.levels)){
+    assert(maps.some(map=>map.id===key));
+    assert(refs.every(r=>r.kind&&Number.isInteger(r.n)&&r.n>0));
+  }
+}
+const mockFile=name=>({webkitRelativePath:'Gunman/rewolf/models/'+name,arrayBuffer:async()=>new ArrayBuffer(8)});
+const folder=Sources.fromFiles(models.flatMap(m=>[m.file,m.side].filter(Boolean).map(mockFile)));
+assert.equal(folder.models.length,299);
+const [mainFile,companion]=await folder.getBytes('w_crowbar');
+assert(mainFile.length===8&&companion.length===8);
+assert.throws(()=>Sources.fromFiles([mockFile('w_crowbar.mdl')]),/w_crowbart\.mdl/);
+assert.throws(()=>Sources.fromFiles([mockFile('other/bandit.mdl')]),/No matching models/);
+assert.equal(Sources.fromFiles([mockFile('BANDIT.MDL')]).models.length,1);
+assert.match(Sources.references(),/gunmantrooper\.mdl/);
+console.log('Source Models catalog, viewer files and folder selection checked.');
 for (const file of ['manual.css','index.html','assets/title.svg','assets/badge.svg','assets/frontier.webp']) assert(existsSync(path(file)),file);
 console.log(phases.length+' phases, '+chapters.length+' chapters, '+milestones.length+' milestones and '+updates.length+' updates checked.');

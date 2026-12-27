@@ -4,6 +4,7 @@ const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const repo = $('#repo').href;
 const paths = {
+  cube:'M12 2 2 7v10l10 5 10-5V7L12 2ZM2 7l10 5 10-5M12 12v10M7 4.5l10 5',
   book:'M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2v15',
   flag:'M5 22V3m0 1c5-5 9 4 15 0v10c-6 4-10-5-15 0',
   log:'M5 5h16M5 12h16M5 19h16M2 5h.2M2 12h.2M2 19h.2',
@@ -181,8 +182,27 @@ function fieldNotes(extra,chapter){
     ?`<a class="study-link" href="#guide/alliance/${extra.id==='factions'?'clash':'truce'}">${icon('chat')}Explore the Ferrin Moon tests</a>`:'';
   return study+trials+samples+notes+more;
 }
+function sourceModelsView(c,section,marker){
+  const selected=section==='view'&&marker&&/^[\w-]+$/.test(marker)?'#'+marker:'';
+  return `<article class="source-models">
+    ${studyHeader(c,'')}
+    <div class="model-tools">
+      <p>Browse the catalog or open <strong>rewolf/models</strong> for 3D. Your files stay on this device.</p>
+      <div class="actions">
+        ${document.fullscreenEnabled?'<button class="text-btn" data-model-fullscreen>'+icon('monitor')+'Full screen</button>':''}
+        <a class="text-btn" data-model-tab href="./source-models/${selected}" target="_blank" rel="noopener">Open in new tab ↗</a>
+      </div>
+    </div>
+    <iframe id="model-studio" title="Source Models · Model Studio" src="./source-models/${selected}" allowfullscreen></iframe>
+    <div class="model-notes">${c.sections.map(s=>`<section id="${sectionId(s)}" class="passage">
+      <div class="line">${tag(s[0])}${sectionShare(c.id,sectionId(s),s[1])}</div>
+      <h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></section>`).join('')}</div>
+    ${studyEnd(c,['original','concepts','play'])}
+  </article>`;
+}
 function guide(id,section,marker){
   const c=getChapter(id)||chapters[0], m=getTask(c.milestone);
+  if(c.id==='source-models')return sourceModelsView(c,section,marker);
   if(c.id==='choreography')return choreographyView(c,section,marker);
   if(c.id==='concepts')return conceptsView(c,section);
   if(c.id==='outpost')return outpostView(c,section,marker);
@@ -249,6 +269,13 @@ function render(){
   if(view==='guide'&&key==='outpost')bindOutpost(getChapter(key));
   if(view==='guide'&&key==='alliance')bindFerrin(ferrinRuns);
   if(view==='guide'&&key==='architecture')bindArchitecture(getChapter(key));
+  const fullscreen=$('[data-model-fullscreen]');
+  if(fullscreen)fullscreen.onclick=()=>$('#model-studio').requestFullscreen().catch(()=>message('Full screen is unavailable. Try opening the viewer in a new tab.'));
+  $('#model-studio')?.addEventListener('catalog-selection',({detail:id})=>{
+    // Share a public catalog ID only. Imported files and edits stay in the frame.
+    $('[data-model-tab]').hash=id;
+    $('.source-models .study-head [data-share]').dataset.share='guide/source-models'+(id?'/view/'+id:'');
+  });
   const select=$('#choose-chapter');
   if(select)select.onchange=()=>location.hash='guide/'+select.value;
   main.focus({preventScroll:true});

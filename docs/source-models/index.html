@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Source Models · Gunman Chronicles</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="catalog">
+<header>
+  <div class="brand"><img src="mark.svg" alt=""><strong>Model Studio</strong><span class="slash">/</span><span class="product" id="sourceStatus">Reference catalog</span></div>
+  <div class="actions">
+    <button id="help" class="icon" data-i="CircleHelp" title="Guide and keyboard shortcuts (?)"></button>
+    <span class="divider"></span>
+    <button id="folder" class="button" data-i="FolderOpen" title="Open models folder"><span>Open folder</span></button>
+    <button id="import" class="button" data-i="FileInput" title="Import an MDL or project ZIP"><span>Import</span></button>
+    <button id="export" class="button orange" data-i="Download" title="Export model" disabled><span>Export</span><i data-i="ChevronDown"></i></button>
+  </div>
+</header>
+<main>
+  <div id="scrim"></div>
+  <aside id="library" aria-label="Model library">
+    <div class="sidehead"><h2>Model library</h2><span class="badge" id="modelCount"></span><span class="spacer"></span>
+      <button id="stars" class="icon" data-i="Star" title="Show favorites"></button>
+      <button id="layout" class="icon" data-i="LayoutGrid" title="Switch to grid"></button>
+      <button data-close class="icon mobile" data-i="X" title="Close library"></button>
+    </div>
+    <div class="filters">
+      <label class="search"><i data-i="Search"></i><input id="query" type="search" autocomplete="off" spellcheck="false" placeholder="Search models..." aria-label="Search models"><kbd>/</kbd></label>
+      <div class="row"><div class="select"><select id="types" aria-label="Model type"></select><i data-i="ChevronDown"></i></div>
+      <div class="select"><select id="levels" aria-label="Level"></select><i data-i="ChevronDown"></i></div></div>
+    </div>
+    <div id="results" class="scroll"></div>
+  </aside>
+  <section id="workspace">
+    <div id="stage">
+      <canvas id="floor"></canvas><canvas id="surface" aria-label="Interactive model. Drag to orbit, Shift-drag to pan, scroll to zoom."></canvas><canvas id="overlay"></canvas>
+      <div id="mobilebar"><button id="showLibrary" data-i="PanelLeft">Library</button><button id="showInspector" data-i="PanelRight">Inspector</button></div>
+      <div id="identity"><h1 id="title">Model Studio</h1><span id="filename"></span></div>
+      <div id="tools" class="toolbar">
+        <div class="mode"><i id="modeIcon" data-i="Box"></i><span id="modeText">Textured</span><i data-i="ChevronDown"></i>
+          <select id="mode" aria-label="Surface style"><option value="textured">Textured</option><option value="solid">Solid</option><option value="wire">Wireframe</option></select>
+        </div>
+        <span class="divider"></span>
+        <button id="grid" class="icon" data-i="Grid3X3" title="Toggle floor grid (G)"></button>
+        <button id="skeleton" class="icon" data-i="Bone" title="Show skeleton (B)"></button>
+        <span class="divider"></span>
+        <button id="fit" class="icon" data-i="Scan" title="Frame model (F)"></button>
+        <button id="expand" class="icon" data-i="Maximize" title="Expand workspace (M)"></button>
+      </div>
+      <canvas id="axes" width="168" height="168" title="Select an axis for a straight view"></canvas>
+      <div class="guide"><span data-i="Orbit">Orbit</span><span data-i="Hand">Pan</span><span data-i="Mouse">Zoom</span></div>
+      <div id="emptyStage"><p>No visible meshes</p><button class="button" id="showAll">Restore assembly</button></div>
+      <div id="blendBar" class="toolbar" hidden></div>
+      <section id="catalogCard" aria-label="Model record">
+        <div>
+          <img class="assembly" src="assembly.svg" alt="">
+          <p id="recordType"></p>
+          <h1 id="recordName"></h1>
+          <p id="recordFile"></p>
+          <dl id="recordStats"></dl>
+          <button id="choose" class="button orange" data-i="FolderOpen">Open models folder</button>
+          <p class="howto">Choose <strong>rewolf/models</strong> to view in 3D or <button class="link" id="oneFile">open an MDL</button>.</p>
+          <p class="privacy">Files stay on your device.</p>
+        </div>
+      </section>
+      <div id="notice" role="status" hidden></div>
+    </div>
+    <section id="player" aria-label="Animation timeline">
+      <div class="controls">
+        <div id="clip" class="select"><i data-i="Clapperboard"></i><select id="sequence" aria-label="Animation sequence"></select><i data-i="ChevronDown"></i></div>
+        <div class="transport">
+          <button class="icon" id="prev" data-i="StepBack" title="Previous frame (←)"></button>
+          <button class="icon play" id="play" data-i="Play" title="Play (Space)"></button>
+          <button class="icon" id="next" data-i="StepForward" title="Next frame (→)"></button>
+        </div>
+        <div class="timing">
+          <button class="icon" id="follow" data-i="LocateFixed" title="Track moving models (T)"></button>
+          <button class="icon" id="loop" data-i="Repeat" title="Loop animation (L)"></button>
+          <div class="select"><select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><i data-i="ChevronDown"></i></div>
+        </div>
+      </div>
+      <div class="trackrow"><div id="track"><canvas id="ruler"></canvas><div id="elapsed"></div><div id="needle"></div><input id="frame" type="range" min="0" max="50" value="0" aria-label="Frame"></div>
+      <button class="readout" id="details" title="Sequence details and events" aria-label="Sequence details and events"><b id="count">0 / 0</b><span id="fps">0 FPS</span></button></div>
+    </section>
+  </section>
+  <aside id="inspector" aria-label="Model inspector">
+    <div class="sidehead"><h2 id="panelTitle">Inspector</h2><span class="spacer"></span>
+      <button id="reset" class="icon" data-i="RotateCcw" title="Reset model and view"></button>
+      <button data-close class="icon mobile" data-i="X" title="Close inspector"></button>
+    </div>
+    <nav id="tabs" aria-label="Inspector sections">
+      <button data-tab="parts">Parts</button>
+      <button data-tab="textures">Textures</button>
+      <button data-tab="rig">Rig</button>
+      <button data-tab="maps">Levels</button>
+    </nav>
+    <div id="panel" class="scroll"></div>
+  </aside>
+</main>
+<dialog id="dialog"><div id="dialogBody"></div></dialog>
+<input type="file" id="file" hidden multiple accept=".mdl,.zip">
+<input type="file" id="directory" hidden multiple webkitdirectory>
+<input type="file" id="replace" hidden accept=".png,.jpg,.jpeg,.bmp,.webp">
+<script src="icons.js"></script><script src="studio.js"></script><script src="scene.js"></script>
+<script src="binary.js"></script><script src="project.js"></script><script src="glb.js"></script>
+<script src="reference.js"></script><script src="batch.js"></script><script src="viewer.js"></script>
+<script src="catalog.js"></script><script src="sources.js"></script><script src="app.js"></script>
+</body></html>

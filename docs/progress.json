@@ -193,6 +193,15 @@
   ],
   "updates": [
     {
+      "id": "source-models",
+      "date": "2026-12-27",
+      "type": "Research",
+      "title": "Source Models is open for inspection",
+      "detail": "Browse 299 models and check their level references. With a local installation, the viewer can isolate meshes, show bones and play animations. A batch test exported 299 GLBs with 1,930 animation tracks and 893 embedded images.",
+      "milestone": "assessment",
+      "chapter": "source-models"
+    },
+    {
       "id": "autonomous-pair",
       "date": "2026-12-26",
       "type": "Playtest",
