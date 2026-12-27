@@ -97,6 +97,30 @@
     ]
   },
   {
+    "id": "source-levels",
+    "icon": "map",
+    "title": "Source Levels",
+    "lead": "Explore all 72 maps in 3D, inspect the triggers behind each encounter and follow a suggested route through the campaign.",
+    "milestone": "assessment",
+    "sections": [
+      [
+        "Evidence",
+        "Reading a level",
+        "Choose Browse levels to change maps. Rotate the isometric view or look down from above. Use the height controls to cut through a roof, then select a surface to inspect its texture and brush. The viewer reconstructs the compiled surfaces. The editor’s original brushes and construction history are unavailable."
+      ],
+      [
+        "Evidence",
+        "Tracing an encounter",
+        "Enable trigger zones and encounters in Layers. Select a trigger to see its volume, then follow its targets to the doors, actors or scripted events it controls. Use Lighting to compare the baked light with moving lights and switchable groups."
+      ],
+      [
+        "Evidence",
+        "Following the player",
+        "Choose Walkthrough to step through the numbered stops. The route is an estimate based on map geometry and event signals. Dashed stretches show uncertain connections. Press P for a silent first-person preview, then G for a guided tour. The preview approximates scripted events and leaves out combat. Copy link saves the current map, route stop or selected entity."
+      ]
+    ]
+  },
+  {
     "id": "icnus",
     "icon": "map",
     "title": "Icnus field study",

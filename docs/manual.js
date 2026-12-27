@@ -200,8 +200,28 @@ function sourceModelsView(c,section,marker){
     ${studyEnd(c,['original','concepts','play'])}
   </article>`;
 }
+function sourceLevelsView(c,section,marker){
+  const selected=section==='view' && /^[\w-]+(?:~(?:walk|return|person|revisit)~\d+)?(?:~\d+)?$/.test(marker||'')
+    ? '#'+marker.replaceAll('~','/') : '';
+  return `<article class="source-models source-levels">
+    ${studyHeader(c,'')}
+    <div class="model-tools">
+      <p>Use <strong>Browse levels</strong> to explore all 72 maps. Choose <strong>Walkthrough</strong> to follow a route.</p>
+      <div class="actions">
+        ${document.fullscreenEnabled?'<button class="text-btn" data-level-fullscreen>'+icon('monitor')+'Full screen</button>':''}
+        <a class="text-btn" data-level-tab href="./source-levels/${selected}" target="_blank" rel="noopener">Open in new tab ↗</a>
+      </div>
+    </div>
+    <iframe id="level-atlas" title="Source Levels · Gunman Chronicles Level Atlas" src="./source-levels/${selected}" allowfullscreen></iframe>
+    <div class="model-notes">${c.sections.map(s=>`<section id="${sectionId(s)}" class="passage">
+      <div class="line">${tag(s[0])}${sectionShare(c.id,sectionId(s),s[1])}</div>
+      <h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></section>`).join('')}</div>
+    ${studyEnd(c,['source-models','choreography','icnus'])}
+  </article>`;
+}
 function guide(id,section,marker){
   const c=getChapter(id)||chapters[0], m=getTask(c.milestone);
+  if(c.id==='source-levels')return sourceLevelsView(c,section,marker);
   if(c.id==='source-models')return sourceModelsView(c,section,marker);
   if(c.id==='choreography')return choreographyView(c,section,marker);
   if(c.id==='concepts')return conceptsView(c,section);
@@ -276,6 +296,16 @@ function render(){
     $('[data-model-tab]').hash=id;
     $('.source-models .study-head [data-share]').dataset.share='guide/source-models'+(id?'/view/'+id:'');
   });
+  const atlas=$('#level-atlas');
+  if(atlas){
+    const expand=$('[data-level-fullscreen]');
+    if(expand)expand.onclick=()=>atlas.requestFullscreen().catch(()=>message('Full screen is unavailable. Try opening the viewer in a new tab.'));
+    atlas.addEventListener('atlas-selection',({detail})=>{
+      if(!/^[\w/-]+$/.test(detail))return;
+      $('[data-level-tab]').hash=detail;
+      $('.source-levels .study-head [data-share]').dataset.share='guide/source-levels/view/'+detail.replaceAll('/','~');
+    });
+  }
   const select=$('#choose-chapter');
   if(select)select.onchange=()=>location.hash='guide/'+select.value;
   main.focus({preventScroll:true});

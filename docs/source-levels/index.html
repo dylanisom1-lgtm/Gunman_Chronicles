@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#14161a">
+<title>Gunman Chronicles · Level Atlas</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="panels.css">
+<link rel="stylesheet" href="walk.css">
+<link rel="stylesheet" href="lighting.css">
+<link rel="stylesheet" href="first-person.css">
+</head>
+<body>
+<header>
+  <div class="identity"><img src="mark.svg" alt="" width="36" height="36"><h1>Gunman Chronicles</h1><span>Level Atlas</span></div>
+  <div class="header-actions">
+    <button data-action="walk" id="walkToggle" aria-pressed="false" title="Toggle walkthrough (W)" aria-label="Walkthrough"><i data-icon="route"></i><span>Walkthrough</span></button>
+    <button data-action="lighting" id="lightingToggle" class="plain" aria-expanded="false" aria-controls="lightingPanel" title="Lighting (D)" aria-label="Lighting"><i data-icon="sun"></i><span>Lighting</span></button>
+    <button data-action="search" id="openSearch" title="Find an entity (/)"><i data-icon="search"></i><span>Search entities</span><kbd>/</kbd></button>
+    <button data-action="controls" class="plain" title="Controls and help (?)"><i data-icon="keyboard"></i><span>Controls</span></button>
+    <div class="separator"></div>
+    <button data-action="fullscreen" class="square" title="Full screen" aria-label="Full screen"><i data-icon="maximize"></i></button>
+  </div>
+  <div id="lightingPanel" class="floating" role="region" aria-label="Lighting controls" hidden>
+    <div class="lighting-head">
+      <i data-icon="sun"></i><h2>Lighting</h2>
+      <button class="text-btn" id="resetLight">Reset</button>
+      <button class="square" data-action="lighting" aria-label="Close lighting"><i data-icon="x"></i></button>
+    </div>
+    <div class="segmented" aria-label="Lighting mode">
+      <button data-light-mode="2">Dynamic</button><button data-light-mode="1">Map only</button><button data-light-mode="0">Unlit</button>
+    </div>
+    <p id="lightingNote"></p>
+    <div id="lightControls">
+      <label class="light-slider"><span>Exposure</span><input type="range" data-light="ev" min="-1.5" max="1.5" step=".05" aria-label="Exposure"><output></output></label>
+      <div id="dynamicControls">
+        <label class="light-slider"><span>Shadow fill</span><input type="range" data-light="fill" min="0" max="1" step=".01" aria-label="Shadow fill"><output></output></label>
+        <div class="light-divider"><h3>Directional light</h3><span id="lightDial"><i data-icon="arrow-up"></i></span></div>
+        <label class="light-slider"><span>Intensity</span><input type="range" data-light="strength" min="0" max="1.5" step=".01" aria-label="Intensity"><output></output></label>
+        <label class="light-slider"><span>Direction</span><input type="range" data-light="direction" min="0" max="360" step="1" aria-label="Direction"><output></output></label>
+        <label class="light-slider"><span>Elevation</span><input type="range" data-light="elevation" min="10" max="90" step="1" aria-label="Elevation"><output></output></label>
+        <label class="switch-row">Cast shadows<input data-light="shadows" type="checkbox"></label>
+        <label class="switch-row" title="Add a moving pool of light around the selection or current walkthrough position">Light selection &amp; route<input data-light="followLight" type="checkbox"></label>
+      </div>
+      <div id="mapLightControls">
+        <div class="light-divider"><h3>Map lights</h3><span id="lightCount"></span></div>
+        <label class="switch-row" id="animateRow">Animate map lights<input data-light="animate" type="checkbox"></label>
+        <details id="lightGroups"><summary>Light switches <code></code></summary><div id="lightSwitches"></div></details>
+        <div id="fixedLightNote">This map has fixed lighting.</div>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <aside id="side" aria-label="Level explorer">
+    <div class="hero">
+      <div id="photo"></div>
+      <div class="hero-info"><div id="chapter" class="eyebrow"></div>
+        <div class="level-title"><h2 id="levelName"></h2><code id="code"></code></div>
+      </div>
+    </div>
+    <div class="level-navigation">
+      <button class="wide" data-action="levels" title="Browse all levels (L)"><i data-icon="map"></i>Browse levels<i data-icon="chevron-down"></i></button>
+      <button class="square" data-action="prev" aria-label="Previous level in the catalog" title="Previous level in the catalog"><i data-icon="chevron-left"></i></button>
+      <button class="square" data-action="next" aria-label="Next level in the catalog" title="Next level in the catalog"><i data-icon="chevron-right"></i></button>
+    </div>
+    <nav class="tabs" aria-label="Level tools">
+      <button data-tab="layers" class="active"><i data-icon="layers"></i>Layers</button>
+      <button data-tab="entities"><i data-icon="list"></i>Entities</button>
+      <button data-tab="guide"><i data-icon="book-open"></i>Guide</button>
+    </nav>
+    <button class="walk-link" data-action="walkList" id="toWalk" hidden><i data-icon="route"></i><span>Back to walkthrough</span><i data-icon="chevron-right"></i></button>
+    <div id="walkPane" hidden>
+      <div class="walk-head">
+        <div class="walk-heading"><h3>Walkthrough</h3><button class="text-btn" data-action="walkFit"><i data-icon="scan"></i>Overview</button></div>
+        <div id="walkMeta"></div>
+        <select id="walkVisit" aria-label="Campaign visit" hidden></select>
+      </div>
+      <div id="walkSteps" class="scroll"></div>
+    </div>
+    <div class="scroll" id="layerPane">
+      <section class="layer-list">
+        <label class="switch-row" id="walkLayers" hidden>Show markers with route<input type="checkbox" id="layerOverlay"></label>
+        <div class="section-title"><h3>Markers</h3><button id="toggleMarkers" class="text-btn" data-action="toggleMarkers">Hide all</button></div>
+        <div id="markers"></div>
+      </section>
+      <section class="geometry">
+        <div class="section-title"><h3>Geometry</h3><button class="text-btn" data-action="resetStyles">Reset</button></div>
+        <div class="segmented" id="shading" aria-label="Surface appearance">
+          <button data-mode="0" class="active">Textured</button><button data-mode="1">Solid</button><button data-mode="2">Wireframe</button>
+        </div>
+        <div id="options"></div>
+        <button class="lighting-link" data-action="lighting"><i data-icon="sun"></i>Lighting<span id="lightStatus"></span><i data-icon="chevron-right"></i></button>
+      </section>
+    </div>
+    <div class="scroll" id="entityPane" hidden>
+      <div class="entity-controls">
+        <label class="input"><i data-icon="search"></i><input type="search" id="find" autocomplete="off" placeholder="Name, class, property or #ID" aria-label="Search entities"></label>
+        <select id="filter" aria-label="Filter by category"></select>
+      </div>
+      <div id="results"></div>
+    </div>
+    <div class="scroll" id="guidePane" hidden></div>
+  </aside>
+  <div id="stage">
+    <div id="viewport" tabindex="0" aria-label="Interactive level model. Drag to pan, right-drag to orbit, scroll to zoom.">
+      <canvas id="grid"></canvas><canvas id="model"></canvas><canvas id="overlay"></canvas>
+      <div id="walkPins"></div>
+      <div id="traveler" hidden></div>
+      <div id="pins"></div>
+    </div>
+    <button class="floating square" id="sideToggle" data-action="sidebar" title="Toggle level explorer (B)" aria-label="Toggle level explorer"><i data-icon="panel-left-close"></i></button>
+    <div class="floating" id="restore" hidden>
+      <span></span><button class="text-btn" data-action="undo">Undo</button><button class="text-btn" data-action="restore">Restore all</button>
+    </div>
+    <div class="view-modes floating segmented" aria-label="Camera projection">
+      <button data-view="iso" class="active"><i data-icon="box"></i>Isometric</button>
+      <button data-view="top"><i data-icon="grid-2x2"></i>Top down</button>
+      <button data-view="perspective"><i data-icon="orbit"></i>Perspective</button>
+      <button data-action="person" id="enterPerson" title="Walk through this level (P)"><i data-icon="footprints"></i>First person</button>
+    </div>
+    <button id="compass" aria-label="Align north up" data-action="north" title="Align north (+Y) up">
+      <svg viewBox="0 0 84 84" width="84" height="84">
+        <circle cx="42" cy="42" r="30" fill="#11161bcc" stroke="#62666b" stroke-width=".8"/>
+        <circle cx="42" cy="42" r="26" fill="none" stroke="#94999f" stroke-width="3" pathLength="100" stroke-dasharray=".42 2.705"/>
+        <g id="needle"><path d="M42 21l7 23-7-3-7 3Z" fill="#ff934e"/><path d="M42 63l7-19-7-3-7 3Z" fill="#b4b9bf"/>
+        <circle cx="42" cy="42" r="2" fill="#16191f"/><text x="42" y="10" id="north" text-anchor="middle">N</text></g>
+      </svg>
+    </button>
+    <div class="tools" aria-label="Map controls">
+      <div class="floating toolgroup">
+        <button class="square" data-action="rotateLeft" aria-label="Rotate left" title="Rotate left (Q)"><i data-icon="rotate-ccw"></i></button>
+        <button class="square" data-action="rotateRight" aria-label="Rotate right" title="Rotate right (E)"><i data-icon="rotate-cw"></i></button>
+      </div>
+      <div class="floating toolgroup">
+        <button class="square" data-action="zoomIn" aria-label="Zoom in" title="Zoom in (+)"><i data-icon="plus"></i></button>
+        <button class="square" data-action="zoomOut" aria-label="Zoom out" title="Zoom out (−)"><i data-icon="minus"></i></button>
+        <button class="square" data-action="fit" aria-label="Fit level" title="Fit level (F)"><i data-icon="scan"></i></button>
+      </div>
+      <button class="square floating" data-action="snapshot" aria-label="Save image" title="Save map as PNG"><i data-icon="camera"></i></button>
+    </div>
+    <div id="walkBar" class="floating" hidden>
+      <button class="square" data-action="walkPlay" id="walkPlay" aria-label="Play route" title="Play route"></button>
+      <button class="square" data-action="walkPrev" title="Previous stop ([)" aria-label="Previous stop"><i data-icon="chevron-left"></i></button>
+      <button id="walkCurrent" data-action="walkList" title="Show walkthrough steps" aria-live="polite"></button>
+      <button class="square" data-action="walkNext" title="Next stop (])" aria-label="Next stop"><i data-icon="chevron-right"></i></button>
+      <div class="separator"></div>
+      <button class="square" data-action="walkFocus" title="Focus on this stop" aria-label="Focus on this stop"><i data-icon="crosshair"></i></button>
+      <button class="square" data-action="walkFit" title="Route overview" aria-label="Route overview"><i data-icon="scan"></i></button>
+      <button class="square" data-action="walkSlice" title="Height slice" aria-label="Height slice" aria-expanded="false"><i data-icon="slice"></i></button>
+    </div>
+    <div id="cut" class="floating">
+      <button class="cut-title" data-action="bands" aria-expanded="false" title="Slice at a major surface height"><i data-icon="slice"></i>Height slice<i data-icon="chevron-up"></i></button>
+      <div class="track"><div id="trackFill"></div><input type="range" id="low" aria-label="Lowest visible elevation"><input type="range" id="high" aria-label="Highest visible elevation"></div>
+      <output id="rangeLabel">Full height</output><button class="square" data-action="clearCut" aria-label="Reset height slice" title="Reset height slice"><i data-icon="rotate-ccw"></i></button>
+    </div>
+    <div class="floating" id="bands" hidden></div>
+    <div id="scale"><span></span><b></b></div>
+    <div id="hover" hidden></div>
+    <div id="floatingMessage" role="status" hidden></div>
+    <div id="personUI" hidden>
+      <div class="fp-head">
+        <div class="fp-area"><button data-fp="exit" title="Return to atlas (P)"><i data-icon="arrow-left"></i>Atlas</button>
+          <div><small id="fpMap"></small><strong id="fpTitle"></strong></div>
+        </div>
+        <div class="fp-switches">
+          <button data-fp="lamp" aria-pressed="false" title="Toggle personal light (F)" aria-label="Light"><i data-icon="sun"></i><span>Light</span></button>
+          <button data-fp="fly" aria-pressed="false" title="Free flight through walls (V)" aria-label="Fly"><i data-icon="move-3d"></i><span>Fly</span></button>
+          <button data-fp="help" aria-expanded="false" title="Controls and playback details (H)" aria-label="Controls"><i data-icon="keyboard"></i><span>Controls</span></button>
+        </div>
+      </div>
+      <div id="fpHelp" hidden>
+        <h3>First-person controls</h3>
+        <p>Walk with <b>W A S D</b>. Drag to look or click the view to capture the mouse. Press <b>Esc</b> to release it. The arrow keys also turn the camera.</p>
+        <dl>
+          <dt>Run / crouch</dt><dd>Shift / C</dd><dt>Jump or climb</dt><dd>Space</dd>
+          <dt>Use or open</dt><dd>E</dd><dt>Guide me / stop</dt><dd>G</dd>
+          <dt>Replay / skip</dt><dd>R / [ ]</dd><dt>Fly / rise / descend</dt><dd>V / Space / C</dd>
+          <dt>Flashlight</dt><dd>F</dd><dt>Hide interface</dt><dd>U</dd><dt>Return to atlas</dt><dd>P</dd>
+        </dl>
+        <p>The guide follows the estimated route, with cuts across uncertain gaps. Move to take control. Choose a stop to restart just before it.</p>
+        <p>Map signals and character animations approximate each scene. This silent preview omits combat and dialogue audio.</p>
+        <button data-fp="help">Resume</button>
+      </div>
+      <div class="fp-reticle"></div>
+      <div id="fpEvents" role="status"></div>
+      <button id="fpUse" data-fp="use" hidden></button>
+      <canvas id="fpRadar" width="336" height="336" aria-label="Route map with current heading"></canvas>
+      <div id="fpDock">
+        <div id="fpHint"></div>
+        <div class="fp-transport">
+          <button data-fp="prev" title="Previous stop ([)" aria-label="Previous stop"><i data-icon="chevron-left"></i></button>
+          <label class="fp-choice">
+            <small id="fpCounter"></small>
+            <span><strong id="fpStop"></strong><i data-icon="chevron-down"></i></span>
+            <select id="fpSelect" aria-label="Jump to a stop"></select>
+          </label>
+          <button data-fp="next" title="Next stop (])" aria-label="Next stop"><i data-icon="chevron-right"></i></button>
+          <button data-fp="replay" title="Replay this stop (R)" aria-label="Replay this stop"><i data-icon="rotate-ccw"></i></button>
+          <button data-fp="guide" aria-pressed="false" title="Follow the route automatically (G)"><i data-icon="route"></i><span>Guide me</span></button>
+        </div>
+        <div id="fpProgress"><div></div></div>
+      </div>
+      <div id="fpTouch"><div id="fpStick"><b></b></div><button data-hold="Space" aria-label="Jump"><i data-icon="arrow-up"></i></button><button data-hold="KeyC" aria-label="Crouch"><i data-icon="arrow-down"></i></button></div>
+    </div>
+    <div id="busy" role="status">Reading level…</div>
+  </div>
+  <aside id="inspector" hidden aria-label="Selection details"></aside>
+</main>
+<footer>
+  <div class="foot-stats"><span id="faceCount"></span><b>·</b><span id="entityCount"></span></div>
+  <div class="tips"><span><i data-icon="move"></i>Drag to pan</span><span><i data-icon="orbit"></i>Right-drag to orbit</span><span><i data-icon="mouse"></i>Scroll to zoom</span><span><i data-icon="mouse-pointer-2"></i>Click to inspect</span></div>
+  <div id="zoom"><i data-icon="search"></i><span>100%</span></div>
+</footer>
+<dialog id="browser">
+  <div class="dialog-head"><h2>Browse levels <span id="levelTotal"></span></h2><button class="square" data-action="closeDialog" aria-label="Close"><i data-icon="x"></i></button></div>
+  <label class="input"><i data-icon="search"></i><input type="search" id="levelSearch" placeholder="Search by title, chapter or map file" aria-label="Search levels" autocomplete="off"></label>
+  <div class="catalog"><nav id="groupList" aria-label="Chapter"></nav><div class="scroll" id="levelList"></div></div>
+</dialog>
+<dialog id="help">
+  <div class="dialog-head"><h2>Controls &amp; reading the map</h2><button data-action="closeDialog" class="square" aria-label="Close"><i data-icon="x"></i></button></div>
+  <div class="scroll help-text">
+    <table>
+      <tr><td>Pan</td><td>Drag or use arrow keys</td></tr>
+      <tr><td>Rotate and tilt</td><td>Right-drag or Shift + drag</td></tr>
+      <tr><td>Zoom</td><td>Wheel, pinch, or + and −</td></tr>
+      <tr><td>Inspect</td><td>Click a marker or a surface</td></tr>
+      <tr><td>Focus on geometry</td><td>Double-click a surface</td></tr>
+      <tr><td>Rotate 45°</td><td>Q and E</td></tr>
+      <tr><td>Fit the level</td><td>F</td></tr>
+      <tr><td>Isometric / Top down / Perspective</td><td>1 / 2 / 3</td></tr>
+      <tr><td>Browse levels / Find entity</td><td>L / forward slash</td></tr>
+      <tr><td>Toggle walkthrough</td><td>W</td></tr>
+      <tr><td>Walk through the level in first person</td><td>P</td></tr>
+      <tr><td>Lighting controls</td><td>D</td></tr>
+      <tr><td>Previous / next stop</td><td>[ and ]</td></tr>
+      <tr><td>Toggle sidebar / Close selection</td><td>B / Escape</td></tr>
+    </table>
+    <h3>Following the walkthrough</h3>
+    <p>Choose Walkthrough for a numbered route. Click a stop on the map or in the list to focus on it. Play traces one level and pauses at each stop for reading. The pace is illustrative. Use the arrows below the map to step through the route or continue to the next level. Overview shows the whole route. The slice button reveals the height controls. On a small screen, tap the current stop title to see the list.</p>
+    <p>The orange line estimates travel between map-specific objectives using the collision hull, saves and scripted triggers. Dashed stretches indicate uncertain connections. Blue dashes show transfers, including teleports. Pink dots connect separate camera setups. Tram sections follow track nodes. Arena maps show example supply runs. Use the visit menu on maps that appear twice in the campaign.</p>
+    <p>The route is a reconstruction. Moving platforms, locked doors, scripted changes and vehicles can alter the path. Pins mark stops on the route. A nearby encounter is based on placement. A linked actor or spawner is referenced by an event and can be elsewhere. Use the stop’s Inspect buttons for exact volumes, named links and cue timing. Opening Layers lets you show regular atlas markers alongside the route.</p>
+    <h3>Lighting the level</h3>
+    <p>Dynamic combines the map’s lightmaps with a directional light and live shadows. Direction runs clockwise from north. Adjust Exposure for brightness and Shadow fill to reveal dark rooms. A soft light follows your selection or the current walkthrough position. The shadow pass respects cutaways, slices and hidden faces.</p>
+    <p>Map only shows the recorded light layers without the atlas lights. Unlit shows surface colors. Animate map lights adds gentle flicker and pulsing where the map includes those styles. Light switches control named groups for the current level. Reset restores the starting settings. Wireframe has its own fixed colors.</p>
+    <h3>Reading the level</h3>
+    <p>North is +Y. Distances and heights use the map’s original units. Drag either end of the height slice to reveal stacked rooms. Click Height slice to choose one of the largest flat surface elevations. These may include roofs and platforms. The cutaway hides surfaces facing away from you. The geometry options also offer floors only and both sides.</p>
+    <p>Click a surface to inspect it. Hide a single face, every face using its texture or a whole brush model. Undo brings back the last group. Restore all brings back every hidden face. Selecting a hidden brush temporarily reveals it. These changes last until you switch maps.</p>
+    <p>Marker counts refer to records in the entire map. Nearby pins cluster together. Click a cluster to see every member. Use the eye to toggle a layer or click its name for a list. Pins stay visible through walls.</p>
+    <p>Trigger zones show physical volumes. Point triggers such as relays are in Logic &amp; paths. Transitions have their own layer. Choose All trigger records under Entities to inspect all three together. Encounters include actors, spawners, mounted guns and mines.</p>
+    <p>The Guide lists starts, transitions and event setups. Select a trigger to see its volume and follow named links. A line marks a reference, not a walking route. Cue times are relative to the activation of each controller. Conditions, redirects, delays and game code can change what happens.</p>
+    <h3>What the files contain</h3>
+    <p>The atlas reconstructs compiled surfaces, brush models and entity records. Original editor brushes and construction history are unavailable. Some models are inferred from the entity class. The first-person preview approximates movement and event timing. Audio cues appear as text.</p>
+    <p>Use the map browser for the full collection. The arrow buttons follow catalog order. Follow the blue transitions for actual level connections, including branches and return trips.</p>
+  </div>
+</dialog>
+<script src="icons.js"></script><script src="data.js"></script><script src="models.js"></script><script src="lighting.js"></script><script src="render.js"></script>
+<script src="catalog.js"></script><script src="load.js"></script><script src="app.js"></script>
+<script src="routes.js"></script><script src="inspect.js"></script><script src="walkthrough.js"></script>
+<script src="hulls.js"></script><script src="playback.js"></script><script src="journey.js"></script>
+<script src="first-person.js"></script>
+<script src="markers.js"></script><script src="light-controls.js"></script><script src="controls.js"></script>
+</body>
+</html>

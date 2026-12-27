@@ -476,6 +476,7 @@ select{appearance:none;padding-right:40px}
 }
 .mast:has(+ main .source-models){position:relative}
 main:has(.source-models){padding-top:16px}
+#level-atlas{background:#171e25;color-scheme:dark}
 .source-models .study-head{padding-bottom:4px}
 .source-models .study-tools>.minor:empty{display:none}
 .model-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 18px;margin-bottom:12px}
@@ -484,18 +485,18 @@ main:has(.source-models){padding-top:16px}
 .model-tools .actions{gap:20px}
 .model-tools .text-btn{color:var(--gold)}
 .model-tools .text-btn:hover{color:var(--ink)}
-#model-studio{width:100%;height:clamp(530px,calc(100vh - 256px),1000px);height:clamp(530px,calc(100svh - 256px),1000px);display:block;border:1px solid var(--edge);border-radius:8px;background:#f5f5f2;color-scheme:light}
-#model-studio:fullscreen{height:100%;border:0;border-radius:0}
+:is(#model-studio,#level-atlas){width:100%;height:clamp(530px,calc(100vh - 256px),1000px);height:clamp(530px,calc(100svh - 256px),1000px);display:block;border:1px solid var(--edge);border-radius:8px;background:#f5f5f2;color-scheme:light}
+:is(#model-studio,#level-atlas):fullscreen{height:100%;border:0;border-radius:0}
 .model-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:30px}
 .model-notes .passage h3{font-size:1.44rem}
 .model-notes .passage p{font:1rem/1.6 var(--sans);color:var(--muted)}
 @media(max-width:880px){
   .model-notes{display:block}
   .model-tools .actions{gap:18px}
-  #model-studio{height:clamp(540px,74svh,820px)}
+  :is(#model-studio,#level-atlas){height:clamp(540px,74svh,820px)}
 }
 @media print{
-  #model-studio,.model-tools .actions{display:none}
+  :is(#model-studio,#level-atlas),.model-tools .actions{display:none}
   .model-notes{display:block}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

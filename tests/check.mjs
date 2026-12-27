@@ -1,3 +1,4 @@
+import {gunzipSync} from 'node:zlib';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync, readdirSync} from 'node:fs';
 import {Script} from 'node:vm';
@@ -417,3 +418,64 @@ assert.deepEqual(published.sort(),[...packages,...sheets].sort());
 console.log('Source Models catalog, viewer files and folder selection checked.');
 for (const file of ['manual.css','index.html','assets/title.svg','assets/badge.svg','assets/frontier.webp']) assert(existsSync(path(file)),file);
 console.log(phases.length+' phases, '+chapters.length+' chapters, '+milestones.length+' milestones and '+updates.length+' updates checked.');
+
+{
+  // Exercise the same indexed geometry, links and route records used in WebGL.
+  const atlasEnv={window:{}};
+  const asset=name=>'source-levels/'+name;
+  const levelPage=read(asset('index.html'));
+  assert(chapters.find(c=>c.id==='source-levels' && c.title==='Source Levels'));
+  assert.match(read('manual.js'),/src="\.\/source-levels\//);
+  for(const [,file] of levelPage.matchAll(/(?:src|href)="([\w.-]+)"/g)){
+    assert(existsSync(path(asset(file))),file);
+    if(file.endsWith('.js'))new Script(read(asset(file)));
+  }
+  for(const file of ['catalog','routes','data'])new Script(read(asset(file+'.js'))).runInNewContext(atlasEnv);
+  const {LIBRARY,WALKTHROUGHS}=atlasEnv.window;
+  const resources=new Set();
+  function resource(file){
+    assert.match(file,/^[\w-]+\.(atlas|webp)$/);
+    resources.add(file);
+    return readFileSync(path(asset('views/'+file)));
+  }
+  function unpack(files){
+    const bytes=gunzipSync(Buffer.concat(files.map(resource)));
+    const end=4+bytes.readUInt32LE(0);
+    const json=bytes.toString('utf8',4,end);
+    assert.doesNotMatch(json,/[a-z]:[\\\/]|[\\\/]users[\\\/]/i);
+    return [JSON.parse(json),bytes.subarray(end)];
+  }
+  const checked=new Set();
+  let stops=0,visits=0,faces=0,entities=0;
+  assert.equal(LIBRARY.catalog.length,72);
+  for(const map of LIBRARY.catalog){
+    const scene=atlasEnv.BSP.parse(...unpack(map.views));
+    assert.equal(scene.entities.length,map.entities,map.id);
+    assert.equal(scene.faces.length,map.faces,map.id);
+    assert(scene.clips.size>0);
+    assert(scene.faces.every(f=>f.points.length>=3 && f.points.every(p=>p.every(Number.isFinite))));
+    assert.equal(scene.entities.reduce((n,e)=>n+e.outputs.length,0),map.edges,map.id);
+    faces+=map.faces;entities+=map.entities;
+    const routes=WALKTHROUGHS[map.id];
+    assert(routes?.length,map.id);
+    for(const route of routes){
+      assert(route.points.length && route.stops.length,map.id);
+      if(route.next)assert(WALKTHROUGHS[route.next],map.id);
+      for(const stop of route.stops){
+        assert(route.points[stop.i],map.id);
+        assert(stop.ids.every(id=>scene.entities[id]),map.id);
+      }
+      visits++;stops+=route.stops.length;
+    }
+    for(const files of [...map.paint||[],...map.figures||[]]){
+      if(checked.has(files[0]))continue;
+      const [items,bytes]=unpack(files);
+      assert.equal(bytes.length,items.reduce((n,x)=>n+x[2],0));
+      checked.add(files[0]);
+    }
+    const sky=LIBRARY.skyPacks[map.sky];
+    if(!resources.has(sky))assert.equal(resource(sky).toString('ascii',8,12),'WEBP');
+  }
+  assert.deepEqual([...resources].sort(),readdirSync(path(asset('views/'))).sort());
+  console.log('Source Levels checked '+faces+' faces, '+entities+' entities, '+visits+' routes and '+stops+' stops.');
+}

@@ -8,3 +8,4 @@
 *.svg text eol=lf
 *.webp binary
 docs/source-models/projects/*.zip binary
+*.atlas binary
